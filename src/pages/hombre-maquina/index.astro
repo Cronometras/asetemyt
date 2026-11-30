@@ -1,0 +1,664 @@
+---
+export const prerender = true;
+import Layout from '../../layouts/Layout.astro';
+
+const siteUrl = 'https://asetemyt.com';
+const pageUrl = `${siteUrl}/hombre-maquina/`;
+---
+
+<Layout
+  title="Análisis Hombre-Máquina: Saturación y Número de Máquinas · Recurso ASETEMYT"
+  description="Calcula el reparto MP-MM-TW del ciclo, la saturación del operario y cuántas máquinas puede atender cada operario. Recurso gratuito del equipo de especialistas del directorio ASETEMYT."
+  canonical={pageUrl}
+>
+  {/* JSON-LD WebPage + FAQPage — recurso de captación, sin oferta de servicio */}
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Análisis hombre-máquina: saturación del operario y número de máquinas',
+    description: 'Recurso técnico con cálculo del reparto MP-MM-TW, la saturación del operario y el número de máquinas por operario. Impulsado por el equipo de especialistas verificados del directorio ASETEMYT.',
+    url: pageUrl,
+    inLanguage: 'es-ES',
+    provider: { '@id': `${siteUrl}/#organization` },
+  })} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Qué es la saturación del operario en un estudio hombre-máquina?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Es el porcentaje del ciclo de máquina que el operario dedica a trabajo manual (con la máquina parada MP y con la máquina en marcha MM) respecto al tiempo total del ciclo. Se calcula como (MP + MM) / ciclo × 100. Un valor alto indica un operario ocupado; un valor bajo indica tiempo libre que puede aprovecharse para atender más máquinas.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Qué significan MP, MM y TW?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'MP (máquina parada) es el trabajo manual del operario mientras la máquina no funciona. MM (máquina en marcha) es el trabajo manual del operario mientras la máquina sí funciona. TW es el trabajo automático de la máquina, sin intervención del operario.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Cuántas máquinas puede atender un operario?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'El número de máquinas por operario se obtiene dividiendo el tiempo de ciclo de cada máquina entre el tiempo que el operario le dedica: N = ciclo / (MP + MM). Es la formulación clásica de estudios hombre-máquina (modelo de Barnes) expresada con el reparto MP-MM-TW.',
+        },
+      },
+    ],
+  })} />
+
+  {/* HERO */}
+  <section class="bg-primary-900 text-white py-16 md:py-24 relative" style="background-image: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-steel-300 mb-6">
+        <a href="/" class="hover:text-accent-400">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/estudio-metodos-tiempos" class="hover:text-accent-400">Estudio de Métodos y Tiempos</a>
+        <span class="mx-2">/</span>
+        <span class="text-white">Análisis hombre-máquina</span>
+      </nav>
+      <div class="max-w-3xl">
+        <span class="inline-block bg-accent-500/20 text-accent-400 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+          Recurso técnico gratuito · Equipo de especialistas ASETEMYT
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+          Análisis hombre-máquina: cuántas máquinas debe atender tu operario
+        </h1>
+        <p class="text-lg md:text-xl text-steel-200 mb-8 leading-relaxed">
+          Introduce el reparto de un ciclo en <strong class="text-white">MP</strong> (manual con
+          máquina parada), <strong class="text-white">MM</strong> (manual con máquina en marcha) y
+          <strong class="text-white"> TW</strong> (trabajo automático de la máquina) y obtén la
+          saturación del operario y el número de máquinas por operario. Es el primer diagnóstico
+          que aplican nuestros especialistas verificados antes de un estudio en planta.
+        </p>
+        <div id="cta-es" class="flex flex-wrap gap-4">
+          <a href="#calculadora" class="bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-lg px-7 py-4 transition-colors">
+            Calcular ahora
+          </a>
+          <a href="/estudio-metodos-tiempos" class="inline-block border-2 border-white text-white font-semibold rounded-lg px-7 py-4 hover:bg-white/10 transition-colors">
+            Ver el estudio profesional
+          </a>
+        </div>
+        {/* Aviso EN */}
+        <div id="cta-en" class="hidden bg-white/10 border border-white/20 rounded-lg p-5 text-white/90">
+          <p class="font-semibold mb-1">🌐 This resource is available only in Spanish.</p>
+          <p class="text-sm text-steel-200">
+            Switch language to <strong>ES</strong> in the top menu to continue.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* CALCULADORA + GATE DE CAPTURA */}
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="calculadora">
+    <div class="text-center mb-12">
+      <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Herramienta</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mt-2 mb-4">
+        Calculadora de saturación y número de máquinas
+      </h2>
+      <p class="text-steel-600 max-w-3xl mx-auto">
+        Todos los tiempos se expresan en minutos por ciclo de una máquina.
+        Trabaja con tiempos medidos sobre el método real de tu puesto.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      {/* Formulario de tiempos */}
+      <div class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-steel-100">
+        <h3 class="text-xl font-bold text-primary-800 mb-6">Reparto del ciclo (min/ciclo)</h3>
+        <div class="space-y-5">
+          <div>
+            <label for="tMP" class="block text-sm font-medium text-steel-700 mb-1">MP — Trabajo manual con máquina parada</label>
+            <input type="number" id="tMP" min="0" step="0.05" value="0.5" class="w-full border border-steel-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
+            <div class="text-xs text-steel-500 mt-1">Carga, descarga, ajuste y regulación con la máquina apagada o detenida.</div>
+          </div>
+          <div>
+            <label for="tMM" class="block text-sm font-medium text-steel-700 mb-1">MM — Trabajo manual con máquina en marcha</label>
+            <input type="number" id="tMM" min="0" step="0.05" value="0.3" class="w-full border border-steel-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
+            <div class="text-xs text-steel-500 mt-1">Vigilancia, alimentación en marcha o manipulación mientras la máquina trabaja.</div>
+          </div>
+          <div>
+            <label for="tTW" class="block text-sm font-medium text-steel-700 mb-1">TW — Trabajo automático de la máquina</label>
+            <input type="number" id="tTW" min="0" step="0.05" value="2.5" class="w-full border border-steel-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
+            <div class="text-xs text-steel-500 mt-1">Ciclo automático sin intervención del operario (mecanizado, curado, prensado…).</div>
+          </div>
+          <div class="border-t border-steel-200 pt-4">
+            <p class="text-xs text-steel-500">
+              Orientación: observa varios ciclos completos antes de fijar los tiempos.
+              La suma de los tres bloques describe dónde se va cada minuto del puesto.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Resultado — cerrado tras el formulario de captura */}
+      <div class="rounded-2xl p-6 md:p-8 text-white shadow-lg" style="background-image: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+        <h3 class="text-xl font-bold mb-6">Resultado</h3>
+
+        {/* Gate de captura: email + empresa para ver el cálculo */}
+        <div id="lead-gate">
+          <p class="text-sm text-white/80 mb-4">
+            Introduce tu empresa y tu email profesional para ver el análisis completo de tu puesto.
+          </p>
+          <form id="lead-form" class="space-y-2">
+            <input
+              type="text"
+              id="lead-empresa"
+              required
+              placeholder="Empresa"
+              maxlength="200"
+              autocomplete="organization"
+              class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-accent-500"
+            />
+            <input
+              type="email"
+              id="lead-email"
+              required
+              placeholder="Email profesional"
+              autocomplete="email"
+              class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-accent-500"
+            />
+            <button
+              type="submit"
+              id="lead-btn"
+              class="w-full px-5 py-2.5 bg-accent-500 text-white rounded-lg font-semibold hover:bg-accent-600 transition-colors disabled:opacity-50"
+            >
+              Calcular
+            </button>
+          </form>
+          <div id="lead-status" class="mt-2 text-xs"></div>
+          <p class="text-xs text-white/50 mt-3">
+            Usamos tus datos solo para identificarte como profesional interesado. No los compartimos.
+            <a href="/politica-de-privacidad" class="underline hover:text-white/80">Política de privacidad</a>
+          </p>
+        </div>
+
+        {/* Resultados: visibles tras la captura */}
+        <div id="resultados" class="hidden">
+          <div class="space-y-4">
+            <div>
+              <div class="text-sm text-white/70">Saturación del operario</div>
+              <div id="satOperario" class="text-4xl font-bold text-accent-400">—</div>
+              <div class="text-xs text-white/60 mt-1">(MP + MM) / ciclo × 100</div>
+              <div id="diagnostico" class="text-sm mt-2"></div>
+            </div>
+
+            <div class="border-t border-white/20 pt-4">
+              <div class="text-sm text-white/70">Reparto del ciclo</div>
+              <div id="reparto" class="text-sm font-mono space-y-1 mt-1"></div>
+            </div>
+
+            <div class="border-t border-white/20 pt-4">
+              <div class="text-sm text-white/70">Saturación de la máquina</div>
+              <div id="satMaquina" class="text-2xl font-bold">—</div>
+              <div class="text-xs text-white/60 mt-1">(MM + TW) / ciclo × 100 · tiempo en marcha por ciclo</div>
+            </div>
+
+            <div class="border-t border-white/20 pt-4">
+              <div class="text-sm text-white/70">Máquinas por operario</div>
+              <div id="nMaquinas" class="text-4xl font-bold text-accent-400">—</div>
+              <div class="text-xs text-white/60 mt-1">N = ciclo / (MP + MM)</div>
+              <div id="recomendacion" class="text-sm mt-2"></div>
+              <div id="adyacentes" class="text-sm font-mono space-y-1 mt-2"></div>
+            </div>
+
+            <div class="border-t border-white/20 pt-4">
+              <div class="text-sm text-white/70">Capacidad por máquina</div>
+              <div id="capacidad" class="text-sm font-mono space-y-1"></div>
+            </div>
+
+            <div id="aviso" class="text-xs text-amber-300"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* GLOSARIO MP / MM / TW */}
+  <section class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Glosario</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mt-2 mb-4">
+          Los tres bloques de un ciclo hombre-máquina
+        </h2>
+        <p class="text-steel-600 max-w-3xl mx-auto">
+          Toda operación con máquina se descompone en tres bloques de tiempo.
+          Clasificar bien cada elemento es lo que hace fiable el diagnóstico.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-steel-50 rounded-xl p-6 border border-steel-100">
+          <div class="text-3xl mb-3">🛑</div>
+          <h3 class="font-semibold text-lg text-primary-800 mb-2">MP — Máquina parada</h3>
+          <p class="text-steel-600 text-sm">
+            Trabajo <strong>manual</strong> del operario mientras la máquina <strong>no</strong> está
+            funcionando: preparar, cargar, descargar, ajustar o regular con la máquina detenida.
+            Es tiempo en el que la máquina no produce.
+          </p>
+        </div>
+        <div class="bg-steel-50 rounded-xl p-6 border border-steel-100">
+          <div class="text-3xl mb-3">👷</div>
+          <h3 class="font-semibold text-lg text-primary-800 mb-2">MM — Máquina en marcha</h3>
+          <p class="text-steel-600 text-sm">
+            Trabajo <strong>manual</strong> del operario mientras la máquina <strong>sí</strong> está
+            funcionando: vigilar el ciclo, alimentar en marcha, retirar pieza en marcha.
+            Se solapa con el trabajo automático de la máquina.
+          </p>
+        </div>
+        <div class="bg-steel-50 rounded-xl p-6 border border-steel-100">
+          <div class="text-3xl mb-3">⚙️</div>
+          <h3 class="font-semibold text-lg text-primary-800 mb-2">TW — Trabajo automático</h3>
+          <p class="text-steel-600 text-sm">
+            Tiempo durante el que la máquina trabaja <strong>sin intervención</strong> del operario:
+            el ciclo automático de un mecanizado, un curado, un prensado. Es la ventana en la que
+            el operario queda libre para atender otra máquina.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* FÓRMULAS Y LECTURA DE RESULTADOS */}
+  <section class="bg-steel-50 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">Método</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mt-2 mb-4">
+          Cómo se calculan los resultados
+        </h2>
+      </div>
+      <div class="space-y-6 text-steel-600">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="font-semibold text-primary-800 mb-2">Ciclo de la máquina</h3>
+          <p class="text-center text-lg my-3"><strong>Ciclo = MP + máx(MM, TW)</strong></p>
+          <p class="text-sm">
+            El ciclo total combina el tiempo de máquina parada con la ventana de marcha.
+            Cuando el trabajo manual en marcha (MM) se solapa con el ciclo automático (TW),
+            el ciclo lo marca el bloque más largo de los dos.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="font-semibold text-primary-800 mb-2">Saturación del operario</h3>
+          <p class="text-center text-lg my-3"><strong>Saturación = (MP + MM) / Ciclo × 100</strong></p>
+          <p class="text-sm">
+            Proporción del ciclo que el operario dedica a trabajo manual. Lectura orientativa:
+            por encima del 90 % la utilización es óptima; entre el 50 % y el 70 % hay margen para
+            asignar más trabajo (por ejemplo, más máquinas); por debajo del 50 % el reparto es
+            ineficiente. El valor no puede superar el 100 %: si tus datos lo sugieren, revisa la
+            medición o la clasificación de los elementos.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="font-semibold text-primary-800 mb-2">Número de máquinas por operario</h3>
+          <p class="text-center text-lg my-3"><strong>N = Ciclo / (MP + MM)</strong></p>
+          <p class="text-sm">
+            Es la formulación clásica de los estudios hombre-máquina (modelo de Barnes,
+            N = (L + M) / (L + W)) expresada con el reparto MP-MM-TW: L = MP, M = TW y W = MM.
+            El resultado rara vez es un número entero, así que conviene comparar los enteros
+            adyacentes con su ocupación del operario antes de decidir. La calculadora muestra
+            esa comparación automáticamente.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="font-semibold text-primary-800 mb-2">Saturación de la máquina</h3>
+          <p class="text-center text-lg my-3"><strong>Saturación máquina = (MM + TW) / Ciclo × 100</strong></p>
+          <p class="text-sm">
+            Cuánto del ciclo la máquina está en marcha, con el operario atendiéndola (MM) o sin él (TW).
+            Útil para detectar equipos infrautilizados o puestos donde la máquina marca el ritmo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ÁNGULO INSTITUCIONAL — EL EQUIPO */}
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <span class="text-accent-500 font-semibold text-sm uppercase tracking-wider">El equipo</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 mt-2 mb-4">
+        Detrás del cálculo hay un estudio a pie de máquina
+      </h2>
+      <p class="text-steel-600 max-w-3xl mx-auto">
+        La calculadora te orienta; el diagnóstico completo lo realiza nuestro equipo de
+        especialistas verificados del directorio ASETEMYT, con observación directa del puesto
+        y cronometraje elemento a elemento.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-md border border-steel-100">
+        <div class="text-3xl mb-3">📹</div>
+        <h3 class="font-semibold text-lg text-primary-800 mb-2">Medición real del reparto</h3>
+        <p class="text-steel-600 text-sm">
+          Clasificamos cada elemento del ciclo como MP, MM o TW sobre vídeo u observación en planta,
+          con valoración del ritmo y suplementos aplicados sobre el tiempo normal.
+        </p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-md border border-steel-100">
+        <div class="text-3xl mb-3">⚖️</div>
+        <h3 class="font-semibold text-lg text-primary-800 mb-2">Decisión de número de máquinas</h3>
+        <p class="text-steel-600 text-sm">
+          Comparamos las alternativas de asignación con su ocupación del operario y su impacto en
+          la capacidad, para recomendar cuántas máquinas atender y cómo repartir el trabajo manual.
+        </p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-md border border-steel-100">
+        <div class="text-3xl mb-3">📄</div>
+        <h3 class="font-semibold text-lg text-primary-800 mb-2">Informe accionable</h3>
+        <p class="text-steel-600 text-sm">
+          Recibes un informe técnico con el método documentado, los tiempos por elemento y las
+          recomendaciones de balanceo. Consulta el servicio de estudio de métodos y tiempos de
+          nuestro equipo, con tarifa cerrada desde 800 €.
+        </p>
+      </div>
+    </div>
+    <div class="mt-10 text-center">
+      <a href="/estudio-metodos-tiempos" class="inline-flex items-center justify-center bg-accent-500 hover:bg-accent-600 text-white px-8 py-3.5 rounded-lg font-semibold text-lg transition-colors">
+        Ver el estudio de métodos y tiempos
+      </a>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="bg-steel-50 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold text-primary-800 text-center mb-4">
+        Preguntas frecuentes
+      </h2>
+      <p class="text-center text-steel-600 mb-12 max-w-3xl mx-auto">
+        Sobre el análisis hombre-máquina, la saturación del operario y el número de máquinas.
+      </p>
+      <div class="space-y-4">
+        <details class="group bg-white rounded-xl p-6 shadow-sm">
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+            <h3 class="font-semibold text-lg text-primary-800 pr-4">¿Qué mide exactamente la saturación del operario?</h3>
+            <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-accent-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-4 text-steel-600 leading-relaxed">
+            Mide qué proporción del ciclo de la máquina ocupa el operario con trabajo manual:
+            la suma de MP (manual con máquina parada) y MM (manual con máquina en marcha) dividida
+            por el ciclo total. El complemento es su tiempo libre durante el trabajo automático (TW),
+            que es exactamente la ventana disponible para atender una máquina adicional.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl p-6 shadow-sm">
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+            <h3 class="font-semibold text-lg text-primary-800 pr-4">¿Por qué MM se solapa con TW?</h3>
+            <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-accent-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-4 text-steel-600 leading-relaxed">
+            Porque ocurren a la vez: el operario manipula o vigila mientras la máquina trabaja sola.
+            Por eso el ciclo no suma MM y TW, sino que toma el mayor de los dos bloques junto con MP.
+            Clasificar como MM algo que en realidad es TW (o al revés) distorsiona todo el análisis:
+            es el error más frecuente en los estudios hombre-máquina.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl p-6 shadow-sm">
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+            <h3 class="font-semibold text-lg text-primary-800 pr-4">¿Cuántas máquinas puede atender un operario?</h3>
+            <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-accent-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-4 text-steel-600 leading-relaxed">
+            Depende de la relación entre el ciclo de cada máquina y el tiempo manual que exige:
+            N = ciclo / (MP + MM). Si el resultado es 3,75, la decisión entre 3 y 4 máquinas no es
+            solo aritmética: hay que comparar la ocupación del operario en cada alternativa y su
+            efecto sobre la capacidad del conjunto. Nuestra calculadora muestra ambas opciones.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl p-6 shadow-sm">
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+            <h3 class="font-semibold text-lg text-primary-800 pr-4">¿Qué datos necesito para usar la calculadora?</h3>
+            <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-accent-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-4 text-steel-600 leading-relaxed">
+            Tres tiempos por ciclo, en minutos: MP (manual con máquina parada), MM (manual con
+            máquina en marcha) y TW (trabajo automático). Puedes obtenerlos con un cronómetro o
+            con vídeo observando varios ciclos completos del puesto.
+          </p>
+        </details>
+        <details class="group bg-white rounded-xl p-6 shadow-sm">
+          <summary class="flex items-start justify-between gap-4 cursor-pointer list-none">
+            <h3 class="font-semibold text-lg text-primary-800 pr-4">¿Cuándo conviene un estudio profesional?</h3>
+            <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center text-accent-500 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+          </summary>
+          <p class="mt-4 text-steel-600 leading-relaxed">
+            Cuando la decisión tiene impacto económico directo: rediseñar puestos multimaquina,
+            equilibrar una línea, fijar estándares de producción o planificar capacidad. Nuestro
+            equipo de especialistas verificados del directorio ASETEMYT realiza el estudio sobre tu
+            operación real y te entrega el informe con el reparto MP-MM-TW medido y las
+            recomendaciones de asignación.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {/* CTA FINAL */}
+  <section class="bg-primary-900 text-white py-16" id="contacto">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        ¿Quieres que nuestro equipo analice tu puesto?
+      </h2>
+      <p class="text-lg text-steel-200 mb-8 max-w-2xl mx-auto">
+        Cuéntanos qué operación quieres estudiar y te confirmamos alcance y plazo en menos de
+        24 horas laborables. El análisis hombre-máquina de nuestro equipo incluye la medición
+        del reparto MP-MM-TW y la recomendación de número de máquinas.
+      </p>
+      <div id="cta-es-2" class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-lg px-7 py-4 transition-colors">
+          Solicitar análisis
+        </a>
+        <a href="/directorio" class="inline-block border-2 border-white text-white font-semibold rounded-lg px-7 py-4 hover:bg-white/10 transition-colors">
+          Explorar el directorio
+        </a>
+      </div>
+      <div id="cta-en-2" class="hidden bg-white/10 border border-white/20 rounded-lg p-5 text-white/90 max-w-xl mx-auto mt-4">
+        <p class="font-semibold mb-1">🌐 This service is available only in Spanish.</p>
+        <p class="text-sm text-steel-200">Switch language to <strong>ES</strong> in the top menu to continue.</p>
+      </div>
+    </div>
+  </section>
+
+  {/* Cálculo + gate de captura de leads. JS puro (Pitfall U: nada de TypeScript en define:vars). */}
+  <script define:vars={{ LEADS_API_URL: 'https://leads.prodcont.com/api/leads' }}>
+    const tMPInput = document.getElementById('tMP');
+    const tMMInput = document.getElementById('tMM');
+    const tTWInput = document.getElementById('tTW');
+
+    const satOperarioOut = document.getElementById('satOperario');
+    const diagnosticoOut = document.getElementById('diagnostico');
+    const repartoOut = document.getElementById('reparto');
+    const satMaquinaOut = document.getElementById('satMaquina');
+    const nMaquinasOut = document.getElementById('nMaquinas');
+    const recomendacionOut = document.getElementById('recomendacion');
+    const adyacentesOut = document.getElementById('adyacentes');
+    const capacidadOut = document.getElementById('capacidad');
+    const avisoOut = document.getElementById('aviso');
+
+    function calcular() {
+      const mp = Math.max(0, parseFloat(tMPInput.value) || 0);
+      const mm = Math.max(0, parseFloat(tMMInput.value) || 0);
+      const tw = Math.max(0, parseFloat(tTWInput.value) || 0);
+
+      const ciclo = mp + Math.max(mm, tw);
+      const trabajoOperario = mp + mm;
+
+      const aviso = [];
+      if (ciclo <= 0) {
+        satOperarioOut.textContent = '—';
+        satMaquinaOut.textContent = '—';
+        nMaquinasOut.textContent = '—';
+        diagnosticoOut.textContent = '';
+        repartoOut.innerHTML = '';
+        recomendacionOut.textContent = '';
+        adyacentesOut.innerHTML = '';
+        capacidadOut.innerHTML = '';
+        avisoOut.textContent = 'Introduce al menos un tiempo mayor que cero.';
+        return;
+      }
+      if (mm > tw && tw > 0) {
+        aviso.push('El trabajo manual con máquina en marcha (MM) supera el trabajo automático (TW). Revisa la medición: MM se solapa dentro del tiempo de marcha.');
+      }
+
+      const satOperario = (trabajoOperario / ciclo) * 100;
+      const satMaquina = ((mm + tw) / ciclo) * 100;
+
+      satOperarioOut.textContent = satOperario.toFixed(1) + '%';
+      satMaquinaOut.textContent = satMaquina.toFixed(1) + '%';
+
+      if (satOperario >= 90) {
+        diagnosticoOut.innerHTML = '<span class="text-emerald-300 font-semibold">✓ Utilización óptima</span><br><span class="text-white/70 text-sm">El operario está ocupado casi todo el ciclo.</span>';
+      } else if (satOperario >= 70) {
+        diagnosticoOut.innerHTML = '<span class="text-emerald-300 font-semibold">✓ Margen razonable</span><br><span class="text-white/70 text-sm">Puesto productivo con tiempo libre contenido.</span>';
+      } else if (satOperario >= 50) {
+        diagnosticoOut.innerHTML = '<span class="text-amber-300 font-semibold">⚠ Oportunidad de más trabajo</span><br><span class="text-white/70 text-sm">Hay margen para asignar más operaciones u otra máquina.</span>';
+      } else {
+        diagnosticoOut.innerHTML = '<span class="text-rose-300 font-semibold">● Baja saturación</span><br><span class="text-white/70 text-sm">Reparto ineficiente: el operario está subutilizado en este ciclo.</span>';
+      }
+
+      const lineas = [];
+      lineas.push('  MP ' + ((mp / ciclo) * 100).toFixed(1) + '%  (' + mp.toFixed(2) + ' min)');
+      lineas.push('  MM ' + ((mm / ciclo) * 100).toFixed(1) + '%  (' + mm.toFixed(2) + ' min)');
+      lineas.push('  TW ' + ((tw / ciclo) * 100).toFixed(1) + '%  (' + tw.toFixed(2) + ' min)');
+      lineas.push('  Ciclo ' + ciclo.toFixed(2) + ' min');
+      repartoOut.innerHTML = lineas.join('<br>');
+
+      let n = 1;
+      const nExacto = trabajoOperario > 0 ? ciclo / trabajoOperario : 0;
+      if (nExacto > 1) {
+        const nBajo = Math.floor(nExacto);
+        const nAlto = Math.ceil(nExacto);
+        const distBajo = nExacto - nBajo;
+        const distAlto = nAlto - nExacto;
+        n = distBajo <= distAlto ? nBajo : nAlto;
+        if (n < 1) n = 1;
+      }
+      nMaquinasOut.textContent = n.toString();
+      nMaquinasOut.title = 'Exacto: ' + nExacto.toFixed(2);
+
+      const ocupacionN = (trabajoOperario * n) / ciclo * 100;
+      if (nExacto <= 1) {
+        recomendacionOut.innerHTML = '<span class="text-amber-300 font-semibold">⚠ Una máquina por operario</span><br><span class="text-white/70 text-sm">El tiempo manual por ciclo absorbe casi todo el ciclo: no compensa asignar una segunda máquina.</span>';
+      } else {
+        recomendacionOut.innerHTML = '<span class="text-emerald-300 font-semibold">✓ Asignar ' + n + ' máquinas</span><br><span class="text-white/70 text-sm">El operario quedaría ocupado al ' + ocupacionN.toFixed(0) + '% del ciclo. Valor exacto: ' + nExacto.toFixed(2) + '.</span>';
+      }
+
+      const ady = [];
+      [n - 1, n, n + 1].forEach(function (cand) {
+        if (cand < 1) return;
+        const ocup = (trabajoOperario * cand) / ciclo * 100;
+        const marca = cand === n ? ' ◄' : '';
+        ady.push('  ' + cand + ' máq: ocupación ' + ocup.toFixed(0) + '%' + marca);
+      });
+      adyacentesOut.innerHTML = ady.join('<br>');
+
+      const piezasHora = ciclo > 0 ? 60 / ciclo : 0;
+      const capacidad = [];
+      capacidad.push('  1 máquina:  ' + piezasHora.toFixed(1) + ' pzas/h');
+      if (n > 1) {
+        capacidad.push('  ' + n + ' máquinas: ' + (piezasHora * n).toFixed(1) + ' pzas/h');
+      }
+      capacidadOut.innerHTML = capacidad.join('<br>');
+
+      avisoOut.textContent = aviso.join(' ');
+    }
+
+    // Gate de resultados: solo se calcula y muestra tras capturar email + empresa
+    let desbloqueado = false;
+
+    [tMPInput, tMMInput, tTWInput].forEach(function (el) {
+      el.addEventListener('input', function () { if (desbloqueado) calcular(); });
+      el.addEventListener('change', function () { if (desbloqueado) calcular(); });
+    });
+
+    // Captura de leads
+    const leadForm = document.getElementById('lead-form');
+    const leadEmail = document.getElementById('lead-email');
+    const leadEmpresa = document.getElementById('lead-empresa');
+    const leadBtn = document.getElementById('lead-btn');
+    const leadStatus = document.getElementById('lead-status');
+
+    leadForm && leadForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!leadEmail || !leadBtn || !leadStatus) return;
+      const email = leadEmail.value.trim();
+      const empresa = leadEmpresa ? leadEmpresa.value.trim() : '';
+      if (!email || !empresa) return;
+
+      leadBtn.disabled = true;
+      leadBtn.textContent = 'Calculando...';
+      leadStatus.textContent = '';
+      leadStatus.className = 'mt-2 text-xs text-white/70';
+
+      try {
+        const resp = await fetch(LEADS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            source: 'asetemyt-hombre-maquinas',
+            empresa: empresa,
+            context: {
+              mp: parseFloat(tMPInput.value),
+              mm: parseFloat(tMMInput.value),
+              tw: parseFloat(tTWInput.value),
+              pagina: 'asetemyt/hombre-maquina',
+            },
+          }),
+        });
+
+        if (resp.ok) {
+          desbloqueado = true;
+          const gate = document.getElementById('lead-gate');
+          const resultados = document.getElementById('resultados');
+          if (gate) gate.classList.add('hidden');
+          if (resultados) resultados.classList.remove('hidden');
+          calcular();
+        } else {
+          const err = await resp.json().catch(function () { return {}; });
+          throw new Error(err.error || 'Error en el servidor');
+        }
+      } catch (err) {
+        leadStatus.textContent = '✗ ' + ((err && err.message) || 'No se pudo completar. Inténtalo de nuevo.');
+        leadStatus.className = 'mt-2 text-xs text-rose-300';
+      } finally {
+        leadBtn.disabled = false;
+        leadBtn.textContent = 'Calcular';
+      }
+    });
+  </script>
+
+  {/* Multi-idioma: oculta CTAs y la calculadora si lang === 'en' */}
+  <script>
+    import { getLang } from '../../lib/firebase';
+    function applyLang() {
+      const lang = getLang();
+      const ctaEs = document.getElementById('cta-es');
+      const ctaEn = document.getElementById('cta-en');
+      const ctaEs2 = document.getElementById('cta-es-2');
+      const ctaEn2 = document.getElementById('cta-en-2');
+      const calc = document.getElementById('calculadora');
+      if (lang === 'en') {
+        ctaEs?.classList.add('hidden');
+        ctaEs2?.classList.add('hidden');
+        calc?.classList.add('hidden');
+        ctaEn?.classList.remove('hidden');
+        ctaEn2?.classList.remove('hidden');
+      } else {
+        ctaEs?.classList.remove('hidden');
+        ctaEs2?.classList.remove('hidden');
+        calc?.classList.remove('hidden');
+        ctaEn?.classList.add('hidden');
+        ctaEn2?.classList.add('hidden');
+      }
+    }
+    applyLang();
+    window.addEventListener('langChange', applyLang);
+  </script>
+</Layout>
