@@ -26,6 +26,16 @@ const TITLES: Record<string, string> = {
   'optimizacion-procesos': 'Optimización de Procesos',
   'automatizacion-industrial': 'Automatización Industrial',
   'consultoria-lean': 'Consultoría Lean',
+  'consultoria-estrategica': 'Consultoría Estratégica',
+};
+
+// Title/meta por slug que prometen la consulta (sin cambiar la URL)
+const SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  'consultoria-estrategica': {
+    title: 'Consultoría estratégica para empresas industriales: pide tu consulta',
+    description:
+      'Consultores y empresas de consultoría estratégica para empresas industriales. Compara perfiles, revisa su experiencia y solicita una primera consulta para tu proyecto.',
+  },
 };
 
 const slugNorm = slugParam.toLowerCase();
@@ -33,8 +43,11 @@ const nombre = TITLES[slugNorm] || slugParam.replace(/-/g, ' ');
 
 const consultores = await listConsultoresByEspecialidad(db, slugNorm);
 
-const title = `Consultores y empresas de ${nombre} en España | Asetemyt`;
-const description = `${consultores.length} profesionales y empresas especializadas en ${nombre.toLowerCase()} en el directorio Asetemyt. Encuentra consultores, freelance y proveedores para tu proyecto.`;
+const seoOverride = SEO_OVERRIDES[slugNorm];
+const title = seoOverride?.title || `Consultores y empresas de ${nombre} en España | Asetemyt`;
+const description =
+  seoOverride?.description ||
+  `${consultores.length} profesionales y empresas especializadas en ${nombre.toLowerCase()} en el directorio Asetemyt. Encuentra consultores, freelance y proveedores para tu proyecto.`;
 const canonical = `https://asetemyt.com/directorio/especialidad/${slugNorm}`;
 
 const collectionSchema = {
