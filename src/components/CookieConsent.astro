@@ -171,7 +171,8 @@ const AD_CLIENT = 'ca-pub-4945197366693593';
       tag.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(AD_CLIENT);
       tag.dataset.consentAds = 'true';
       document.head.appendChild(tag);
-      // Rellena los bloques de anuncio presentes en la página (solo artículos del blog).
+      // Rellena los bloques de anuncio presentes en la página (artículos del
+      // blog y fichas no verificadas del directorio).
       for (const slot of document.querySelectorAll('ins.adsbygoogle')) {
         if (slot.getAttribute('data-adsbygoogle-status')) continue;
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (err) { /* AdSense aún no aprobado. */ }

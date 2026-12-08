@@ -25,6 +25,12 @@ const tipoColors: Record<string, string> = {
   software: 'bg-purple-100 text-purple-700',
 };
 
+// Unidad de anuncio de AdSense (misma que los artículos del blog). Solo se
+// muestra en fichas NO verificadas (decisión Micaot 2026-11-24): las fichas
+// verificadas (clientes de Stripe) se publican sin publicidad. El push del
+// bloque lo hace el banner de cookies al aceptar la categoría «publicidad».
+const AD_SLOT = '5151988311';
+
 // Ficha de software: parámetros comparables (migración 0004) y vocabulario de
 // valores enumerados — docs/parametros-comparador-software.md
 const isSoftware = entry.seccion === 'software';
@@ -334,6 +340,24 @@ if (entry.tipo === 'empresa') {
             <a href={`/verificar-ficha/?slug=${encodeURIComponent(entry.slug)}`} class="inline-block ml-3 mt-2 text-sm font-semibold text-primary-800 hover:underline">Ver ventajas y cómo funciona →</a>
           </div>
         </div>
+      </div>
+    )}
+
+    {/* Anuncio de AdSense: SOLO en fichas NO verificadas del directorio (decisión
+        Micaot 2026-11-24). Las fichas verificadas se muestran sin publicidad. Se
+        rellena únicamente si el visitante aceptó la categoría «publicidad» del
+        banner de cookies (el push lo hace el banner de consentimiento). */}
+    {!entry.verificado && AD_SLOT && (
+      <div class="my-8">
+        <p class="text-center text-xs text-steel-400 mb-2" data-field="adLabel">Publicidad</p>
+        <ins
+          class="adsbygoogle"
+          style="display:block; text-align:center;"
+          data-ad-client="ca-pub-4945197366693593"
+          data-ad-slot={AD_SLOT}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
       </div>
     )}
 
