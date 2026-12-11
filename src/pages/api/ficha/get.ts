@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
   // Return editable fields
   return new Response(JSON.stringify({
     nombre: found.listing.nombre || '',
+    lang: found.listing.lang === 'en' ? 'en' : 'es',
     descripcion: found.listing.descripcion || '',
     especialidades: found.listing.especialidades || [],
     servicios: found.listing.servicios || [],
@@ -35,6 +36,7 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
       linkedin: found.listing.contacto?.linkedin || '',
     },
     logo: found.listing.logo || '',
+    traducciones: found.listing.traducciones || {},
     verificado: found.listing.verificado || false,
   }), { status: 200 });
 };

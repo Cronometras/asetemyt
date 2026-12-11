@@ -131,6 +131,35 @@ import Layout from '../../layouts/Layout.astro';
               placeholder="Consultoría Lean&#10;Formación in-company&#10;Auditorías de procesos"></textarea>
           </div>
 
+          <!-- Traducción al idioma contrario (opcional) -->
+          <div class="border border-steel-200 rounded-xl p-5 bg-steel-50">
+            <h2 class="text-sm font-bold text-primary-800 mb-1">Traducción al <span data-tr-lang-name>inglés</span> (opcional)</h2>
+            <p class="text-xs text-steel-500 mb-4">
+              Lo que escribas aquí se mostrará cuando el visitante cambie el idioma del sitio.
+              Si dejas un campo en blanco, ese contenido se muestra en el idioma original de la ficha.
+              El nombre de la empresa no se traduce nunca.
+            </p>
+            <div class="space-y-4">
+              <div>
+                <label for="tr-descripcion" class="block text-sm font-semibold text-steel-700 mb-1">Descripción en <span data-tr-lang-name>inglés</span></label>
+                <textarea id="tr-descripcion" rows="4"
+                  class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
+                  placeholder="Describe tu empresa o servicios en el otro idioma..."></textarea>
+              </div>
+              <div>
+                <label for="tr-servicios" class="block text-sm font-semibold text-steel-700 mb-1">Servicios en <span data-tr-lang-name>inglés</span> (uno por línea, en el mismo orden que arriba)</label>
+                <textarea id="tr-servicios" rows="3"
+                  class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"></textarea>
+              </div>
+              <div>
+                <label for="tr-pais" class="block text-sm font-semibold text-steel-700 mb-1">País en <span data-tr-lang-name>inglés</span></label>
+                <input type="text" id="tr-pais"
+                  class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
+                  placeholder="Spain, France..." />
+              </div>
+            </div>
+          </div>
+
           <button type="submit" id="submitBtn"
             class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 rounded-lg transition-colors">
             Guardar Cambios
@@ -160,6 +189,10 @@ import Layout from '../../layouts/Layout.astro';
     alertEl.classList.remove('hidden');
   }
 
+  // Idioma propio de la ficha y de la traducción (idioma contrario).
+  let fichaLang: 'es' | 'en' = 'es';
+  let trLang: 'es' | 'en' = 'en';
+
   function fillForm(data: any) {
     const set = (id: string, value: string) => {
       const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
@@ -177,6 +210,16 @@ import Layout from '../../layouts/Layout.astro';
     set('logo', data.logo || '');
     set('especialidades', (data.especialidades || []).join(', '));
     set('servicios', (data.servicios || []).join('\n'));
+
+    // Traducción al idioma contrario (opcional)
+    fichaLang = data.lang === 'en' ? 'en' : 'es';
+    trLang = fichaLang === 'en' ? 'es' : 'en';
+    const trLangName = trLang === 'en' ? 'inglés' : 'español';
+    document.querySelectorAll('[data-tr-lang-name]').forEach((el) => { el.textContent = trLangName; });
+    const tr = (data.traducciones || {})[trLang] || {};
+    set('tr-descripcion', tr.descripcion || '');
+    set('tr-servicios', (tr.servicios || []).join('\n'));
+    set('tr-pais', tr.pais || '');
   }
 
   onAuthStateChanged(auth, async (user) => {
@@ -244,6 +287,19 @@ import Layout from '../../layouts/Layout.astro';
 
     const servicios = (document.getElementById('servicios') as HTMLTextAreaElement).value;
     if (servicios) updates.servicios = servicios.split('\n').map((s) => s.trim()).filter(Boolean);
+
+    // Traducción al idioma contrario: se envía siempre (campo vacío = quitar
+    // esa traducción; la ficha vuelve a mostrarse en su idioma original).
+    const trDescripcion = (document.getElementById('tr-descripcion') as HTMLTextAreaElement).value.trim();
+    const trServicios = (document.getElementById('tr-servicios') as HTMLTextAreaElement).value;
+    const trPais = (document.getElementById('tr-pais') as HTMLInputElement).value.trim();
+    updates.traducciones = {
+      [trLang]: {
+        descripcion: trDescripcion,
+        servicios: trServicios.split('\n').map((s) => s.trim()).filter(Boolean),
+        pais: trPais,
+      },
+    };
 
     try {
       const resp = await authFetch('/api/ficha/update', {
