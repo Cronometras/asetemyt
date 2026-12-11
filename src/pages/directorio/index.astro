@@ -62,8 +62,8 @@ const normCountry = (pais?: string) => {
 // Only embed the fields displayed in public cards, never contact/account data.
 const all = (await listConsultores(getDB(Astro.locals)))
   .filter(entry => entry.slug)
-  .map(({ slug, nombre, tipo, descripcion, especialidades, ubicacion, logo, verificado, destacado, createdAt }) => ({
-    slug, nombre, tipo, descripcion, especialidades,
+  .map(({ slug, nombre, tipo, lang, descripcion, especialidades, traducciones, ubicacion, logo, verificado, destacado, createdAt }) => ({
+    slug, nombre, tipo, lang, descripcion, especialidades, traducciones,
     ubicacion: { pais: normCountry(ubicacion?.pais), provincia: (ubicacion?.provincia || '').trim(), ciudad: (ubicacion?.ciudad || '').trim() },
     logo, verificado, destacado, createdAt,
   }));
