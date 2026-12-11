@@ -2,6 +2,14 @@
 export const prerender = false;
 import Layout from '../../../layouts/Layout.astro';
 import { getDB, listConsultoresByEspecialidad } from '../../../lib/d1';
+import { trField, contentLangs } from '../../../lib/content-i18n';
+import etiquetasRaw from '../../../data/etiquetas-i18n.json';
+
+// Etiquetas ES/EN de especialidades (chips). Fallback: el slug.
+const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+function etq(slug: string): Record<string, string> {
+  return etiquetas[slug] || { es: slug, en: slug };
+}
 
 const db = getDB(Astro.locals);
 const slugParam = Astro.params.slug || '';
@@ -160,10 +168,10 @@ const byTipo = {
               </div>
             </div>
             {c.descripcion && (
-              <p class="text-sm text-steel-600 line-clamp-3 mb-3">{c.descripcion}</p>
+              <p class="text-sm text-steel-600 line-clamp-3 mb-3" data-tr={JSON.stringify(trField(c, 'descripcion', c.descripcion) || {})}>{c.descripcion}</p>
             )}
             {c.ubicacion && c.ubicacion.ciudad && (
-              <p class="text-xs text-steel-500 mt-2">{c.ubicacion.ciudad}{c.ubicacion.pais ? `, ${c.ubicacion.pais}` : ''}</p>
+              <p class="text-xs text-steel-500 mt-2">{c.ubicacion.ciudad}{c.ubicacion.pais ? ', ' : ''}{c.ubicacion.pais ? <span data-tr={JSON.stringify(trField(c, 'pais', c.ubicacion.pais) || {})}>{c.ubicacion.pais}</span> : null}</p>
             )}
           </a>
         ))}
@@ -178,4 +186,10 @@ const byTipo = {
       </a>
     </div>
   </section>
+
+  {/* i18n: contenido de fichas al cambiar de idioma */}
+  <script>
+    import { applyContentI18n } from '../../../lib/content-i18n';
+    applyContentI18n();
+  </script>
 </Layout>

@@ -96,6 +96,14 @@ import Layout from '../layouts/Layout.astro';
     let dataLoaded = false;
     let activeFilter = 'all';
 
+    // Contenido de la ficha en el idioma activo (traducción si existe).
+    function trContent(s: any, field: string, orig: any): any {
+      const src: Lang = s.lang === 'en' ? 'en' : 'es';
+      const tgt: Lang = src === 'en' ? 'es' : 'en';
+      const v = lang === tgt ? s.traducciones?.[tgt]?.[field] : null;
+      return v ?? orig ?? '';
+    }
+
     function renderFilteredGrid() {
       renderGrid(activeFilter === 'all' ? allSoftware : allSoftware.filter(s =>
         [...(s.methods || []), ...(s.features || [])].some((value: string) =>
@@ -136,6 +144,7 @@ import Layout from '../layouts/Layout.astro';
           pricing: raw.pricing?.modelo || '', freeTrial: raw.pricing?.prueba_gratuita || '',
           target: raw.parametros?.target || '', languages: raw.parametros?.idiomas || [],
           url: raw.contacto?.web || '', description: raw.descripcion || '',
+          lang: raw.lang, traducciones: raw.traducciones || {},
         }) : raw).sort((a: any, b: any) => a.name.localeCompare(b.name));
         dataLoaded = true;
 
@@ -165,7 +174,7 @@ import Layout from '../layouts/Layout.astro';
             <p><span class="font-medium text-steel-700">${tr('pricing')}:</span> ${escapeHtml(s.pricing || 'Contactar')}</p>
             <p><span class="font-medium text-steel-700">${tr('target')}:</span> ${escapeHtml(s.targetSize || '—')}</p>
           </div>
-          ${s.features?.length ? `<p class="text-xs text-steel-500 line-clamp-2">${escapeHtml(s.features.slice(0, 4).join(' · '))}</p>` : ''}
+          ${s.features?.length ? `<p class="text-xs text-steel-500 line-clamp-2">${escapeHtml(((trContent(s, 'funcionalidades', s.features) || []) as string[]).slice(0, 4).join(' · '))}</p>` : ''}
           ${trialAvailable(s.freeTrial) ? `<span class="inline-block mt-2 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded font-medium">${tr('trialAvail')}</span>` : ''}
           ${s.videoSupport ? `<span class="inline-block mt-2 ml-1 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-medium">${tr('videoAvail')}</span>` : ''}
         </div>
@@ -246,7 +255,7 @@ import Layout from '../layouts/Layout.astro';
         </tr>
         <tr class="border-t border-steel-100">
           <td class="p-4 font-medium text-steel-700 text-sm">${tr('keyFeatures')}</td>
-          ${(selected as any[]).map(s => `<td class="p-4 text-sm"><ul class="text-xs text-steel-600 space-y-1">${(s.features||[]).map((f: string) => `<li class="flex items-start gap-1"><span class="text-accent-500 mt-0.5">•</span>${escapeHtml(f)}</li>`).join('')}</ul></td>`).join('')}
+          ${(selected as any[]).map(s => `<td class="p-4 text-sm"><ul class="text-xs text-steel-600 space-y-1">${((trContent(s, 'funcionalidades', s.features) || []) as string[]).map((f: string) => `<li class="flex items-start gap-1"><span class="text-accent-500 mt-0.5">•</span>${escapeHtml(f)}</li>`).join('')}</ul></td>`).join('')}
         </tr>
       `;
 

@@ -17,4 +17,6 @@ scripts/add-batch-*.mjs
 scripts/enrich-batch-*.mjs
 scripts/fix-camara-*.mjs
 scripts/.sa-*.json
+scripts/translate-fichas.py
+scripts/gen-etiquetas.py
 .wrangler/

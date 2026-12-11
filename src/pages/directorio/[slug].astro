@@ -9,14 +9,24 @@
   import { firestoreGet } from '../../lib/firestore-rest';
   import ContactSection from '../../components/ContactSection.astro';
   import { getDB, getConsultorBySlug, getSoftwareBySlug } from '../../lib/d1';
+  import { trField, contentLangs } from '../../lib/content-i18n';
+  import etiquetasRaw from '../../data/etiquetas-i18n.json';
 
-const db = getDB(Astro.locals);
-const slug = Astro.params.slug || '';
-const entry = await getConsultorBySlug(db, slug) || await getSoftwareBySlug(db, slug);
+  // Etiquetas ES/EN de especialidades y categorías (chips). Fallback: el slug.
+  const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+  function etq(slug: string): Record<string, string> {
+    return etiquetas[slug] || { es: slug, en: slug };
+  }
 
-if (!entry) {
-  return Astro.redirect('/directorio');
-}
+  const db = getDB(Astro.locals);
+  const slug = Astro.params.slug || '';
+  const entry = await getConsultorBySlug(db, slug) || await getSoftwareBySlug(db, slug);
+
+  if (!entry) {
+    return Astro.redirect('/directorio');
+  }
+
+  const { src: srcLang } = contentLangs(entry);
 
 const training = entry.verificado ? await firestoreGet((Astro.locals as any).runtime?.env || {}, 'formaciones_asetemyt', slug) : null;
 const tipoColors: Record<string, string> = {
@@ -54,39 +64,6 @@ function keyOr(value: string, map: Record<string, string>): string | null {
 function rawOr(value: string): string {
   return (value && String(value)) || DASH;
 }
-
-const catLabels: Record<string, string> = {
-  'medicion-tiempos': 'Medición de tiempos',
-  'metodos-predeterminados': 'Métodos predeterminados',
-  'ergonomia': 'Ergonomía',
-  'oee-monitoreo': 'OEE y monitorización',
-  'mes': 'MES',
-  'erp': 'ERP',
-  'wms': 'WMS',
-  'cmms': 'CMMS',
-  'aps': 'APS',
-  'scada-iot': 'SCADA / IoT',
-  'calidad-spc': 'Calidad / SPC',
-  'calidad-qms': 'Calidad / QMS',
-  'simulacion': 'Simulación',
-  'mineria-procesos': 'Minería de procesos',
-  'cad-plm': 'CAD / PLM',
-  'formacion-lean': 'Formación Lean',
-  'robotica-vision': 'Robótica y visión',
-  'auditorias': 'Auditorias',
-  'dms-gestion-diaria': 'DMS y gestión diaria',
-  'tableros-visuales': 'Tableros visuales',
-  'cmms-mantenimiento': 'CMMS y mantenimiento',
-  'mejora-continua': 'Mejora continua',
-  'almacenes-logistica': 'Almacén y logística',
-  'despliegue-estrategico': 'Despliegue estratégico',
-  'prevencion-prl': 'Prevención y PRL',
-  'evaluacion-ergonomia': 'Evaluación ergonómica',
-  'lms-gestion-jornada': 'Jornada y LMS',
-  'kpi-estrategia': 'KPI y estrategia',
-  'connected-worker': 'Operario conectado',
-  'twi-habilidades': 'TWI y habilidades',
-};
 
 type TechRow = { label: string; labelKey: string; value: string; valueKey: string | null };
 const techRows: TechRow[] = isSoftware ? [
@@ -184,7 +161,7 @@ if (entry.tipo === 'empresa') {
         {entry.descripcion && (
           <div class="mb-8">
             <h2 class="text-lg font-bold text-primary-800 mb-3" data-field="about">Acerca de</h2>
-            <p class="text-steel-600 leading-relaxed">{entry.descripcion}</p>
+            <p class="text-steel-600 leading-relaxed" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>
           </div>
         )}
 
@@ -198,7 +175,7 @@ if (entry.tipo === 'empresa') {
                 <h3 class="text-sm font-semibold text-steel-700 mb-2" data-field="categoriesLabel">Categorías</h3>
                 <div class="flex flex-wrap gap-2">
                   {entry.categorias.map((c: string) => (
-                    <span class="bg-steel-100 text-steel-700 px-3 py-1 rounded-lg text-sm font-medium">{catLabels[c] || c}</span>
+                    <span class="bg-steel-100 text-steel-700 px-3 py-1 rounded-lg text-sm font-medium" data-tr={JSON.stringify(etq(c))}>{etq(c)[srcLang] || etq(c).es}</span>
                   ))}
                 </div>
               </div>
@@ -228,12 +205,12 @@ if (entry.tipo === 'empresa') {
               <div class="mt-5">
                 <h3 class="text-sm font-semibold text-steel-700 mb-2" data-field="keyFeatures">Funciones clave</h3>
                 <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  {entry.funcionalidades.map((f: string) => (
+                  {entry.funcionalidades.map((f: string, i: number) => (
                     <li class="flex items-start gap-2 text-steel-600">
                       <svg class="w-5 h-5 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                       </svg>
-                      {f}
+                      <span data-tr={JSON.stringify(trField(entry, 'funcionalidades', f, i) || {})}>{f}</span>
                     </li>
                   ))}
                 </ul>
@@ -252,7 +229,7 @@ if (entry.tipo === 'empresa') {
                   href={`/directorio?especialidad=${esp}`}
                   class="bg-primary-50 text-primary-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-100 transition-colors"
                 >
-                  <span data-field={esp}>{esp.toUpperCase()}</span>
+                  <span data-tr={JSON.stringify(etq(esp))}>{etq(esp)[srcLang] || etq(esp).es}</span>
                 </a>
               ))}
             </div>
@@ -264,12 +241,12 @@ if (entry.tipo === 'empresa') {
           <div class="mb-8">
             <h2 class="text-lg font-bold text-primary-800 mb-3" data-field="servicesLabel">Servicios</h2>
             <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {entry.servicios.map((servicio: string) => (
+              {entry.servicios.map((servicio: string, i: number) => (
                 <li class="flex items-center gap-2 text-steel-600">
                   <svg class="w-5 h-5 text-accent-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
-                  {servicio}
+                  <span data-tr={JSON.stringify(trField(entry, 'servicios', servicio, i) || {})}>{servicio}</span>
                 </li>
               ))}
             </ul>
@@ -304,7 +281,7 @@ if (entry.tipo === 'empresa') {
                   {entry.ubicacion.pais && (
                     <>
                       <span class="text-steel-400">·</span>
-                      <span>{entry.ubicacion.pais}</span>
+                      <span data-tr={JSON.stringify(trField(entry, 'pais', entry.ubicacion.pais) || {})}>{entry.ubicacion.pais}</span>
                     </>
                   )}
                 </p>
@@ -436,9 +413,10 @@ if (entry.tipo === 'empresa') {
     </section>
   )}
 
-  {/* i18n: translate data-field labels on ficha pages */}
+  {/* i18n: translate data-field labels + data-tr content on ficha pages */}
   <script>
     import { t, getLang, type Lang } from '../../lib/firebase';
+    import { applyContentI18n } from '../../lib/content-i18n';
 
     let lang: Lang = getLang();
 
@@ -456,6 +434,7 @@ if (entry.tipo === 'empresa') {
     }) as EventListener);
 
     updateLabels();
+    applyContentI18n();
   </script>
 
   {/* Client-side: show edit CTA to the owner of this verified ficha */}

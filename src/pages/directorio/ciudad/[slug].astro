@@ -2,6 +2,14 @@
 export const prerender = false;
 import Layout from '../../../layouts/Layout.astro';
 import { getDB, listConsultoresByCity, getCitiesWithCounts, citySlug } from '../../../lib/d1';
+import { trField, contentLangs } from '../../../lib/content-i18n';
+import etiquetasRaw from '../../../data/etiquetas-i18n.json';
+
+// Etiquetas ES/EN de especialidades (chips). Fallback: el slug.
+const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+function etq(slug: string): Record<string, string> {
+  return etiquetas[slug] || { es: slug, en: slug };
+}
 
 const db = getDB(Astro.locals);
 const slugParam = Astro.params.slug || '';
@@ -139,12 +147,12 @@ const byTipo = {
               </div>
             </div>
             {c.descripcion && (
-              <p class="text-sm text-steel-600 line-clamp-3 mb-3">{c.descripcion}</p>
+              <p class="text-sm text-steel-600 line-clamp-3 mb-3" data-tr={JSON.stringify(trField(c, 'descripcion', c.descripcion) || {})}>{c.descripcion}</p>
             )}
             {c.especialidades && c.especialidades.length > 0 && (
               <div class="flex flex-wrap gap-1">
                 {c.especialidades.slice(0, 3).map((e: string) => (
-                  <span class="text-xs px-2 py-0.5 bg-steel-100 text-steel-600 rounded">{e}</span>
+                  <span class="text-xs px-2 py-0.5 bg-steel-100 text-steel-600 rounded" data-tr={JSON.stringify(etq(e))}>{etq(e)[contentLangs(c).src] || etq(e).es}</span>
                 ))}
                 {c.especialidades.length > 3 && (
                   <span class="text-xs px-2 py-0.5 text-steel-500">+{c.especialidades.length - 3}</span>
@@ -165,4 +173,10 @@ const byTipo = {
       </a>
     </div>
   </section>
+
+  {/* i18n: contenido de fichas al cambiar de idioma */}
+  <script>
+    import { applyContentI18n } from '../../../lib/content-i18n';
+    applyContentI18n();
+  </script>
 </Layout>

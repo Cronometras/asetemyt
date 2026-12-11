@@ -1,0 +1,3202 @@
+{
+ "5s": {
+  "en": "5S",
+  "es": "5S"
+ },
+ "Certificación MTM": {
+  "en": "Certificación mtm",
+  "es": "Certificación mtm"
+ },
+ "Consultoría": {
+  "en": "Consultoría",
+  "es": "Consultoría"
+ },
+ "Consultoría Estratégica": {
+  "en": "Consultoría estratégica",
+  "es": "Consultoría estratégica"
+ },
+ "Consultoría Industrial": {
+  "en": "Consultoría industrial",
+  "es": "Consultoría industrial"
+ },
+ "Consultoría Logística": {
+  "en": "Consultoría logística",
+  "es": "Consultoría logística"
+ },
+ "Consultoría de Operaciones": {
+  "en": "Consultoría de operaciones",
+  "es": "Consultoría de operaciones"
+ },
+ "Consultoría de Productividad": {
+  "en": "Consultoría de productividad",
+  "es": "Consultoría de productividad"
+ },
+ "Consultoría en Ingeniería": {
+  "en": "Consultoría en ingeniería",
+  "es": "Consultoría en ingeniería"
+ },
+ "Consultoría en Manufactura": {
+  "en": "Consultoría en manufactura",
+  "es": "Consultoría en manufactura"
+ },
+ "Costes Industriales": {
+  "en": "Costes industriales",
+  "es": "Costes industriales"
+ },
+ "Cronometraje Industrial": {
+  "en": "Cronometraje industrial",
+  "es": "Cronometraje industrial"
+ },
+ "Diseño de Almacenes": {
+  "en": "Diseño de almacenes",
+  "es": "Diseño de almacenes"
+ },
+ "Diseño de Fábricas": {
+  "en": "Diseño de fábricas",
+  "es": "Diseño de fábricas"
+ },
+ "Diseño de Proyectos": {
+  "en": "Diseño de proyectos",
+  "es": "Diseño de proyectos"
+ },
+ "Estudio de Métodos y Tiempos": {
+  "en": "Estudio de métodos y tiempos",
+  "es": "Estudio de métodos y tiempos"
+ },
+ "Estudio de Tiempos": {
+  "en": "Estudio de tiempos",
+  "es": "Estudio de tiempos"
+ },
+ "Formación Lean": {
+  "en": "Formación lean",
+  "es": "Formación lean"
+ },
+ "Formación MTM": {
+  "en": "Formación mtm",
+  "es": "Formación mtm"
+ },
+ "Gestión Industrial": {
+  "en": "Gestión industrial",
+  "es": "Gestión industrial"
+ },
+ "Gestión de Almacenes": {
+  "en": "Gestión de almacenes",
+  "es": "Gestión de almacenes"
+ },
+ "Gestión de Cadena de Suministro": {
+  "en": "Gestión de cadena de suministro",
+  "es": "Gestión de cadena de suministro"
+ },
+ "Industrial Engineering": {
+  "en": "Industrial engineering",
+  "es": "Industrial engineering"
+ },
+ "Ingeniería Industrial": {
+  "en": "Ingeniería industrial",
+  "es": "Ingeniería industrial"
+ },
+ "Ingeniería Logística": {
+  "en": "Ingeniería logística",
+  "es": "Ingeniería logística"
+ },
+ "Ingeniería de Métodos": {
+  "en": "Ingeniería de métodos",
+  "es": "Ingeniería de métodos"
+ },
+ "Ingeniería de Procesos": {
+  "en": "Ingeniería de procesos",
+  "es": "Ingeniería de procesos"
+ },
+ "International MTM Partners": {
+  "en": "International mtm partners",
+  "es": "International mtm partners"
+ },
+ "KPIs": {
+  "en": "Kpis",
+  "es": "Kpis"
+ },
+ "Lean Manufacturing": {
+  "en": "Lean manufacturing",
+  "es": "Lean manufacturing"
+ },
+ "MTM Methodology": {
+  "en": "Mtm methodology",
+  "es": "Mtm methodology"
+ },
+ "MTM Software": {
+  "en": "Mtm software",
+  "es": "Mtm software"
+ },
+ "MTM Solutions": {
+  "en": "Mtm solutions",
+  "es": "Mtm solutions"
+ },
+ "MTM Training": {
+  "en": "Mtm training",
+  "es": "Mtm training"
+ },
+ "Manufactura": {
+  "en": "Manufactura",
+  "es": "Manufactura"
+ },
+ "Manufacturing Process Improvement": {
+  "en": "Manufacturing process improvement",
+  "es": "Manufacturing process improvement"
+ },
+ "Manufacturing Productivity": {
+  "en": "Manufacturing productivity",
+  "es": "Manufacturing productivity"
+ },
+ "Medición Industrial": {
+  "en": "Medición industrial",
+  "es": "Medición industrial"
+ },
+ "Mejora Continua": {
+  "en": "Mejora continua",
+  "es": "Mejora continua"
+ },
+ "Mejora de Procesos": {
+  "en": "Mejora de procesos",
+  "es": "Mejora de procesos"
+ },
+ "Mejora de la Productividad": {
+  "en": "Mejora de la productividad",
+  "es": "Mejora de la productividad"
+ },
+ "Métodos y Tiempos Bedaux/OIT": {
+  "en": "Métodos y tiempos bedaux/oit",
+  "es": "Métodos y tiempos bedaux/oit"
+ },
+ "Normas": {
+  "en": "Normas",
+  "es": "Normas"
+ },
+ "Optimización de Operaciones": {
+  "en": "Optimización de operaciones",
+  "es": "Optimización de operaciones"
+ },
+ "Optimización de Procesos": {
+  "en": "Optimización de procesos",
+  "es": "Optimización de procesos"
+ },
+ "Reducción de Costes": {
+  "en": "Reducción de costes",
+  "es": "Reducción de costes"
+ },
+ "Retail Productivity": {
+  "en": "Retail productivity",
+  "es": "Retail productivity"
+ },
+ "Servicios de Ingeniería": {
+  "en": "Servicios de ingeniería",
+  "es": "Servicios de ingeniería"
+ },
+ "Six Sigma": {
+  "en": "Six sigma",
+  "es": "Six sigma"
+ },
+ "Software de Cronometraje": {
+  "en": "Software de cronometraje",
+  "es": "Software de cronometraje"
+ },
+ "Standardized Application": {
+  "en": "Standardized application",
+  "es": "Standardized application"
+ },
+ "Tecnología de Estudio de Tiempos": {
+  "en": "Tecnología de estudio de tiempos",
+  "es": "Tecnología de estudio de tiempos"
+ },
+ "Time & Motion Study": {
+  "en": "Time & motion study",
+  "es": "Time & motion study"
+ },
+ "Workforce Planning": {
+  "en": "Workforce planning",
+  "es": "Workforce planning"
+ },
+ "acustica-ingenieril": {
+  "en": "Acustica Ingenieril",
+  "es": "Acustica Ingenieril"
+ },
+ "adquisicion-de-datos": {
+  "en": "Adquisicion De Datos",
+  "es": "Adquisicion De Datos"
+ },
+ "agile": {
+  "en": "Agile",
+  "es": "Agile"
+ },
+ "agile-coaching": {
+  "en": "Agile Coaching",
+  "es": "Agile Coaching"
+ },
+ "agricultura": {
+  "en": "Agricultura",
+  "es": "Agricultura"
+ },
+ "agroindustria": {
+  "en": "Agroindustria",
+  "es": "Agroindustria"
+ },
+ "agua": {
+  "en": "Agua",
+  "es": "Agua"
+ },
+ "agua-digital": {
+  "en": "Agua Digital",
+  "es": "Agua Digital"
+ },
+ "aire-comprimido": {
+  "en": "Aire Comprimido",
+  "es": "Aire Comprimido"
+ },
+ "alarmas-industriales": {
+  "en": "Alarmas Industriales",
+  "es": "Alarmas Industriales"
+ },
+ "almacen-industrial": {
+  "en": "Almacen Industrial",
+  "es": "Almacen Industrial"
+ },
+ "almacenaje": {
+  "en": "Almacenaje",
+  "es": "Almacenaje"
+ },
+ "almacenaje-industrial": {
+  "en": "Almacenaje Industrial",
+  "es": "Almacenaje Industrial"
+ },
+ "almacenes-logistica": {
+  "en": "Warehousing & Logistics",
+  "es": "Almacén y logística"
+ },
+ "alta-tension": {
+  "en": "Alta Tension",
+  "es": "Alta Tension"
+ },
+ "analisis-causas-raiz": {
+  "en": "Analisis Causas Raiz",
+  "es": "Analisis Causas Raiz"
+ },
+ "analisis-de-carga-de-trabajo": {
+  "en": "Analisis De Carga De Trabajo",
+  "es": "Analisis De Carga De Trabajo"
+ },
+ "analisis-de-datos": {
+  "en": "Analisis De Datos",
+  "es": "Analisis De Datos"
+ },
+ "analisis-de-metodos-y-tiempos": {
+  "en": "Analisis De Metodos Y Tiempos",
+  "es": "Analisis De Metodos Y Tiempos"
+ },
+ "analisis-de-movimientos": {
+  "en": "Analisis De Movimientos",
+  "es": "Analisis De Movimientos"
+ },
+ "analisis-de-puestos": {
+  "en": "Analisis De Puestos",
+  "es": "Analisis De Puestos"
+ },
+ "analisis-de-tiempos": {
+  "en": "Analisis De Tiempos",
+  "es": "Analisis De Tiempos"
+ },
+ "analisis-procesos": {
+  "en": "Analisis Procesos",
+  "es": "Analisis Procesos"
+ },
+ "analitica-de-procesos": {
+  "en": "Analitica De Procesos",
+  "es": "Analitica De Procesos"
+ },
+ "analitica-de-produccion": {
+  "en": "Analitica De Produccion",
+  "es": "Analitica De Produccion"
+ },
+ "analitica-operaciones": {
+  "en": "Analitica Operaciones",
+  "es": "Analitica Operaciones"
+ },
+ "analitica-produccion": {
+  "en": "Analitica Produccion",
+  "es": "Analitica Produccion"
+ },
+ "andon": {
+  "en": "Andon",
+  "es": "Andon"
+ },
+ "análisis de métodos": {
+  "en": "Análisis de métodos",
+  "es": "Análisis de métodos"
+ },
+ "análisis de paradas": {
+  "en": "Análisis de paradas",
+  "es": "Análisis de paradas"
+ },
+ "apqp": {
+  "en": "Apqp",
+  "es": "Apqp"
+ },
+ "aps": {
+  "en": "APS",
+  "es": "APS"
+ },
+ "arquitectura": {
+  "en": "Arquitectura",
+  "es": "Arquitectura"
+ },
+ "asesoria": {
+  "en": "Asesoria",
+  "es": "Asesoria"
+ },
+ "asesoria-industrial": {
+  "en": "Asesoria Industrial",
+  "es": "Asesoria Industrial"
+ },
+ "asesoria-ingenieria": {
+  "en": "Asesoria Ingenieria",
+  "es": "Asesoria Ingenieria"
+ },
+ "asesoria-tecnica": {
+  "en": "Asesoria Tecnica",
+  "es": "Asesoria Tecnica"
+ },
+ "aspiracion-y-filtrado": {
+  "en": "Aspiracion Y Filtrado",
+  "es": "Aspiracion Y Filtrado"
+ },
+ "auditoria-de-procesos": {
+  "en": "Auditoria De Procesos",
+  "es": "Auditoria De Procesos"
+ },
+ "auditoria-energetica": {
+  "en": "Auditoria Energetica",
+  "es": "Auditoria Energetica"
+ },
+ "auditorias": {
+  "en": "Audits",
+  "es": "Auditorias"
+ },
+ "auditorias-5s": {
+  "en": "5S Audits",
+  "es": "Auditorias 5S"
+ },
+ "auditorias-calidad": {
+  "en": "Auditorias Calidad",
+  "es": "Auditorias Calidad"
+ },
+ "auditorias-de-procesos": {
+  "en": "Auditorias De Procesos",
+  "es": "Auditorias De Procesos"
+ },
+ "auditorias-inspecciones": {
+  "en": "Auditorias Inspecciones",
+  "es": "Auditorias Inspecciones"
+ },
+ "automatizacion": {
+  "en": "Automatizacion",
+  "es": "Automatizacion"
+ },
+ "automatizacion-industrial": {
+  "en": "Industrial Automation",
+  "es": "Automatización Industrial"
+ },
+ "automatizacion-procesos": {
+  "en": "Automatizacion Procesos",
+  "es": "Automatizacion Procesos"
+ },
+ "automatizaciones": {
+  "en": "Automatizaciones",
+  "es": "Automatizaciones"
+ },
+ "automatización": {
+  "en": "Automatización",
+  "es": "Automatización"
+ },
+ "balanceo-de-linea": {
+  "en": "Balanceo De Linea",
+  "es": "Balanceo De Linea"
+ },
+ "balanceo-de-lineas": {
+  "en": "Balanceo De Lineas",
+  "es": "Balanceo De Lineas"
+ },
+ "bandas-transportadoras": {
+  "en": "Bandas Transportadoras",
+  "es": "Bandas Transportadoras"
+ },
+ "bedaux": {
+  "en": "Bedaux",
+  "es": "Bedaux"
+ },
+ "bienestar-laboral": {
+  "en": "Bienestar Laboral",
+  "es": "Bienestar Laboral"
+ },
+ "black-belt": {
+  "en": "Black Belt",
+  "es": "Black Belt"
+ },
+ "bpm": {
+  "en": "Bpm",
+  "es": "Bpm"
+ },
+ "business-agility": {
+  "en": "Business Agility",
+  "es": "Business Agility"
+ },
+ "business-intelligence": {
+  "en": "Business Intelligence",
+  "es": "Business Intelligence"
+ },
+ "cad-plm": {
+  "en": "CAD / PLM",
+  "es": "CAD / PLM"
+ },
+ "cadena-de-suministro": {
+  "en": "Cadena De Suministro",
+  "es": "Cadena De Suministro"
+ },
+ "cadena-de-suministros": {
+  "en": "Cadena De Suministros",
+  "es": "Cadena De Suministros"
+ },
+ "cadena-suministro": {
+  "en": "Cadena Suministro",
+  "es": "Cadena Suministro"
+ },
+ "calibracion": {
+  "en": "Calibracion",
+  "es": "Calibracion"
+ },
+ "calidad": {
+  "en": "Quality",
+  "es": "Calidad Industrial"
+ },
+ "calidad-industrial": {
+  "en": "Calidad Industrial",
+  "es": "Calidad Industrial"
+ },
+ "calidad-inspeccion": {
+  "en": "Calidad Inspeccion",
+  "es": "Calidad Inspeccion"
+ },
+ "calidad-iso": {
+  "en": "Calidad Iso",
+  "es": "Calidad Iso"
+ },
+ "calidad-qms": {
+  "en": "Quality / QMS",
+  "es": "Calidad / QMS"
+ },
+ "calidad-spc": {
+  "en": "Quality / SPC",
+  "es": "Calidad / SPC"
+ },
+ "cambio-cultural": {
+  "en": "Cambio Cultural",
+  "es": "Cambio Cultural"
+ },
+ "capacidad-finita": {
+  "en": "Capacidad Finita",
+  "es": "Capacidad Finita"
+ },
+ "capacitacion-empresarial": {
+  "en": "Capacitacion Empresarial",
+  "es": "Capacitacion Empresarial"
+ },
+ "capacitacion-industrial": {
+  "en": "Capacitacion Industrial",
+  "es": "Capacitacion Industrial"
+ },
+ "captura-de-datos": {
+  "en": "Captura De Datos",
+  "es": "Captura De Datos"
+ },
+ "certificacion": {
+  "en": "Certificacion",
+  "es": "Certificacion"
+ },
+ "certificacion-energetica": {
+  "en": "Certificacion Energetica",
+  "es": "Certificacion Energetica"
+ },
+ "certificacion-profesional": {
+  "en": "Professional Certification",
+  "es": "Certificacion Profesional"
+ },
+ "checklists": {
+  "en": "Checklists",
+  "es": "Checklists"
+ },
+ "checklists-auditorias": {
+  "en": "Checklists Auditorias",
+  "es": "Checklists Auditorias"
+ },
+ "ciberseguridad-industrial": {
+  "en": "Ciberseguridad Industrial",
+  "es": "Ciberseguridad Industrial"
+ },
+ "ciclo-del-agua": {
+  "en": "Ciclo Del Agua",
+  "es": "Ciclo Del Agua"
+ },
+ "ciencia-de-datos": {
+  "en": "Ciencia De Datos",
+  "es": "Ciencia De Datos"
+ },
+ "climatizacion-y-biomasa": {
+  "en": "Climatizacion Y Biomasa",
+  "es": "Climatizacion Y Biomasa"
+ },
+ "cmms": {
+  "en": "CMMS",
+  "es": "CMMS"
+ },
+ "cmms-gmao": {
+  "en": "CMMS Gmao",
+  "es": "CMMS Gmao"
+ },
+ "cmms-mantenimiento": {
+  "en": "CMMS Maintenance",
+  "es": "CMMS y mantenimiento"
+ },
+ "cnc": {
+  "en": "Cnc",
+  "es": "Cnc"
+ },
+ "coaching": {
+  "en": "Coaching",
+  "es": "Coaching"
+ },
+ "comercio": {
+  "en": "Comercio",
+  "es": "Comercio"
+ },
+ "componentes-industriales": {
+  "en": "Componentes Industriales",
+  "es": "Componentes Industriales"
+ },
+ "comunicaciones-inalambricas": {
+  "en": "Comunicaciones Inalambricas",
+  "es": "Comunicaciones Inalambricas"
+ },
+ "comunidad-profesional": {
+  "en": "Comunidad Profesional",
+  "es": "Comunidad Profesional"
+ },
+ "confiabilidad": {
+  "en": "Confiabilidad",
+  "es": "Confiabilidad"
+ },
+ "confiabilidad-industrial": {
+  "en": "Confiabilidad Industrial",
+  "es": "Confiabilidad Industrial"
+ },
+ "connected-worker": {
+  "en": "Connected Worker",
+  "es": "Operario conectado"
+ },
+ "construccion": {
+  "en": "Construccion",
+  "es": "Construccion"
+ },
+ "construccion-industrial": {
+  "en": "Construccion Industrial",
+  "es": "Construccion Industrial"
+ },
+ "construccion-sostenible": {
+  "en": "Construccion Sostenible",
+  "es": "Construccion Sostenible"
+ },
+ "consultoria": {
+  "en": "Consultoria",
+  "es": "Consultoria"
+ },
+ "consultoria-5s": {
+  "en": "Consultoria 5S",
+  "es": "Consultoria 5S"
+ },
+ "consultoria-calidad": {
+  "en": "Consultoria Calidad",
+  "es": "Consultoria Calidad"
+ },
+ "consultoria-de-calidad": {
+  "en": "Consultoria De Calidad",
+  "es": "Consultoria De Calidad"
+ },
+ "consultoria-de-gestion": {
+  "en": "Consultoria De Gestion",
+  "es": "Consultoria De Gestion"
+ },
+ "consultoria-de-negocio": {
+  "en": "Consultoria De Negocio",
+  "es": "Consultoria De Negocio"
+ },
+ "consultoria-de-operaciones": {
+  "en": "Operations Consulting",
+  "es": "Consultoria De Operaciones"
+ },
+ "consultoria-de-personas": {
+  "en": "Consultoria De Personas",
+  "es": "Consultoria De Personas"
+ },
+ "consultoria-de-procesos": {
+  "en": "Consultoria De Procesos",
+  "es": "Consultoria De Procesos"
+ },
+ "consultoria-de-ti": {
+  "en": "Consultoria De Ti",
+  "es": "Consultoria De Ti"
+ },
+ "consultoria-digitalizacion": {
+  "en": "Consultoria Digitalizacion",
+  "es": "Consultoria Digitalizacion"
+ },
+ "consultoria-empresarial": {
+  "en": "Consultoria Empresarial",
+  "es": "Consultoria Empresarial"
+ },
+ "consultoria-empresas": {
+  "en": "Consultoria Empresas",
+  "es": "Consultoria Empresas"
+ },
+ "consultoria-energetica": {
+  "en": "Consultoria Energetica",
+  "es": "Consultoria Energetica"
+ },
+ "consultoria-erp": {
+  "en": "Consultoria ERP",
+  "es": "Consultoria ERP"
+ },
+ "consultoria-estrategica": {
+  "en": "Consultoría Estratégica",
+  "es": "Consultoría Estratégica"
+ },
+ "consultoria-gestion": {
+  "en": "Consultoria Gestion",
+  "es": "Consultoria Gestion"
+ },
+ "consultoria-industria-40": {
+  "en": "Consultoria Industria 40",
+  "es": "Consultoria Industria 40"
+ },
+ "consultoria-industrial": {
+  "en": "Industrial Consulting",
+  "es": "Consultoría Industrial"
+ },
+ "consultoria-ingenieria": {
+  "en": "Consultoria Ingenieria",
+  "es": "Consultoria Ingenieria"
+ },
+ "consultoria-ingenieria-industrial": {
+  "en": "Consultoria Ingenieria Industrial",
+  "es": "Consultoria Ingenieria Industrial"
+ },
+ "consultoria-lean": {
+  "en": "Consultoría Lean",
+  "es": "Consultoría Lean"
+ },
+ "consultoria-logistica": {
+  "en": "Consultoria Logistica",
+  "es": "Consultoria Logistica"
+ },
+ "consultoria-multidisciplinar": {
+  "en": "Consultoria Multidisciplinar",
+  "es": "Consultoria Multidisciplinar"
+ },
+ "consultoria-operacional": {
+  "en": "Consultoria Operacional",
+  "es": "Consultoria Operacional"
+ },
+ "consultoria-operaciones": {
+  "en": "Consultoria Operaciones",
+  "es": "Consultoria Operaciones"
+ },
+ "consultoria-operativa": {
+  "en": "Consultoria Operativa",
+  "es": "Consultoria Operativa"
+ },
+ "consultoria-organizacion-industrial": {
+  "en": "Consultoria Organizacion Industrial",
+  "es": "Consultoria Organizacion Industrial"
+ },
+ "consultoria-organizacional": {
+  "en": "Consultoria Organizacional",
+  "es": "Consultoria Organizacional"
+ },
+ "consultoria-procesos": {
+  "en": "Consultoria Procesos",
+  "es": "Consultoria Procesos"
+ },
+ "consultoria-pymes": {
+  "en": "Consultoria Pymes",
+  "es": "Consultoria Pymes"
+ },
+ "consultoria-technica": {
+  "en": "Consultoria Technica",
+  "es": "Consultoria Technica"
+ },
+ "consultoria-tecnica": {
+  "en": "Consultoria Tecnica",
+  "es": "Consultoria Tecnica"
+ },
+ "consultoria-tecnologica": {
+  "en": "Consultoria Tecnologica",
+  "es": "Consultoria Tecnologica"
+ },
+ "consultoría de negocio": {
+  "en": "Consultoría de negocio",
+  "es": "Consultoría de negocio"
+ },
+ "consultoría estratégica": {
+  "en": "Consultoría estratégica",
+  "es": "Consultoría estratégica"
+ },
+ "consultoría industrial": {
+  "en": "Consultoría industrial",
+  "es": "Consultoría industrial"
+ },
+ "consultoría internacional": {
+  "en": "Consultoría internacional",
+  "es": "Consultoría internacional"
+ },
+ "consultoría lean": {
+  "en": "Consultoría lean",
+  "es": "Consultoría lean"
+ },
+ "consultoría tecnológica": {
+  "en": "Consultoría tecnológica",
+  "es": "Consultoría tecnológica"
+ },
+ "consultoría_de_productividad": {
+  "en": "Consultoría De Productividad",
+  "es": "Consultoría De Productividad"
+ },
+ "contratacion-publica": {
+  "en": "Contratacion Publica",
+  "es": "Contratacion Publica"
+ },
+ "control-acceso": {
+  "en": "Control Acceso",
+  "es": "Control Acceso"
+ },
+ "control-de-calidad": {
+  "en": "Control De Calidad",
+  "es": "Control De Calidad"
+ },
+ "control-de-obras": {
+  "en": "Control De Obras",
+  "es": "Control De Obras"
+ },
+ "control-de-procesos": {
+  "en": "Control De Procesos",
+  "es": "Control De Procesos"
+ },
+ "control-de-produccion": {
+  "en": "Control De Produccion",
+  "es": "Control De Produccion"
+ },
+ "control-estadistico": {
+  "en": "Control Estadistico",
+  "es": "Control Estadistico"
+ },
+ "control-horario": {
+  "en": "Control Horario",
+  "es": "Control Horario"
+ },
+ "control-industrial": {
+  "en": "Control Industrial",
+  "es": "Control Industrial"
+ },
+ "core-tools": {
+  "en": "Core Tools",
+  "es": "Core Tools"
+ },
+ "corporate-finance": {
+  "en": "Corporate Finance",
+  "es": "Corporate Finance"
+ },
+ "cost-control": {
+  "en": "Cost Control",
+  "es": "Cost Control"
+ },
+ "costes": {
+  "en": "Costes",
+  "es": "Costes"
+ },
+ "costes-industriales": {
+  "en": "Costes Industriales",
+  "es": "Costes Industriales"
+ },
+ "costes-produccion": {
+  "en": "Costes Produccion",
+  "es": "Costes Produccion"
+ },
+ "costes_industriales": {
+  "en": "Costes Industriales",
+  "es": "Costes Industriales"
+ },
+ "crm-personalizado": {
+  "en": "Crm Personalizado",
+  "es": "Crm Personalizado"
+ },
+ "cronometraje": {
+  "en": "Time Study",
+  "es": "Cronometraje Industrial"
+ },
+ "cronometraje-industrial": {
+  "en": "Industrial Time Study",
+  "es": "Cronometraje Industrial"
+ },
+ "cronometraje_industrial": {
+  "en": "Cronometraje Industrial",
+  "es": "Cronometraje Industrial"
+ },
+ "cultura-lean": {
+  "en": "Cultura Lean",
+  "es": "Cultura Lean"
+ },
+ "cumplimiento-normativo": {
+  "en": "Cumplimiento Normativo",
+  "es": "Cumplimiento Normativo"
+ },
+ "cursos": {
+  "en": "Cursos",
+  "es": "Cursos"
+ },
+ "datos-utillaje": {
+  "en": "Datos Utillaje",
+  "es": "Datos Utillaje"
+ },
+ "desarrollo de negocio": {
+  "en": "Desarrollo de negocio",
+  "es": "Desarrollo de negocio"
+ },
+ "desarrollo de personas": {
+  "en": "Desarrollo de personas",
+  "es": "Desarrollo de personas"
+ },
+ "desarrollo-empresarial": {
+  "en": "Desarrollo Empresarial",
+  "es": "Desarrollo Empresarial"
+ },
+ "desarrollo-organizacional": {
+  "en": "Desarrollo Organizacional",
+  "es": "Desarrollo Organizacional"
+ },
+ "desarrollo-tecnologico": {
+  "en": "Desarrollo Tecnologico",
+  "es": "Desarrollo Tecnologico"
+ },
+ "despilfarros": {
+  "en": "Despilfarros",
+  "es": "Despilfarros"
+ },
+ "despliegue-estrategico": {
+  "en": "Strategy Deployment",
+  "es": "Despliegue estratégico"
+ },
+ "diagnostico-de-fallos": {
+  "en": "Diagnostico De Fallos",
+  "es": "Diagnostico De Fallos"
+ },
+ "diagnostico-de-procesos": {
+  "en": "Diagnostico De Procesos",
+  "es": "Diagnostico De Procesos"
+ },
+ "digital-thread": {
+  "en": "Digital Thread",
+  "es": "Digital Thread"
+ },
+ "digitalizacion": {
+  "en": "Digitalizacion",
+  "es": "Digitalizacion"
+ },
+ "digitalizacion-industrial": {
+  "en": "Digitalizacion Industrial",
+  "es": "Digitalizacion Industrial"
+ },
+ "digitalización de procesos": {
+  "en": "Digitalización de procesos",
+  "es": "Digitalización de procesos"
+ },
+ "direccion": {
+  "en": "Direccion",
+  "es": "Direccion"
+ },
+ "direccion-de-empresas": {
+  "en": "Direccion De Empresas",
+  "es": "Direccion De Empresas"
+ },
+ "direccion-de-obra": {
+  "en": "Direccion De Obra",
+  "es": "Direccion De Obra"
+ },
+ "direccion-de-proyectos": {
+  "en": "Direccion De Proyectos",
+  "es": "Direccion De Proyectos"
+ },
+ "diseno-almacenes": {
+  "en": "Diseno Almacenes",
+  "es": "Diseno Almacenes"
+ },
+ "diseno-de-almacenes": {
+  "en": "Diseno De Almacenes",
+  "es": "Diseno De Almacenes"
+ },
+ "diseno-de-plantas": {
+  "en": "Diseno De Plantas",
+  "es": "Diseno De Plantas"
+ },
+ "diseno-de-puestos": {
+  "en": "Diseno De Puestos",
+  "es": "Diseno De Puestos"
+ },
+ "diseno-industrial": {
+  "en": "Diseno Industrial",
+  "es": "Diseno Industrial"
+ },
+ "diseno-mecanico-3d": {
+  "en": "Diseno Mecanico 3d",
+  "es": "Diseno Mecanico 3d"
+ },
+ "diseno-organizacional": {
+  "en": "Diseno Organizacional",
+  "es": "Diseno Organizacional"
+ },
+ "diseno-organizativo": {
+  "en": "Diseno Organizativo",
+  "es": "Diseno Organizativo"
+ },
+ "diseño de producto": {
+  "en": "Diseño de producto",
+  "es": "Diseño de producto"
+ },
+ "distribucion": {
+  "en": "Distribucion",
+  "es": "Distribucion"
+ },
+ "dmaic": {
+  "en": "Dmaic",
+  "es": "Dmaic"
+ },
+ "dms-gestion-diaria": {
+  "en": "DMS & Daily Management",
+  "es": "DMS y gestión diaria"
+ },
+ "due-diligence": {
+  "en": "Due Diligence",
+  "es": "Due Diligence"
+ },
+ "ecodisenio": {
+  "en": "Ecodisenio",
+  "es": "Ecodisenio"
+ },
+ "edificacion": {
+  "en": "Edificacion",
+  "es": "Edificacion"
+ },
+ "eficiencia": {
+  "en": "Eficiencia",
+  "es": "Eficiencia"
+ },
+ "eficiencia-empresarial": {
+  "en": "Eficiencia Empresarial",
+  "es": "Eficiencia Empresarial"
+ },
+ "eficiencia-energetica": {
+  "en": "Eficiencia Energetica",
+  "es": "Eficiencia Energetica"
+ },
+ "eficiencia-operativa": {
+  "en": "Eficiencia Operativa",
+  "es": "Eficiencia Operativa"
+ },
+ "ejecucion-de-produccion": {
+  "en": "Ejecucion De Produccion",
+  "es": "Ejecucion De Produccion"
+ },
+ "ejecucion-estrategica": {
+  "en": "Ejecucion Estrategica",
+  "es": "Ejecucion Estrategica"
+ },
+ "electricidad": {
+  "en": "Electricidad",
+  "es": "Electricidad"
+ },
+ "empresa": {
+  "en": "Empresa",
+  "es": "Empresa"
+ },
+ "energia": {
+  "en": "Energia",
+  "es": "Energia"
+ },
+ "energia-inteligente": {
+  "en": "Energia Inteligente",
+  "es": "Energia Inteligente"
+ },
+ "energias": {
+  "en": "Energias",
+  "es": "Energias"
+ },
+ "energias-renovables": {
+  "en": "Energias Renovables",
+  "es": "Energias Renovables"
+ },
+ "ensayos": {
+  "en": "Ensayos",
+  "es": "Ensayos"
+ },
+ "ensayos-no-destructivos": {
+  "en": "Ensayos No Destructivos",
+  "es": "Ensayos No Destructivos"
+ },
+ "epc": {
+  "en": "Epc",
+  "es": "Epc"
+ },
+ "epcm": {
+  "en": "Epcm",
+  "es": "Epcm"
+ },
+ "eqms": {
+  "en": "Eqms",
+  "es": "Eqms"
+ },
+ "equilibrado-de-lineas": {
+  "en": "Equilibrado De Lineas",
+  "es": "Equilibrado De Lineas"
+ },
+ "equilibrado-lineas": {
+  "en": "Line Balancing",
+  "es": "Equilibrado Lineas"
+ },
+ "equilibrio-lineas": {
+  "en": "Equilibrio Lineas",
+  "es": "Equilibrio Lineas"
+ },
+ "equipamiento-industrial": {
+  "en": "Equipamiento Industrial",
+  "es": "Equipamiento Industrial"
+ },
+ "ergonomia": {
+  "en": "Ergonomics",
+  "es": "Ergonomía"
+ },
+ "ergonomia-industrial": {
+  "en": "Ergonomia Industrial",
+  "es": "Ergonomia Industrial"
+ },
+ "erp": {
+  "en": "ERP",
+  "es": "ERP"
+ },
+ "erp-industrial": {
+  "en": "ERP Industrial",
+  "es": "ERP Industrial"
+ },
+ "erp-ligero": {
+  "en": "ERP Ligero",
+  "es": "ERP Ligero"
+ },
+ "erp-planificacion": {
+  "en": "ERP Planificacion",
+  "es": "ERP Planificacion"
+ },
+ "estampacion-metalica": {
+  "en": "Estampacion Metalica",
+  "es": "Estampacion Metalica"
+ },
+ "estandarizacion": {
+  "en": "Estandarizacion",
+  "es": "Estandarizacion"
+ },
+ "estrategia-industrial": {
+  "en": "Estrategia Industrial",
+  "es": "Estrategia Industrial"
+ },
+ "estrategia-operaciones": {
+  "en": "Estrategia Operaciones",
+  "es": "Estrategia Operaciones"
+ },
+ "estrategia-organizacional": {
+  "en": "Estrategia Organizacional",
+  "es": "Estrategia Organizacional"
+ },
+ "estructuras": {
+  "en": "Estructuras",
+  "es": "Estructuras"
+ },
+ "estudio-de-tiempos": {
+  "en": "Estudio De Tiempos",
+  "es": "Estudio De Tiempos"
+ },
+ "estudio-tiempos": {
+  "en": "Estudio Tiempos",
+  "es": "Estudio Tiempos"
+ },
+ "estudio_de_métodos_y_tiempos": {
+  "en": "Estudio De Métodos Y Tiempos",
+  "es": "Estudio De Métodos Y Tiempos"
+ },
+ "estudio_trabajo": {
+  "en": "Estudio Trabajo",
+  "es": "Estudio Trabajo"
+ },
+ "estudios-de-impacto-ambiental": {
+  "en": "Estudios De Impacto Ambiental",
+  "es": "Estudios De Impacto Ambiental"
+ },
+ "estudios-de-metodos-y-tiempos": {
+  "en": "Estudios De Metodos Y Tiempos",
+  "es": "Estudios De Metodos Y Tiempos"
+ },
+ "estudios-de-tiempos": {
+  "en": "Time Studies",
+  "es": "Estudios De Tiempos"
+ },
+ "estudios-energeticos": {
+  "en": "Estudios Energeticos",
+  "es": "Estudios Energeticos"
+ },
+ "estudios-mejora": {
+  "en": "Estudios Mejora",
+  "es": "Estudios Mejora"
+ },
+ "evaluacion-de-puestos": {
+  "en": "Evaluacion De Puestos",
+  "es": "Evaluacion De Puestos"
+ },
+ "evaluacion-de-riesgos": {
+  "en": "Evaluacion De Riesgos",
+  "es": "Evaluacion De Riesgos"
+ },
+ "evaluacion-de-riesgos-laborales": {
+  "en": "Evaluacion De Riesgos Laborales",
+  "es": "Evaluacion De Riesgos Laborales"
+ },
+ "evaluacion-del-desempeno": {
+  "en": "Evaluacion Del Desempeno",
+  "es": "Evaluacion Del Desempeno"
+ },
+ "evaluacion-ergonomia": {
+  "en": "Ergonomic Assessment",
+  "es": "Evaluación ergonómica"
+ },
+ "evaluacion-riesgos": {
+  "en": "Evaluacion Riesgos",
+  "es": "Evaluacion Riesgos"
+ },
+ "evolucion-industrial": {
+  "en": "Evolucion Industrial",
+  "es": "Evolucion Industrial"
+ },
+ "excelencia en gestión": {
+  "en": "Excelencia en gestión",
+  "es": "Excelencia en gestión"
+ },
+ "excelencia-operacional": {
+  "en": "Excelencia Operacional",
+  "es": "Excelencia Operacional"
+ },
+ "excelencia-operativa": {
+  "en": "Excelencia Operativa",
+  "es": "Excelencia Operativa"
+ },
+ "externalizacion-industrial": {
+  "en": "Externalizacion Industrial",
+  "es": "Externalizacion Industrial"
+ },
+ "fabricacion-aditiva": {
+  "en": "Fabricacion Aditiva",
+  "es": "Fabricacion Aditiva"
+ },
+ "facility-management": {
+  "en": "Facility Management",
+  "es": "Facility Management"
+ },
+ "factores-humanos": {
+  "en": "Factores Humanos",
+  "es": "Factores Humanos"
+ },
+ "fiabilidad": {
+  "en": "Fiabilidad",
+  "es": "Fiabilidad"
+ },
+ "flujo-de-produccion": {
+  "en": "Flujo De Produccion",
+  "es": "Flujo De Produccion"
+ },
+ "flujo-materiales": {
+  "en": "Flujo Materiales",
+  "es": "Flujo Materiales"
+ },
+ "fmea": {
+  "en": "Fmea",
+  "es": "Fmea"
+ },
+ "formacion": {
+  "en": "Training",
+  "es": "Formacion"
+ },
+ "formacion-corporativa": {
+  "en": "Formacion Corporativa",
+  "es": "Formacion Corporativa"
+ },
+ "formacion-fp": {
+  "en": "Formacion Fp",
+  "es": "Formacion Fp"
+ },
+ "formacion-industrial": {
+  "en": "Industrial Training",
+  "es": "Formación Industrial"
+ },
+ "formacion-lean": {
+  "en": "Lean Training",
+  "es": "Formación Lean"
+ },
+ "formacion-operarios": {
+  "en": "Formacion Operarios",
+  "es": "Formacion Operarios"
+ },
+ "formacion-profesional": {
+  "en": "Formacion Profesional",
+  "es": "Formacion Profesional"
+ },
+ "formacion-tecnica": {
+  "en": "Formacion Tecnica",
+  "es": "Formacion Tecnica"
+ },
+ "formación": {
+  "en": "Formación",
+  "es": "Formación"
+ },
+ "formación lean": {
+  "en": "Formación lean",
+  "es": "Formación lean"
+ },
+ "formularios-digitales": {
+  "en": "Formularios Digitales",
+  "es": "Formularios Digitales"
+ },
+ "gemba": {
+  "en": "Gemba",
+  "es": "Gemba"
+ },
+ "gemba-walk": {
+  "en": "Gemba Walk",
+  "es": "Gemba Walk"
+ },
+ "gemba-walks": {
+  "en": "Gemba Walks",
+  "es": "Gemba Walks"
+ },
+ "gemelo-digital": {
+  "en": "Gemelo Digital",
+  "es": "Gemelo Digital"
+ },
+ "generadores-de-vapor": {
+  "en": "Generadores De Vapor",
+  "es": "Generadores De Vapor"
+ },
+ "geotecnia": {
+  "en": "Geotecnia",
+  "es": "Geotecnia"
+ },
+ "gestion": {
+  "en": "Management",
+  "es": "Gestion"
+ },
+ "gestion-activos": {
+  "en": "Gestion Activos",
+  "es": "Gestion Activos"
+ },
+ "gestion-agil": {
+  "en": "Gestion Agil",
+  "es": "Gestion Agil"
+ },
+ "gestion-ambiental": {
+  "en": "Gestion Ambiental",
+  "es": "Gestion Ambiental"
+ },
+ "gestion-calidad": {
+  "en": "Gestion Calidad",
+  "es": "Gestion Calidad"
+ },
+ "gestion-capacidad": {
+  "en": "Gestion Capacidad",
+  "es": "Gestion Capacidad"
+ },
+ "gestion-competencias": {
+  "en": "Gestion Competencias",
+  "es": "Gestion Competencias"
+ },
+ "gestion-conocimiento": {
+  "en": "Gestion Conocimiento",
+  "es": "Gestion Conocimiento"
+ },
+ "gestion-de-activos": {
+  "en": "Gestion De Activos",
+  "es": "Gestion De Activos"
+ },
+ "gestion-de-activos-digitales": {
+  "en": "Gestion De Activos Digitales",
+  "es": "Gestion De Activos Digitales"
+ },
+ "gestion-de-calidad": {
+  "en": "Gestion De Calidad",
+  "es": "Gestion De Calidad"
+ },
+ "gestion-de-energia": {
+  "en": "Gestion De Energia",
+  "es": "Gestion De Energia"
+ },
+ "gestion-de-equipos": {
+  "en": "Gestion De Equipos",
+  "es": "Gestion De Equipos"
+ },
+ "gestion-de-id": {
+  "en": "Gestion De Id",
+  "es": "Gestion De Id"
+ },
+ "gestion-de-indicadores": {
+  "en": "Gestion De Indicadores",
+  "es": "Gestion De Indicadores"
+ },
+ "gestion-de-informacion": {
+  "en": "Gestion De Informacion",
+  "es": "Gestion De Informacion"
+ },
+ "gestion-de-inventario": {
+  "en": "Gestion De Inventario",
+  "es": "Gestion De Inventario"
+ },
+ "gestion-de-inventarios": {
+  "en": "Gestion De Inventarios",
+  "es": "Gestion De Inventarios"
+ },
+ "gestion-de-la-cadena-de-suministro": {
+  "en": "Gestion De La Cadena De Suministro",
+  "es": "Gestion De La Cadena De Suministro"
+ },
+ "gestion-de-la-calidad": {
+  "en": "Gestion De La Calidad",
+  "es": "Gestion De La Calidad"
+ },
+ "gestion-de-la-produccion": {
+  "en": "Gestion De La Produccion",
+  "es": "Gestion De La Produccion"
+ },
+ "gestion-de-materiales": {
+  "en": "Gestion De Materiales",
+  "es": "Gestion De Materiales"
+ },
+ "gestion-de-operaciones": {
+  "en": "Gestion De Operaciones",
+  "es": "Gestion De Operaciones"
+ },
+ "gestion-de-personal": {
+  "en": "Gestion De Personal",
+  "es": "Gestion De Personal"
+ },
+ "gestion-de-personas": {
+  "en": "Gestion De Personas",
+  "es": "Gestion De Personas"
+ },
+ "gestion-de-procesos": {
+  "en": "Gestion De Procesos",
+  "es": "Gestion De Procesos"
+ },
+ "gestion-de-produccion": {
+  "en": "Production Management",
+  "es": "Gestión de Producción"
+ },
+ "gestion-de-proyectos": {
+  "en": "Gestion De Proyectos",
+  "es": "Gestion De Proyectos"
+ },
+ "gestion-de-proyectos-industriales": {
+  "en": "Gestion De Proyectos Industriales",
+  "es": "Gestion De Proyectos Industriales"
+ },
+ "gestion-de-recursos": {
+  "en": "Gestion De Recursos",
+  "es": "Gestion De Recursos"
+ },
+ "gestion-de-riesgos": {
+  "en": "Gestion De Riesgos",
+  "es": "Gestion De Riesgos"
+ },
+ "gestion-de-stocks": {
+  "en": "Gestion De Stocks",
+  "es": "Gestion De Stocks"
+ },
+ "gestion-del-cambio": {
+  "en": "Gestion Del Cambio",
+  "es": "Gestion Del Cambio"
+ },
+ "gestion-del-capital-humano": {
+  "en": "Gestion Del Capital Humano",
+  "es": "Gestion Del Capital Humano"
+ },
+ "gestion-del-trabajo": {
+  "en": "Gestion Del Trabajo",
+  "es": "Gestion Del Trabajo"
+ },
+ "gestion-diaria": {
+  "en": "Gestion Diaria",
+  "es": "Gestion Diaria"
+ },
+ "gestion-documental": {
+  "en": "Gestion Documental",
+  "es": "Gestion Documental"
+ },
+ "gestion-empresarial": {
+  "en": "Gestion Empresarial",
+  "es": "Gestion Empresarial"
+ },
+ "gestion-energetica": {
+  "en": "Gestion Energetica",
+  "es": "Gestion Energetica"
+ },
+ "gestion-incidencias": {
+  "en": "Gestion Incidencias",
+  "es": "Gestion Incidencias"
+ },
+ "gestion-industrial": {
+  "en": "Gestion Industrial",
+  "es": "Gestion Industrial"
+ },
+ "gestion-integral": {
+  "en": "Gestion Integral",
+  "es": "Gestion Integral"
+ },
+ "gestion-inventarios": {
+  "en": "Gestion Inventarios",
+  "es": "Gestion Inventarios"
+ },
+ "gestion-laboral": {
+  "en": "Gestion Laboral",
+  "es": "Gestion Laboral"
+ },
+ "gestion-operativa": {
+  "en": "Gestion Operativa",
+  "es": "Gestion Operativa"
+ },
+ "gestion-personal": {
+  "en": "Gestion Personal",
+  "es": "Gestion Personal"
+ },
+ "gestion-procesos": {
+  "en": "Gestion Procesos",
+  "es": "Gestion Procesos"
+ },
+ "gestion-produccion": {
+  "en": "Production Management",
+  "es": "Gestion Produccion"
+ },
+ "gestion-proyectos": {
+  "en": "Gestion Proyectos",
+  "es": "Gestion Proyectos"
+ },
+ "gestion-riesgos": {
+  "en": "Gestion Riesgos",
+  "es": "Gestion Riesgos"
+ },
+ "gestion-taller": {
+  "en": "Gestion Taller",
+  "es": "Gestion Taller"
+ },
+ "gestion-turnos": {
+  "en": "Gestion Turnos",
+  "es": "Gestion Turnos"
+ },
+ "gestion-utillaje": {
+  "en": "Gestion Utillaje",
+  "es": "Gestion Utillaje"
+ },
+ "gestion-visual": {
+  "en": "Visual Management",
+  "es": "Gestion Visual"
+ },
+ "gestión de equipos": {
+  "en": "Gestión de equipos",
+  "es": "Gestión de equipos"
+ },
+ "grupos-autonomos": {
+  "en": "Grupos Autonomos",
+  "es": "Grupos Autonomos"
+ },
+ "historiador-de-datos": {
+  "en": "Historiador De Datos",
+  "es": "Historiador De Datos"
+ },
+ "homologacion": {
+  "en": "Homologacion",
+  "es": "Homologacion"
+ },
+ "homologacion-vehiculos": {
+  "en": "Homologacion Vehiculos",
+  "es": "Homologacion Vehiculos"
+ },
+ "huella-de-carbono": {
+  "en": "Huella De Carbono",
+  "es": "Huella De Carbono"
+ },
+ "i-d": {
+  "en": "I D",
+  "es": "I D"
+ },
+ "i-d-i": {
+  "en": "I D I",
+  "es": "I D I"
+ },
+ "ia": {
+  "en": "Ia",
+  "es": "Ia"
+ },
+ "iiot": {
+  "en": "Iiot",
+  "es": "Iiot"
+ },
+ "implantacion-odoo": {
+  "en": "Implantacion Odoo",
+  "es": "Implantacion Odoo"
+ },
+ "implantacion-tecnologica": {
+  "en": "Implantacion Tecnologica",
+  "es": "Implantacion Tecnologica"
+ },
+ "impresion-3d": {
+  "en": "Impresion 3d",
+  "es": "Impresion 3d"
+ },
+ "indicadores": {
+  "en": "Indicadores",
+  "es": "Indicadores"
+ },
+ "indicadores-clave": {
+  "en": "Indicadores Clave",
+  "es": "Indicadores Clave"
+ },
+ "industria": {
+  "en": "Industry",
+  "es": "Industria"
+ },
+ "industria-4-0": {
+  "en": "Industry 4.0",
+  "es": "Industria 4.0"
+ },
+ "industria-4.0": {
+  "en": "Industria 4.0",
+  "es": "Industria 4.0"
+ },
+ "industria-40": {
+  "en": "Industria 40",
+  "es": "Industria 40"
+ },
+ "industria-5-0": {
+  "en": "Industria 5 0",
+  "es": "Industria 5 0"
+ },
+ "industria-agroalimentaria": {
+  "en": "Industria Agroalimentaria",
+  "es": "Industria Agroalimentaria"
+ },
+ "industria-automocion": {
+  "en": "Industria Automocion",
+  "es": "Industria Automocion"
+ },
+ "industria-de-proceso": {
+  "en": "Industria De Proceso",
+  "es": "Industria De Proceso"
+ },
+ "industria-textil": {
+  "en": "Industria Textil",
+  "es": "Industria Textil"
+ },
+ "industrial-engineering": {
+  "en": "Industrial Engineering",
+  "es": "Industrial Engineering"
+ },
+ "industrial-operations": {
+  "en": "Industrial Operations",
+  "es": "Industrial Operations"
+ },
+ "industrial_engineering": {
+  "en": "Industrial Engineering",
+  "es": "Industrial Engineering"
+ },
+ "industrializacion": {
+  "en": "Industrializacion",
+  "es": "Industrializacion"
+ },
+ "informes-de-produccion": {
+  "en": "Informes De Produccion",
+  "es": "Informes De Produccion"
+ },
+ "informes-operativos": {
+  "en": "Informes Operativos",
+  "es": "Informes Operativos"
+ },
+ "ingenieria": {
+  "en": "Ingenieria",
+  "es": "Ingenieria"
+ },
+ "ingenieria-agricola": {
+  "en": "Ingenieria Agricola",
+  "es": "Ingenieria Agricola"
+ },
+ "ingenieria-agroalimentaria": {
+  "en": "Ingenieria Agroalimentaria",
+  "es": "Ingenieria Agroalimentaria"
+ },
+ "ingenieria-agua": {
+  "en": "Ingenieria Agua",
+  "es": "Ingenieria Agua"
+ },
+ "ingenieria-ambiental": {
+  "en": "Ingenieria Ambiental",
+  "es": "Ingenieria Ambiental"
+ },
+ "ingenieria-aplicada": {
+  "en": "Ingenieria Aplicada",
+  "es": "Ingenieria Aplicada"
+ },
+ "ingenieria-basica": {
+  "en": "Ingenieria Basica",
+  "es": "Ingenieria Basica"
+ },
+ "ingenieria-calidad": {
+  "en": "Ingenieria Calidad",
+  "es": "Ingenieria Calidad"
+ },
+ "ingenieria-civil": {
+  "en": "Ingenieria Civil",
+  "es": "Ingenieria Civil"
+ },
+ "ingenieria-de-calidad": {
+  "en": "Ingenieria De Calidad",
+  "es": "Ingenieria De Calidad"
+ },
+ "ingenieria-de-datos": {
+  "en": "Ingenieria De Datos",
+  "es": "Ingenieria De Datos"
+ },
+ "ingenieria-de-detalle": {
+  "en": "Ingenieria De Detalle",
+  "es": "Ingenieria De Detalle"
+ },
+ "ingenieria-de-edificacion": {
+  "en": "Ingenieria De Edificacion",
+  "es": "Ingenieria De Edificacion"
+ },
+ "ingenieria-de-fabricacion": {
+  "en": "Ingenieria De Fabricacion",
+  "es": "Ingenieria De Fabricacion"
+ },
+ "ingenieria-de-instalaciones": {
+  "en": "Ingenieria De Instalaciones",
+  "es": "Ingenieria De Instalaciones"
+ },
+ "ingenieria-de-metodos": {
+  "en": "Methods Engineering",
+  "es": "Ingeniería de Métodos"
+ },
+ "ingenieria-de-procesos": {
+  "en": "Ingenieria De Procesos",
+  "es": "Ingenieria De Procesos"
+ },
+ "ingenieria-de-proyectos": {
+  "en": "Ingenieria De Proyectos",
+  "es": "Ingenieria De Proyectos"
+ },
+ "ingenieria-detalle": {
+  "en": "Ingenieria Detalle",
+  "es": "Ingenieria Detalle"
+ },
+ "ingenieria-electrica": {
+  "en": "Ingenieria Electrica",
+  "es": "Ingenieria Electrica"
+ },
+ "ingenieria-energetica": {
+  "en": "Ingenieria Energetica",
+  "es": "Ingenieria Energetica"
+ },
+ "ingenieria-energia": {
+  "en": "Ingenieria Energia",
+  "es": "Ingenieria Energia"
+ },
+ "ingenieria-extremena": {
+  "en": "Ingenieria Extremena",
+  "es": "Ingenieria Extremena"
+ },
+ "ingenieria-industrial": {
+  "en": "Industrial Engineering",
+  "es": "Ingeniería Industrial"
+ },
+ "ingenieria-instalaciones": {
+  "en": "Ingenieria Instalaciones",
+  "es": "Ingenieria Instalaciones"
+ },
+ "ingenieria-lean": {
+  "en": "Ingenieria Lean",
+  "es": "Ingenieria Lean"
+ },
+ "ingenieria-logistica": {
+  "en": "Ingenieria Logistica",
+  "es": "Ingenieria Logistica"
+ },
+ "ingenieria-matematica": {
+  "en": "Ingenieria Matematica",
+  "es": "Ingenieria Matematica"
+ },
+ "ingenieria-mecanica": {
+  "en": "Ingenieria Mecanica",
+  "es": "Ingenieria Mecanica"
+ },
+ "ingenieria-medioambiental": {
+  "en": "Ingenieria Medioambiental",
+  "es": "Ingenieria Medioambiental"
+ },
+ "ingenieria-multidisciplinar": {
+  "en": "Ingenieria Multidisciplinar",
+  "es": "Ingenieria Multidisciplinar"
+ },
+ "ingenieria-naval": {
+  "en": "Ingenieria Naval",
+  "es": "Ingenieria Naval"
+ },
+ "ingenieria-organizacion-industrial": {
+  "en": "Ingenieria Organizacion Industrial",
+  "es": "Ingenieria Organizacion Industrial"
+ },
+ "ingenieria-procesos": {
+  "en": "Ingenieria Procesos",
+  "es": "Ingenieria Procesos"
+ },
+ "ingeniería de organización": {
+  "en": "Ingeniería de organización",
+  "es": "Ingeniería de organización"
+ },
+ "ingeniería de procesos": {
+  "en": "Ingeniería de procesos",
+  "es": "Ingeniería de procesos"
+ },
+ "ingeniería industrial": {
+  "en": "Ingeniería industrial",
+  "es": "Ingeniería industrial"
+ },
+ "ingeniería_industrial": {
+  "en": "Ingeniería Industrial",
+  "es": "Ingeniería Industrial"
+ },
+ "innovacion": {
+  "en": "Innovacion",
+  "es": "Innovacion"
+ },
+ "innovación": {
+  "en": "Innovación",
+  "es": "Innovación"
+ },
+ "inspeccion": {
+  "en": "Inspeccion",
+  "es": "Inspeccion"
+ },
+ "inspeccion-calidad": {
+  "en": "Inspeccion Calidad",
+  "es": "Inspeccion Calidad"
+ },
+ "inspeccion-estanterias": {
+  "en": "Inspeccion Estanterias",
+  "es": "Inspeccion Estanterias"
+ },
+ "inspeccion-industrial": {
+  "en": "Inspeccion Industrial",
+  "es": "Inspeccion Industrial"
+ },
+ "inspecciones": {
+  "en": "Inspecciones",
+  "es": "Inspecciones"
+ },
+ "instalaciones": {
+  "en": "Instalaciones",
+  "es": "Instalaciones"
+ },
+ "instalaciones-industriales": {
+  "en": "Instalaciones Industriales",
+  "es": "Instalaciones Industriales"
+ },
+ "instituto": {
+  "en": "Instituto",
+  "es": "Instituto"
+ },
+ "instrucciones-de-trabajo": {
+  "en": "Work Instructions",
+  "es": "Instrucciones De Trabajo"
+ },
+ "instrucciones-trabajo": {
+  "en": "Work Instructions",
+  "es": "Instrucciones Trabajo"
+ },
+ "integracion-datos": {
+  "en": "Integracion Datos",
+  "es": "Integracion Datos"
+ },
+ "integraciones-cad-cam": {
+  "en": "Integraciones CAD Cam",
+  "es": "Integraciones CAD Cam"
+ },
+ "inteligencia-artificial": {
+  "en": "Inteligencia Artificial",
+  "es": "Inteligencia Artificial"
+ },
+ "interim-management": {
+  "en": "Interim Management",
+  "es": "Interim Management"
+ },
+ "internacionalizacion": {
+  "en": "Internacionalizacion",
+  "es": "Internacionalizacion"
+ },
+ "intralogistica": {
+  "en": "Intralogistica",
+  "es": "Intralogistica"
+ },
+ "inventario": {
+  "en": "Inventario",
+  "es": "Inventario"
+ },
+ "iot": {
+  "en": "IoT",
+  "es": "IoT"
+ },
+ "ipd": {
+  "en": "Ipd",
+  "es": "Ipd"
+ },
+ "kaizen": {
+  "en": "Kaizen",
+  "es": "Kaizen"
+ },
+ "kanban": {
+  "en": "Kanban",
+  "es": "Kanban"
+ },
+ "kpi-estrategia": {
+  "en": "KPI & Strategy",
+  "es": "KPI y estrategia"
+ },
+ "labor_standards": {
+  "en": "Labor Standards",
+  "es": "Labor Standards"
+ },
+ "laboratorios-clinicos": {
+  "en": "Laboratorios Clinicos",
+  "es": "Laboratorios Clinicos"
+ },
+ "last-planner-system": {
+  "en": "Last Planner System",
+  "es": "Last Planner System"
+ },
+ "layout-industrial": {
+  "en": "Layout Industrial",
+  "es": "Layout Industrial"
+ },
+ "layout-planta": {
+  "en": "Layout Planta",
+  "es": "Layout Planta"
+ },
+ "lean": {
+  "en": "Lean Manufacturing",
+  "es": "Lean Manufacturing"
+ },
+ "lean management": {
+  "en": "Lean management",
+  "es": "Lean management"
+ },
+ "lean manufacturing": {
+  "en": "Lean manufacturing",
+  "es": "Lean manufacturing"
+ },
+ "lean service": {
+  "en": "Lean service",
+  "es": "Lean service"
+ },
+ "lean-administration": {
+  "en": "Lean Administration",
+  "es": "Lean Administration"
+ },
+ "lean-construction": {
+  "en": "Lean Construction",
+  "es": "Lean Construction"
+ },
+ "lean-factory": {
+  "en": "Lean Factory",
+  "es": "Lean Factory"
+ },
+ "lean-gestion": {
+  "en": "Lean Gestion",
+  "es": "Lean Gestion"
+ },
+ "lean-logistics": {
+  "en": "Lean Logistics",
+  "es": "Lean Logistics"
+ },
+ "lean-management": {
+  "en": "Lean Management",
+  "es": "Lean Management"
+ },
+ "lean-manufacturing": {
+  "en": "Lean Manufacturing",
+  "es": "Lean Manufacturing"
+ },
+ "lean-mejora-continua": {
+  "en": "Lean Mejora Continua",
+  "es": "Lean Mejora Continua"
+ },
+ "lean-office": {
+  "en": "Lean Office",
+  "es": "Lean Office"
+ },
+ "lean-services": {
+  "en": "Lean Services",
+  "es": "Lean Services"
+ },
+ "lean-six-sigma": {
+  "en": "Lean Six Sigma",
+  "es": "Lean Six Sigma"
+ },
+ "lean-supply-chain": {
+  "en": "Lean Supply Chain",
+  "es": "Lean Supply Chain"
+ },
+ "legalizacion-de-instalaciones": {
+  "en": "Legalizacion De Instalaciones",
+  "es": "Legalizacion De Instalaciones"
+ },
+ "legalizaciones": {
+  "en": "Legalizaciones",
+  "es": "Legalizaciones"
+ },
+ "licencias": {
+  "en": "Licencias",
+  "es": "Licencias"
+ },
+ "liderazgo": {
+  "en": "Liderazgo",
+  "es": "Liderazgo"
+ },
+ "llamadas-de-planta": {
+  "en": "Llamadas De Planta",
+  "es": "Llamadas De Planta"
+ },
+ "lms-gestion-jornada": {
+  "en": "Shift Management & LMS",
+  "es": "Jornada y LMS"
+ },
+ "logistica": {
+  "en": "Logistics",
+  "es": "Logistica"
+ },
+ "logistica-industrial": {
+  "en": "Industrial Logistics",
+  "es": "Logistica Industrial"
+ },
+ "logistica-interna": {
+  "en": "Logistica Interna",
+  "es": "Logistica Interna"
+ },
+ "logística": {
+  "en": "Logística",
+  "es": "Logística"
+ },
+ "management_consulting": {
+  "en": "Management Consulting",
+  "es": "Management Consulting"
+ },
+ "manejo-manual-de-cargas": {
+  "en": "Manejo Manual De Cargas",
+  "es": "Manejo Manual De Cargas"
+ },
+ "manpower_productivity": {
+  "en": "Manpower Productivity",
+  "es": "Manpower Productivity"
+ },
+ "mantenimiento": {
+  "en": "Maintenance",
+  "es": "Mantenimiento"
+ },
+ "mantenimiento-industrial": {
+  "en": "Mantenimiento Industrial",
+  "es": "Mantenimiento Industrial"
+ },
+ "mantenimiento-predictivo": {
+  "en": "Mantenimiento Predictivo",
+  "es": "Mantenimiento Predictivo"
+ },
+ "mantenimiento-preventivo": {
+  "en": "Mantenimiento Preventivo",
+  "es": "Mantenimiento Preventivo"
+ },
+ "mantenimiento-productivo": {
+  "en": "Mantenimiento Productivo",
+  "es": "Mantenimiento Productivo"
+ },
+ "manufactura": {
+  "en": "Manufactura",
+  "es": "Manufactura"
+ },
+ "manufacturing-excellence": {
+  "en": "Manufacturing Excellence",
+  "es": "Manufacturing Excellence"
+ },
+ "marcado-ce": {
+  "en": "Marcado Ce",
+  "es": "Marcado Ce"
+ },
+ "marketing industrial": {
+  "en": "Marketing industrial",
+  "es": "Marketing industrial"
+ },
+ "marketing-estrategico": {
+  "en": "Marketing Estrategico",
+  "es": "Marketing Estrategico"
+ },
+ "matriz-habilidades": {
+  "en": "Matriz Habilidades",
+  "es": "Matriz Habilidades"
+ },
+ "mecanizado": {
+  "en": "Mecanizado",
+  "es": "Mecanizado"
+ },
+ "mecatronica": {
+  "en": "Mecatronica",
+  "es": "Mecatronica"
+ },
+ "medicion-tiempos": {
+  "en": "Time Measurement",
+  "es": "Medición de tiempos"
+ },
+ "medicion-trabajo": {
+  "en": "Medicion Trabajo",
+  "es": "Medicion Trabajo"
+ },
+ "mediciones-ambientales": {
+  "en": "Mediciones Ambientales",
+  "es": "Mediciones Ambientales"
+ },
+ "medición de tiempos": {
+  "en": "Medición de tiempos",
+  "es": "Medición de tiempos"
+ },
+ "medio-ambiente": {
+  "en": "Medio Ambiente",
+  "es": "Medio Ambiente"
+ },
+ "medio-ambiente-industrial": {
+  "en": "Medio Ambiente Industrial",
+  "es": "Medio Ambiente Industrial"
+ },
+ "medio-ambiente-iso": {
+  "en": "Medio Ambiente Iso",
+  "es": "Medio Ambiente Iso"
+ },
+ "medioambiente": {
+  "en": "Medioambiente",
+  "es": "Medioambiente"
+ },
+ "mejora continua": {
+  "en": "Mejora continua",
+  "es": "Mejora continua"
+ },
+ "mejora de procesos": {
+  "en": "Mejora de procesos",
+  "es": "Mejora de procesos"
+ },
+ "mejora-continua": {
+  "en": "Continuous Improvement",
+  "es": "Mejora continua"
+ },
+ "mejora-de-gestion": {
+  "en": "Mejora De Gestion",
+  "es": "Mejora De Gestion"
+ },
+ "mejora-de-planta": {
+  "en": "Mejora De Planta",
+  "es": "Mejora De Planta"
+ },
+ "mejora-de-procesos": {
+  "en": "Process Improvement",
+  "es": "Mejora De Procesos"
+ },
+ "mejora-de-procesos-industriales": {
+  "en": "Mejora De Procesos Industriales",
+  "es": "Mejora De Procesos Industriales"
+ },
+ "mejora-de-productividad": {
+  "en": "Mejora De Productividad",
+  "es": "Mejora De Productividad"
+ },
+ "mejora-procesos": {
+  "en": "Mejora Procesos",
+  "es": "Mejora Procesos"
+ },
+ "mejora_de_procesos": {
+  "en": "Mejora De Procesos",
+  "es": "Mejora De Procesos"
+ },
+ "mejoramiento-de-procesos": {
+  "en": "Mejoramiento De Procesos",
+  "es": "Mejoramiento De Procesos"
+ },
+ "mentoring": {
+  "en": "Mentoring",
+  "es": "Mentoring"
+ },
+ "mentoría": {
+  "en": "Mentoría",
+  "es": "Mentoría"
+ },
+ "mes": {
+  "en": "MES",
+  "es": "MES"
+ },
+ "mes-mom": {
+  "en": "MES Mom",
+  "es": "MES Mom"
+ },
+ "mes-produccion": {
+  "en": "MES Produccion",
+  "es": "MES Produccion"
+ },
+ "methods_engineering": {
+  "en": "Methods Engineering",
+  "es": "Methods Engineering"
+ },
+ "metodologia-5s": {
+  "en": "Metodologia 5S",
+  "es": "Metodologia 5S"
+ },
+ "metodologias-agiles": {
+  "en": "Metodologias Agiles",
+  "es": "Metodologias Agiles"
+ },
+ "metodos-de-trabajo": {
+  "en": "Metodos De Trabajo",
+  "es": "Metodos De Trabajo"
+ },
+ "metodos-industriales": {
+  "en": "Metodos Industriales",
+  "es": "Metodos Industriales"
+ },
+ "metodos-predeterminados": {
+  "en": "Predetermined Time Systems",
+  "es": "Métodos predeterminados"
+ },
+ "metodos-tiempos": {
+  "en": "Metodos Tiempos",
+  "es": "Metodos Tiempos"
+ },
+ "metodos-y-tiempos": {
+  "en": "Time and Methods",
+  "es": "Metodos Y Tiempos"
+ },
+ "metodos_y_tiempos": {
+  "en": "Time and Methods",
+  "es": "Metodos Y Tiempos"
+ },
+ "metrologia": {
+  "en": "Metrologia",
+  "es": "Metrologia"
+ },
+ "metrología": {
+  "en": "Metrología",
+  "es": "Metrología"
+ },
+ "mineria": {
+  "en": "Mineria",
+  "es": "Mineria"
+ },
+ "mineria-procesos": {
+  "en": "Minería de procesos",
+  "es": "Minería de procesos"
+ },
+ "modelado-bim": {
+  "en": "Modelado Bim",
+  "es": "Modelado Bim"
+ },
+ "modelado-multifisico": {
+  "en": "Modelado Multifisico",
+  "es": "Modelado Multifisico"
+ },
+ "modelizacion-de-procesos": {
+  "en": "Modelizacion De Procesos",
+  "es": "Modelizacion De Procesos"
+ },
+ "mom": {
+  "en": "Mom",
+  "es": "Mom"
+ },
+ "monitoreo-de-condicion": {
+  "en": "Monitoreo De Condicion",
+  "es": "Monitoreo De Condicion"
+ },
+ "monitoreo-de-maquinas": {
+  "en": "Monitoreo De Maquinas",
+  "es": "Monitoreo De Maquinas"
+ },
+ "monitoreo-de-produccion": {
+  "en": "Monitoreo De Produccion",
+  "es": "Monitoreo De Produccion"
+ },
+ "monitoreo-produccion": {
+  "en": "Monitoreo Produccion",
+  "es": "Monitoreo Produccion"
+ },
+ "monitorizacion": {
+  "en": "Monitorizacion",
+  "es": "Monitorizacion"
+ },
+ "monitorizacion-maquinas": {
+  "en": "Machine Monitoring",
+  "es": "Monitorizacion Maquinas"
+ },
+ "monitorizacion-produccion": {
+  "en": "Monitorizacion Produccion",
+  "es": "Monitorizacion Produccion"
+ },
+ "montaje-industrial": {
+  "en": "Montaje Industrial",
+  "es": "Montaje Industrial"
+ },
+ "montajes-industriales": {
+  "en": "Montajes Industriales",
+  "es": "Montajes Industriales"
+ },
+ "most": {
+  "en": "MOST",
+  "es": "MOST"
+ },
+ "motivacion": {
+  "en": "Motivacion",
+  "es": "Motivacion"
+ },
+ "movilidad": {
+  "en": "Movilidad",
+  "es": "Movilidad"
+ },
+ "movilidad-aerea-autonoma": {
+  "en": "Movilidad Aerea Autonoma",
+  "es": "Movilidad Aerea Autonoma"
+ },
+ "movilidad-sostenible": {
+  "en": "Movilidad Sostenible",
+  "es": "Movilidad Sostenible"
+ },
+ "mrp": {
+  "en": "Mrp",
+  "es": "Mrp"
+ },
+ "msa": {
+  "en": "Msa",
+  "es": "Msa"
+ },
+ "mtm": {
+  "en": "MTM",
+  "es": "MTM"
+ },
+ "mtm-1": {
+  "en": "MTM 1",
+  "es": "MTM 1"
+ },
+ "mtm-2": {
+  "en": "MTM 2",
+  "es": "MTM 2"
+ },
+ "muestreo-de-trabajo": {
+  "en": "Muestreo De Trabajo",
+  "es": "Muestreo De Trabajo"
+ },
+ "muestreo-del-trabajo": {
+  "en": "Work Sampling",
+  "es": "Muestreo Del Trabajo"
+ },
+ "métodos avanzados": {
+  "en": "Métodos avanzados",
+  "es": "Métodos avanzados"
+ },
+ "no-conformidades": {
+  "en": "No Conformidades",
+  "es": "No Conformidades"
+ },
+ "normativa-tecnica": {
+  "en": "Normativa Tecnica",
+  "es": "Normativa Tecnica"
+ },
+ "notificaciones": {
+  "en": "Notificaciones",
+  "es": "Notificaciones"
+ },
+ "obeya": {
+  "en": "Obeya",
+  "es": "Obeya"
+ },
+ "obras-civiles": {
+  "en": "Obras Civiles",
+  "es": "Obras Civiles"
+ },
+ "obras-hidraulicas": {
+  "en": "Obras Hidraulicas",
+  "es": "Obras Hidraulicas"
+ },
+ "oee": {
+  "en": "OEE",
+  "es": "OEE (Overall Equipment Effectiveness)"
+ },
+ "oee-monitoreo": {
+  "en": "OEE & Monitoring",
+  "es": "OEE y monitorización"
+ },
+ "oil-and-gas": {
+  "en": "Oil And Gas",
+  "es": "Oil And Gas"
+ },
+ "oil-gas": {
+  "en": "Oil Gas",
+  "es": "Oil Gas"
+ },
+ "operaciones": {
+  "en": "Operaciones",
+  "es": "Operaciones"
+ },
+ "operaciones lean": {
+  "en": "Operaciones lean",
+  "es": "Operaciones lean"
+ },
+ "operaciones-conectadas": {
+  "en": "Operaciones Conectadas",
+  "es": "Operaciones Conectadas"
+ },
+ "operaciones-industriales": {
+  "en": "Operaciones Industriales",
+  "es": "Operaciones Industriales"
+ },
+ "operaciones-sostenibles": {
+  "en": "Operaciones Sostenibles",
+  "es": "Operaciones Sostenibles"
+ },
+ "operational_excellence": {
+  "en": "Operational Excellence",
+  "es": "Operational Excellence"
+ },
+ "optimizacion": {
+  "en": "Optimizacion",
+  "es": "Optimizacion"
+ },
+ "optimizacion-almacenaje": {
+  "en": "Optimizacion Almacenaje",
+  "es": "Optimizacion Almacenaje"
+ },
+ "optimizacion-de-compras": {
+  "en": "Optimizacion De Compras",
+  "es": "Optimizacion De Compras"
+ },
+ "optimizacion-de-costes": {
+  "en": "Optimizacion De Costes",
+  "es": "Optimizacion De Costes"
+ },
+ "optimizacion-de-inversiones": {
+  "en": "Optimizacion De Inversiones",
+  "es": "Optimizacion De Inversiones"
+ },
+ "optimizacion-de-operaciones": {
+  "en": "Optimizacion De Operaciones",
+  "es": "Optimizacion De Operaciones"
+ },
+ "optimizacion-de-procesos": {
+  "en": "Process Optimization",
+  "es": "Optimizacion De Procesos"
+ },
+ "optimizacion-plantas": {
+  "en": "Optimizacion Plantas",
+  "es": "Optimizacion Plantas"
+ },
+ "optimizacion-procesos": {
+  "en": "Process Optimization",
+  "es": "Optimización de Procesos"
+ },
+ "optimizacion-produccion": {
+  "en": "Optimizacion Produccion",
+  "es": "Optimizacion Produccion"
+ },
+ "optimizacion-tiempos": {
+  "en": "Optimizacion Tiempos",
+  "es": "Optimizacion Tiempos"
+ },
+ "optimización": {
+  "en": "Optimización",
+  "es": "Optimización"
+ },
+ "optimización de producción": {
+  "en": "Optimización de producción",
+  "es": "Optimización de producción"
+ },
+ "opus_software": {
+  "en": "Opus Software",
+  "es": "Opus Software"
+ },
+ "organizacion": {
+  "en": "Organizacion",
+  "es": "Organizacion"
+ },
+ "organizacion-de-la-produccion": {
+  "en": "Organizacion De La Produccion",
+  "es": "Organizacion De La Produccion"
+ },
+ "organizacion-del-trabajo": {
+  "en": "Organizacion Del Trabajo",
+  "es": "Organizacion Del Trabajo"
+ },
+ "organizacion-empresas": {
+  "en": "Organizacion Empresas",
+  "es": "Organizacion Empresas"
+ },
+ "organizacion-industrial": {
+  "en": "Industrial Organization",
+  "es": "Organizacion Industrial"
+ },
+ "organización industrial": {
+  "en": "Organización industrial",
+  "es": "Organización industrial"
+ },
+ "organización_industrial": {
+  "en": "Organización Industrial",
+  "es": "Organización Industrial"
+ },
+ "outourcing-tecnico": {
+  "en": "Outourcing Tecnico",
+  "es": "Outourcing Tecnico"
+ },
+ "outsourcing-tecnico": {
+  "en": "Outsourcing Tecnico",
+  "es": "Outsourcing Tecnico"
+ },
+ "paradas-de-maquina": {
+  "en": "Paradas De Maquina",
+  "es": "Paradas De Maquina"
+ },
+ "performance-industrial": {
+  "en": "Performance Industrial",
+  "es": "Performance Industrial"
+ },
+ "peritaciones": {
+  "en": "Peritaciones",
+  "es": "Peritaciones"
+ },
+ "petroquimica": {
+  "en": "Petroquimica",
+  "es": "Petroquimica"
+ },
+ "planificacion": {
+  "en": "Planning",
+  "es": "Planificación de la Producción"
+ },
+ "planificacion-de-la-demanda": {
+  "en": "Planificacion De La Demanda",
+  "es": "Planificacion De La Demanda"
+ },
+ "planificacion-de-la-produccion": {
+  "en": "Planificacion De La Produccion",
+  "es": "Planificacion De La Produccion"
+ },
+ "planificacion-de-produccion": {
+  "en": "Planificacion De Produccion",
+  "es": "Planificacion De Produccion"
+ },
+ "planificacion-de-proyectos": {
+  "en": "Planificacion De Proyectos",
+  "es": "Planificacion De Proyectos"
+ },
+ "planificacion-de-turnos": {
+  "en": "Planificacion De Turnos",
+  "es": "Planificacion De Turnos"
+ },
+ "planificacion-financiera": {
+  "en": "Planificacion Financiera",
+  "es": "Planificacion Financiera"
+ },
+ "planificacion-produccion": {
+  "en": "Production Planning",
+  "es": "Planificacion Produccion"
+ },
+ "plataforma-iot": {
+  "en": "Plataforma IoT",
+  "es": "Plataforma IoT"
+ },
+ "plataformas-empresariales": {
+  "en": "Plataformas Empresariales",
+  "es": "Plataformas Empresariales"
+ },
+ "plc": {
+  "en": "Plc",
+  "es": "Plc"
+ },
+ "plcs": {
+  "en": "Plcs",
+  "es": "Plcs"
+ },
+ "pmts": {
+  "en": "Pmts",
+  "es": "Pmts"
+ },
+ "predetermined_motion_time_systems": {
+  "en": "Predetermined Motion Time Systems",
+  "es": "Predetermined Motion Time Systems"
+ },
+ "predetermined_time_systems": {
+  "en": "Predetermined Time Systems",
+  "es": "Predetermined Time Systems"
+ },
+ "prevencion-de-riesgos": {
+  "en": "Prevencion De Riesgos",
+  "es": "Prevencion De Riesgos"
+ },
+ "prevencion-de-riesgos-laborales": {
+  "en": "Prevencion De Riesgos Laborales",
+  "es": "Prevencion De Riesgos Laborales"
+ },
+ "prevencion-prl": {
+  "en": "Occupational Health & Safety",
+  "es": "Prevención y PRL"
+ },
+ "prevencion-riesgos-laborales": {
+  "en": "Prevencion Riesgos Laborales",
+  "es": "Prevencion Riesgos Laborales"
+ },
+ "prl-iso": {
+  "en": "PRL Iso",
+  "es": "PRL Iso"
+ },
+ "procesos-alimentarios": {
+  "en": "Procesos Alimentarios",
+  "es": "Procesos Alimentarios"
+ },
+ "procesos-esbeltos": {
+  "en": "Procesos Esbeltos",
+  "es": "Procesos Esbeltos"
+ },
+ "procesos-intralogisticos": {
+  "en": "Procesos Intralogisticos",
+  "es": "Procesos Intralogisticos"
+ },
+ "procesos-logisticos": {
+  "en": "Procesos Logisticos",
+  "es": "Procesos Logisticos"
+ },
+ "produccion": {
+  "en": "Produccion",
+  "es": "Produccion"
+ },
+ "produccion-en-tiempo-real": {
+  "en": "Produccion En Tiempo Real",
+  "es": "Produccion En Tiempo Real"
+ },
+ "produccion-esbelta": {
+  "en": "Produccion Esbelta",
+  "es": "Produccion Esbelta"
+ },
+ "produccion-lean": {
+  "en": "Produccion Lean",
+  "es": "Produccion Lean"
+ },
+ "productividad": {
+  "en": "Productivity",
+  "es": "Productividad Industrial"
+ },
+ "productividad-industrial": {
+  "en": "Industrial Productivity",
+  "es": "Productividad Industrial"
+ },
+ "productivity_improvement": {
+  "en": "Productivity Improvement",
+  "es": "Productivity Improvement"
+ },
+ "programacion-de-talleres": {
+  "en": "Programacion De Talleres",
+  "es": "Programacion De Talleres"
+ },
+ "programacion-talleres": {
+  "en": "Programacion Talleres",
+  "es": "Programacion Talleres"
+ },
+ "project-management": {
+  "en": "Project Management",
+  "es": "Project Management"
+ },
+ "promocion-empresarial": {
+  "en": "Promocion Empresarial",
+  "es": "Promocion Empresarial"
+ },
+ "promotor-lean": {
+  "en": "Promotor Lean",
+  "es": "Promotor Lean"
+ },
+ "propiedad-intelectual": {
+  "en": "Propiedad Intelectual",
+  "es": "Propiedad Intelectual"
+ },
+ "prototipado": {
+  "en": "Prototipado",
+  "es": "Prototipado"
+ },
+ "proyectos": {
+  "en": "Proyectos",
+  "es": "Proyectos"
+ },
+ "proyectos-de-arquitectura": {
+  "en": "Proyectos De Arquitectura",
+  "es": "Proyectos De Arquitectura"
+ },
+ "proyectos-de-ingenieria": {
+  "en": "Proyectos De Ingenieria",
+  "es": "Proyectos De Ingenieria"
+ },
+ "proyectos-de-obra": {
+  "en": "Proyectos De Obra",
+  "es": "Proyectos De Obra"
+ },
+ "proyectos-epc": {
+  "en": "Proyectos Epc",
+  "es": "Proyectos Epc"
+ },
+ "proyectos-industriales": {
+  "en": "Industrial Projects",
+  "es": "Proyectos Industriales"
+ },
+ "proyectos-llave-en-mano": {
+  "en": "Proyectos Llave En Mano",
+  "es": "Proyectos Llave En Mano"
+ },
+ "proyectos-multidisciplinares": {
+  "en": "Proyectos Multidisciplinares",
+  "es": "Proyectos Multidisciplinares"
+ },
+ "proyectos-tecnicos": {
+  "en": "Proyectos Tecnicos",
+  "es": "Proyectos Tecnicos"
+ },
+ "puesta-en-marcha": {
+  "en": "Puesta En Marcha",
+  "es": "Puesta En Marcha"
+ },
+ "pymes-industriales": {
+  "en": "Pymes Industriales",
+  "es": "Pymes Industriales"
+ },
+ "realidad-aumentada": {
+  "en": "Realidad Aumentada",
+  "es": "Realidad Aumentada"
+ },
+ "realidad-virtual": {
+  "en": "Realidad Virtual",
+  "es": "Realidad Virtual"
+ },
+ "redaccion-de-proyectos": {
+  "en": "Redaccion De Proyectos",
+  "es": "Redaccion De Proyectos"
+ },
+ "redes-de-tuberias": {
+  "en": "Redes De Tuberias",
+  "es": "Redes De Tuberias"
+ },
+ "rediseno-de-procesos": {
+  "en": "Rediseno De Procesos",
+  "es": "Rediseno De Procesos"
+ },
+ "rediseño-de-procesos": {
+  "en": "Rediseño De Procesos",
+  "es": "Rediseño De Procesos"
+ },
+ "reduccion-cambios-formato": {
+  "en": "Reduccion Cambios Formato",
+  "es": "Reduccion Cambios Formato"
+ },
+ "reduccion-de-costes": {
+  "en": "Reduccion De Costes",
+  "es": "Reduccion De Costes"
+ },
+ "refa_standards": {
+  "en": "Refa Standards",
+  "es": "Refa Standards"
+ },
+ "regeneración organizacional": {
+  "en": "Regeneración organizacional",
+  "es": "Regeneración organizacional"
+ },
+ "reingenieria-de-procesos": {
+  "en": "Reingenieria De Procesos",
+  "es": "Reingenieria De Procesos"
+ },
+ "rendimiento-industrial": {
+  "en": "Rendimiento Industrial",
+  "es": "Rendimiento Industrial"
+ },
+ "resolucion-problemas": {
+  "en": "Resolucion Problemas",
+  "es": "Resolucion Problemas"
+ },
+ "revision-de-procesos": {
+  "en": "Revision De Procesos",
+  "es": "Revision De Procesos"
+ },
+ "riesgos": {
+  "en": "Riesgos",
+  "es": "Riesgos"
+ },
+ "robotica": {
+  "en": "Robotica",
+  "es": "Robotica"
+ },
+ "robotica-colaborativa": {
+  "en": "Robotica Colaborativa",
+  "es": "Robotica Colaborativa"
+ },
+ "robotica-industrial": {
+  "en": "Robotica Industrial",
+  "es": "Robotica Industrial"
+ },
+ "robotica-vision": {
+  "en": "Robotics & Vision",
+  "es": "Robótica y visión"
+ },
+ "salud-laboral": {
+  "en": "Salud Laboral",
+  "es": "Salud Laboral"
+ },
+ "salud-ocupacional": {
+  "en": "Salud Ocupacional",
+  "es": "Salud Ocupacional"
+ },
+ "sam-analys": {
+  "en": "Sam Analys",
+  "es": "Sam Analys"
+ },
+ "scada": {
+  "en": "SCADA",
+  "es": "SCADA"
+ },
+ "scada-iot": {
+  "en": "SCADA / IoT",
+  "es": "SCADA / IoT"
+ },
+ "scheduling": {
+  "en": "Scheduling",
+  "es": "Scheduling"
+ },
+ "sector-sanitario": {
+  "en": "Sector Sanitario",
+  "es": "Sector Sanitario"
+ },
+ "seguimiento-de-produccion": {
+  "en": "Seguimiento De Produccion",
+  "es": "Seguimiento De Produccion"
+ },
+ "seguimiento-produccion": {
+  "en": "Seguimiento Produccion",
+  "es": "Seguimiento Produccion"
+ },
+ "seguridad": {
+  "en": "Seguridad",
+  "es": "Seguridad"
+ },
+ "seguridad-alimentaria": {
+  "en": "Seguridad Alimentaria",
+  "es": "Seguridad Alimentaria"
+ },
+ "seguridad-de-maquinas": {
+  "en": "Seguridad De Maquinas",
+  "es": "Seguridad De Maquinas"
+ },
+ "seguridad-e-higiene-industrial": {
+  "en": "Seguridad E Higiene Industrial",
+  "es": "Seguridad E Higiene Industrial"
+ },
+ "seguridad-industrial": {
+  "en": "Industrial Safety",
+  "es": "Seguridad Industrial"
+ },
+ "seguridad-logistica": {
+  "en": "Seguridad Logistica",
+  "es": "Seguridad Logistica"
+ },
+ "seguridad-y-salud-laboral": {
+  "en": "Seguridad Y Salud Laboral",
+  "es": "Seguridad Y Salud Laboral"
+ },
+ "seis-sigma": {
+  "en": "Seis Sigma",
+  "es": "Seis Sigma"
+ },
+ "sensores": {
+  "en": "Sensores",
+  "es": "Sensores"
+ },
+ "servicios-industriales": {
+  "en": "Servicios Industriales",
+  "es": "Servicios Industriales"
+ },
+ "servicios-para-la-industria": {
+  "en": "Servicios Para La Industria",
+  "es": "Servicios Para La Industria"
+ },
+ "servicios-profesionales": {
+  "en": "Servicios Profesionales",
+  "es": "Servicios Profesionales"
+ },
+ "shopfloor": {
+  "en": "Shopfloor",
+  "es": "Shopfloor"
+ },
+ "simulacion": {
+  "en": "Simulation",
+  "es": "Simulación"
+ },
+ "simulacion-industrial": {
+  "en": "Simulacion Industrial",
+  "es": "Simulacion Industrial"
+ },
+ "simulacion-numerica": {
+  "en": "Simulacion Numerica",
+  "es": "Simulacion Numerica"
+ },
+ "simulacion-procesos": {
+  "en": "Simulacion Procesos",
+  "es": "Simulacion Procesos"
+ },
+ "sistemas a medida": {
+  "en": "Sistemas a medida",
+  "es": "Sistemas a medida"
+ },
+ "sistemas-de-gestion": {
+  "en": "Sistemas De Gestion",
+  "es": "Sistemas De Gestion"
+ },
+ "sistemas-gestion": {
+  "en": "Sistemas Gestion",
+  "es": "Sistemas Gestion"
+ },
+ "six sigma": {
+  "en": "Six sigma",
+  "es": "Six sigma"
+ },
+ "six-sigma": {
+  "en": "Six Sigma",
+  "es": "Six Sigma"
+ },
+ "six_sigma": {
+  "en": "Six Sigma",
+  "es": "Six Sigma"
+ },
+ "smart-factory": {
+  "en": "Smart Factory",
+  "es": "Smart Factory"
+ },
+ "smart-metering": {
+  "en": "Smart Metering",
+  "es": "Smart Metering"
+ },
+ "smed": {
+  "en": "SMED",
+  "es": "SMED"
+ },
+ "software-a-medida": {
+  "en": "Software A Medida",
+  "es": "Software A Medida"
+ },
+ "software-oee": {
+  "en": "Software OEE",
+  "es": "Software OEE"
+ },
+ "soluciones-a-medida": {
+  "en": "Soluciones A Medida",
+  "es": "Soluciones A Medida"
+ },
+ "soluciones-de-gestion": {
+  "en": "Soluciones De Gestion",
+  "es": "Soluciones De Gestion"
+ },
+ "soluciones-edge": {
+  "en": "Soluciones Edge",
+  "es": "Soluciones Edge"
+ },
+ "soluciones-industriales": {
+  "en": "Soluciones Industriales",
+  "es": "Soluciones Industriales"
+ },
+ "sop": {
+  "en": "Sop",
+  "es": "Sop"
+ },
+ "soporte-tecnico": {
+  "en": "Soporte Tecnico",
+  "es": "Soporte Tecnico"
+ },
+ "sostenibilidad": {
+  "en": "Sostenibilidad",
+  "es": "Sostenibilidad"
+ },
+ "sostenibilidad-industrial": {
+  "en": "Sostenibilidad Industrial",
+  "es": "Sostenibilidad Industrial"
+ },
+ "spc": {
+  "en": "SPC",
+  "es": "SPC"
+ },
+ "subvenciones": {
+  "en": "Subvenciones",
+  "es": "Subvenciones"
+ },
+ "subvenciones-id": {
+  "en": "Subvenciones Id",
+  "es": "Subvenciones Id"
+ },
+ "sugerencias": {
+  "en": "Sugerencias",
+  "es": "Sugerencias"
+ },
+ "supply-chain": {
+  "en": "Supply Chain",
+  "es": "Supply Chain"
+ },
+ "supply-chain-management": {
+  "en": "Supply Chain Management",
+  "es": "Supply Chain Management"
+ },
+ "tableros-visuales": {
+  "en": "Visual Boards",
+  "es": "Tableros visuales"
+ },
+ "talleres": {
+  "en": "Talleres",
+  "es": "Talleres"
+ },
+ "tecnologia": {
+  "en": "Tecnologia",
+  "es": "Tecnologia"
+ },
+ "tecnologia-industrial": {
+  "en": "Tecnologia Industrial",
+  "es": "Tecnologia Industrial"
+ },
+ "tecnología": {
+  "en": "Tecnología",
+  "es": "Tecnología"
+ },
+ "tecnología industrial": {
+  "en": "Tecnología industrial",
+  "es": "Tecnología industrial"
+ },
+ "telecomunicaciones": {
+  "en": "Telecomunicaciones",
+  "es": "Telecomunicaciones"
+ },
+ "teoria-de-restricciones": {
+  "en": "Teoria De Restricciones",
+  "es": "Teoria De Restricciones"
+ },
+ "tiempos": {
+  "en": "Tiempos",
+  "es": "Tiempos"
+ },
+ "tiempos-de-ciclo": {
+  "en": "Tiempos De Ciclo",
+  "es": "Tiempos De Ciclo"
+ },
+ "tiempos-de-parada": {
+  "en": "Tiempos De Parada",
+  "es": "Tiempos De Parada"
+ },
+ "tiempos-estandar": {
+  "en": "Standard Times",
+  "es": "Tiempos Estandar"
+ },
+ "tiempos-predeterminados": {
+  "en": "Tiempos Predeterminados",
+  "es": "Tiempos Predeterminados"
+ },
+ "tiempos-y-metodos": {
+  "en": "Tiempos Y Metodos",
+  "es": "Tiempos Y Metodos"
+ },
+ "time_&_motion_study": {
+  "en": "Time & Motion Study",
+  "es": "Time & Motion Study"
+ },
+ "time_study": {
+  "en": "Time Study",
+  "es": "Time Study"
+ },
+ "topografia": {
+  "en": "Topografia",
+  "es": "Topografia"
+ },
+ "tpm": {
+  "en": "TPM",
+  "es": "TPM (Mantenimiento Productivo Total)"
+ },
+ "tps": {
+  "en": "Tps",
+  "es": "Tps"
+ },
+ "trabajo-conectado": {
+  "en": "Trabajo Conectado",
+  "es": "Trabajo Conectado"
+ },
+ "trabajo-estandar": {
+  "en": "Trabajo Estandar",
+  "es": "Trabajo Estandar"
+ },
+ "trabajo-estandarizado": {
+  "en": "Trabajo Estandarizado",
+  "es": "Trabajo Estandarizado"
+ },
+ "training": {
+  "en": "Training",
+  "es": "Training"
+ },
+ "transformacion-comercial": {
+  "en": "Transformacion Comercial",
+  "es": "Transformacion Comercial"
+ },
+ "transformacion-cultural": {
+  "en": "Transformacion Cultural",
+  "es": "Transformacion Cultural"
+ },
+ "transformacion-digital": {
+  "en": "Digital Transformation",
+  "es": "Transformacion Digital"
+ },
+ "transformacion-industrial": {
+  "en": "Transformacion Industrial",
+  "es": "Transformacion Industrial"
+ },
+ "transformacion-operativa": {
+  "en": "Transformacion Operativa",
+  "es": "Transformacion Operativa"
+ },
+ "transformacion-organizativa": {
+  "en": "Transformacion Organizativa",
+  "es": "Transformacion Organizativa"
+ },
+ "transicion-energetica": {
+  "en": "Transicion Energetica",
+  "es": "Transicion Energetica"
+ },
+ "transparencia-del-dato": {
+  "en": "Transparencia Del Dato",
+  "es": "Transparencia Del Dato"
+ },
+ "transporte": {
+  "en": "Transporte",
+  "es": "Transporte"
+ },
+ "tratamiento-de-agua": {
+  "en": "Tratamiento De Agua",
+  "es": "Tratamiento De Agua"
+ },
+ "tratamiento-de-aguas": {
+  "en": "Tratamiento De Aguas",
+  "es": "Tratamiento De Aguas"
+ },
+ "trazabilidad": {
+  "en": "Trazabilidad",
+  "es": "Trazabilidad"
+ },
+ "twi": {
+  "en": "TWI",
+  "es": "TWI"
+ },
+ "twi-habilidades": {
+  "en": "TWI & Skills",
+  "es": "TWI y habilidades"
+ },
+ "uas": {
+  "en": "UAS",
+  "es": "UAS"
+ },
+ "universidad": {
+  "en": "University",
+  "es": "Universidad"
+ },
+ "urbanismo": {
+  "en": "Urbanismo",
+  "es": "Urbanismo"
+ },
+ "valoracion-del-ritmo": {
+  "en": "Valoracion Del Ritmo",
+  "es": "Valoracion Del Ritmo"
+ },
+ "value-stream-mapping": {
+  "en": "Value Stream Mapping",
+  "es": "Value Stream Mapping"
+ },
+ "ventas industriales": {
+  "en": "Ventas industriales",
+  "es": "Ventas industriales"
+ },
+ "video": {
+  "en": "Video",
+  "es": "Video"
+ },
+ "video-time-study": {
+  "en": "Video Time Study",
+  "es": "Video Time Study"
+ },
+ "videoanalisis": {
+  "en": "Videoanalisis",
+  "es": "Videoanalisis"
+ },
+ "vision-artificial": {
+  "en": "Vision Artificial",
+  "es": "Vision Artificial"
+ },
+ "visual-management": {
+  "en": "Visual Management",
+  "es": "Visual Management"
+ },
+ "vsm": {
+  "en": "VSM",
+  "es": "VSM"
+ },
+ "vsm-lean": {
+  "en": "VSM Lean",
+  "es": "VSM Lean"
+ },
+ "wcm": {
+  "en": "Wcm",
+  "es": "Wcm"
+ },
+ "wms": {
+  "en": "WMS",
+  "es": "WMS"
+ },
+ "wom": {
+  "en": "Wom",
+  "es": "Wom"
+ },
+ "work_measurement": {
+  "en": "Work Measurement",
+  "es": "Work Measurement"
+ },
+ "yamazumi": {
+  "en": "Yamazumi",
+  "es": "Yamazumi"
+ }
+}

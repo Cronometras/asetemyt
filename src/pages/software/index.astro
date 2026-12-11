@@ -44,11 +44,34 @@ import Layout from '../../layouts/Layout.astro';
 import DOMPurify from "dompurify";
     import { compareDirectoryEntries, validDirectoryOrder } from "../../lib/directory-order";
     import { t, getLang, type Lang } from '../../lib/firebase';
+    import etiquetasRaw from '../../data/etiquetas-i18n.json';
+
     // NOTE: previously used `db, COLLECTION_SOFTWARE, getDocs, query, orderBy`
     // here to read software directly from Firestore. Replaced with fetch to
     // /api/directorio/software, cached in Cloudflare KV (24h TTL).
 
     let lang: Lang = getLang();
+
+    const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+
+    // Etiqueta ES/EN de especialidad/categoría; fallback al slug.
+    function etq(slug: string): string {
+      const e = etiquetas[slug];
+      return (e && (e[lang] || e.es)) || slug;
+    }
+
+    // Texto de contenido de la ficha en el idioma activo (traducción si existe).
+    function trContent(entry: any, field: string, orig: any): string {
+      const src: Lang = entry.lang === 'en' ? 'en' : 'es';
+      const tgt: Lang = src === 'en' ? 'es' : 'en';
+      const v = lang === tgt ? entry.traducciones?.[tgt]?.[field] : null;
+      return (typeof v === 'string' && v.trim()) ? v : (orig || '');
+    }
+
+    function locLine(entry: any): string {
+      return [entry.ubicacion?.ciudad, entry.ubicacion?.pais ? trContent(entry, 'pais', entry.ubicacion.pais) : null]
+        .filter(Boolean).join(', ');
+    }
 
     async function load() {
       const tr = (k: string) => t(k, lang);
@@ -97,7 +120,7 @@ import DOMPurify from "dompurify";
               <label class="block text-sm font-medium text-steel-600 mb-1">${tr('specialty')}</label>
               <select id="filter-especialidad" class="w-full border border-steel-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 outline-none bg-white">
                 <option value="">${tr('allSpec')}</option>
-                ${especialidades.map((esp) => `<option value="${esp}">${esp.toUpperCase()}</option>`).join('')}
+                ${especialidades.map((esp) => `<option value="${esp}">${etq(esp)}</option>`).join('')}
               </select>
             </div>
             <div>
@@ -149,9 +172,9 @@ import DOMPurify from "dompurify";
                     ${entry.verificado ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded-full mt-1">✓ Verificado</span>' : ''}
                   </div>
                 </div>
-                ${entry.descripcion ? `<p class="text-steel-500 text-sm line-clamp-2 mb-3">${entry.descripcion}</p>` : ''}
+                ${entry.descripcion ? `<p class="text-steel-500 text-sm line-clamp-2 mb-3">${trContent(entry, 'descripcion', entry.descripcion)}</p>` : ''}
                 <div class="flex flex-wrap gap-1.5 mb-3">
-                  ${((entry.parametros?.metodos || []).length ? entry.parametros.metodos : (entry.especialidades || [])).slice(0, 5).map((esp: string) => `<span class="text-xs bg-accent-50 text-accent-700 px-2 py-0.5 rounded font-medium">${esp}</span>`).join('')}
+                  ${((entry.parametros?.metodos || []).length ? entry.parametros.metodos : (entry.especialidades || [])).slice(0, 5).map((esp: string) => `<span class="text-xs bg-accent-50 text-accent-700 px-2 py-0.5 rounded font-medium">${etq(esp)}</span>`).join('')}
                 </div>
                 ${entry.seccion === 'software' ? `
                 <div class="flex items-center text-sm text-steel-400">
@@ -160,7 +183,7 @@ import DOMPurify from "dompurify";
                 </div>` : `
                 <div class="flex items-center text-sm text-steel-400">
                   <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  ${[entry.ubicacion?.ciudad, entry.ubicacion?.pais].filter(Boolean).join(', ') || tr('noLocation')}
+                  ${locLine(entry) || tr('noLocation')}
                 </div>`}
               </a>
             `).join('')}

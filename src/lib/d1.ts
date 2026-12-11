@@ -33,7 +33,7 @@ export async function listConsultores(db: D1Binding): Promise<any[]> {
 async function listConsultoresUncached(db: D1Binding): Promise<any[]> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, ' +
-    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at ' +
+    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones ' +
     'FROM consultores ORDER BY verificado DESC, destacado DESC, nombre ASC'
   );
   const res = await stmt.all();
@@ -52,7 +52,7 @@ export async function listConsultoresByEspecialidad(db: D1Binding, especialidad:
 async function listConsultoresByEspecialidadUncached(db: D1Binding, especialidad: string): Promise<any[]> {
   const stmt = db.prepare(
     "SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, " +
-    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at " +
+    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones " +
     "FROM consultores " +
     "WHERE LOWER(especialidades) LIKE ? " +
     "ORDER BY verificado DESC, destacado DESC, nombre ASC"
@@ -113,7 +113,7 @@ async function listConsultoresByCityUncached(db: D1Binding, ciudad: string): Pro
   // Match either exact city, accent-stripped city, or the same city with different case
   const stmt = db.prepare(
     "SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, " +
-    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at " +
+    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones " +
     "FROM consultores " +
     "WHERE LOWER(IFNULL(json_extract(ubicacion, '$.ciudad'), '')) = ? " +
     "   OR LOWER(IFNULL(json_extract(ubicacion, '$.ciudad'), '')) = ? " +
@@ -173,7 +173,7 @@ export function citySlug(city: string): string {
 export async function getConsultorBySlug(db: D1Binding, slug: string): Promise<any | null> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, ' +
-    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at ' +
+    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones ' +
     'FROM consultores WHERE slug = ? LIMIT 1'
   );
   const row = await stmt.bind(slug).first();
@@ -190,7 +190,7 @@ export async function listSoftware(db: D1Binding): Promise<any[]> {
 async function listSoftwareUncached(db: D1Binding): Promise<any[]> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, categorias, funcionalidades, ' +
-    'pricing, fabricante, contacto, logo, verificado, destacado, created_at, updated_at, ' +
+    'pricing, fabricante, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, ' +
     'parametros ' +
     'FROM software ORDER BY verificado DESC, destacado DESC, nombre ASC'
   );
@@ -204,7 +204,7 @@ async function listSoftwareUncached(db: D1Binding): Promise<any[]> {
 export async function getSoftwareBySlug(db: D1Binding, slug: string): Promise<any | null> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, categorias, funcionalidades, ' +
-    'pricing, fabricante, contacto, logo, verificado, destacado, created_at, updated_at, ' +
+    'pricing, fabricante, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, ' +
     'parametros ' +
     'FROM software WHERE slug = ? LIMIT 1'
   );
@@ -247,6 +247,9 @@ function rowToConsultor(r: any): any {
     servicios: safeParse(r.servicios, []),
     ubicacion: safeParse(r.ubicacion, {}),
     contacto: safeParse(r.contacto, {}),
+    // Traducciones de contenido al idioma contrario de la ficha:
+    // { "<lang>": { descripcion, servicios[], funcionalidades[], pais, ... } }
+    traducciones: safeParse(r.traducciones, {}),
     logo: r.logo,
     verificado: boolField(r.verificado),
     destacado: boolField(r.destacado),
@@ -277,6 +280,7 @@ function rowToSoftware(r: any): any {
     // todavía no los tiene publicados.
     parametros: safeParse(r.parametros, {}),
     contacto: safeParse(r.contacto, {}),
+    traducciones: safeParse(r.traducciones, {}),
     logo: r.logo,
     verificado: boolField(r.verificado),
     destacado: boolField(r.destacado),

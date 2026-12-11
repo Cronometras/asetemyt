@@ -4,6 +4,14 @@ export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import { getDB, listConsultores } from '../../lib/d1';
 import { countrySlug } from '../../lib/seo';
+import { trField, contentLangs } from '../../lib/content-i18n';
+import etiquetasRaw from '../../data/etiquetas-i18n.json';
+
+// Etiquetas ES/EN de especialidades (chips). Fallback: el slug.
+const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+function etq(slug: string): Record<string, string> {
+  return etiquetas[slug] || { es: slug, en: slug };
+}
 
 const segments = (Astro.params.filter || '').split('/');
 if (segments[0] !== 'pais' || !segments[1] || segments.length > 3) {
@@ -120,20 +128,27 @@ const breadcrumbSchema = {
               )}
               <div class="flex-1 min-w-0">
                 <h3 class="text-lg font-bold text-primary-800 group-hover:text-accent-600 transition-colors truncate">{entry.nombre}</h3>
-                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${tipoColors[entry.tipo] || 'bg-steel-100 text-steel-600'}`}>
+                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${tipoColors[entry.tipo] || 'bg-steel-100 text-steel-600'}`} data-field={entry.tipo === 'empresa' ? 'empresa' : 'consultor'}>
                   {entry.tipo === 'empresa' ? 'Empresa' : 'Consultor'}
                 </span>
               </div>
             </div>
-            {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3">{entry.descripcion}</p>}
+            {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>}
             <div class="flex flex-wrap gap-1.5 mb-3">
               {(entry.especialidades || []).slice(0, 3).map((esp: string) => (
-                <span class="text-xs bg-steel-100 text-steel-600 px-2 py-0.5 rounded font-medium">{esp}</span>
+                <span class="text-xs bg-steel-100 text-steel-600 px-2 py-0.5 rounded font-medium" data-tr={JSON.stringify(etq(esp))}>{etq(esp)[contentLangs(entry).src] || etq(esp).es}</span>
               ))}
             </div>
             <div class="flex items-center text-sm text-steel-400">
               <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              {[entry.ubicacion?.ciudad, entry.ubicacion?.pais].filter(Boolean).join(', ') || 'Sin ubicación'}
+              {entry.ubicacion?.ciudad || entry.ubicacion?.pais ? (
+                <span>
+                  {entry.ubicacion?.ciudad ? entry.ubicacion.ciudad : ''}{entry.ubicacion?.ciudad && entry.ubicacion?.pais ? ', ' : ''}
+                  {entry.ubicacion?.pais && <span data-tr={JSON.stringify(trField(entry, 'pais', entry.ubicacion.pais) || {})}>{entry.ubicacion.pais}</span>}
+                </span>
+              ) : (
+                <span data-field="noLocation">Sin ubicación</span>
+              )}
             </div>
           </a>
         ))}
@@ -149,4 +164,22 @@ const breadcrumbSchema = {
       </a>
     </div>
   </section>
+
+  {/* i18n: UI labels + ficha content on language switch */}
+  <script>
+    import { t, getLang, type Lang } from '../../lib/firebase';
+    import { applyContentI18n } from '../../lib/content-i18n';
+
+    function translate() {
+      const lang: Lang = getLang();
+      document.querySelectorAll<HTMLElement>('[data-field]').forEach((el) => {
+        const key = el.dataset.field!;
+        const label = t(key, lang);
+        if (label && label !== key) el.textContent = label;
+      });
+    }
+    window.addEventListener('langChange', translate);
+    translate();
+    applyContentI18n();
+  </script>
 </Layout>

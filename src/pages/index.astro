@@ -139,9 +139,26 @@
   </section>
 
   <script>
-    import { t, getLang, type Lang, translations } from '../lib/firebase';
+    import { t, getLang, type Lang } from '../lib/firebase';
+    import etiquetasRaw from '../data/etiquetas-i18n.json';
 
     let lang: Lang = getLang();
+
+    const etiquetas: Record<string, Record<string, string>> = etiquetasRaw as any;
+
+    // Etiqueta ES/EN de especialidad/categoría; fallback al slug.
+    function etq(slug: string): string {
+      const e = etiquetas[slug];
+      return (e && (e[lang] || e.es)) || slug;
+    }
+
+    // Texto de contenido de la ficha en el idioma activo (traducción si existe).
+    function trContent(entry: any, field: string, orig: any): string {
+      const src: Lang = entry.lang === 'en' ? 'en' : 'es';
+      const tgt: Lang = src === 'en' ? 'es' : 'en';
+      const v = lang === tgt ? entry.traducciones?.[tgt]?.[field] : null;
+      return (typeof v === 'string' && v.trim()) ? v : (orig || '');
+    }
 
     async function load() {
       let entries: any[] = [];
@@ -218,13 +235,6 @@
           if (!ids.has(e.slug || e.nombre)) featured.push(e);
         }
       }
-
-      const espLabels: Record<string, string> = {
-        cronometraje: lang === 'es' ? 'Cronometraje' : 'Time Study',
-        mtm: 'MTM', most: 'MOST', oee: 'OEE',
-        lean: 'Lean Manufacturing',
-        estudio_trabajo: lang === 'es' ? 'Estudio del Trabajo' : 'Work Study',
-      };
 
       app.innerHTML = `
         <!-- Hero -->
@@ -360,13 +370,13 @@
                   <div class="min-w-0">
                     <h3 class="font-bold text-primary-800 group-hover:text-accent-600 transition-colors truncate">${entry.nombre || 'Sin nombre'}</h3>
                     <span class="text-xs font-medium text-accent-600 uppercase">${entry.tipo === 'empresa' ? (lang === 'es' ? 'Empresa' : 'Company') : (lang === 'es' ? 'Consultor' : 'Consultant')}</span>
-                    ${entry.ubicacion?.pais ? `<p class="text-sm text-steel-500 mt-1">📍 ${entry.ubicacion.ciudad ? entry.ubicacion.ciudad + ', ' : ''}${entry.ubicacion.pais}</p>` : ''}
+                    ${entry.ubicacion?.pais ? `<p class="text-sm text-steel-500 mt-1">📍 ${entry.ubicacion.ciudad ? entry.ubicacion.ciudad + ', ' : ''}${trContent(entry, 'pais', entry.ubicacion.pais)}</p>` : ''}
                   </div>
                 </div>
-                ${entry.descripcion ? `<p class="text-sm text-steel-500 mt-3 line-clamp-2">${entry.descripcion}</p>` : ''}
+                ${entry.descripcion ? `<p class="text-sm text-steel-500 mt-3 line-clamp-2">${trContent(entry, 'descripcion', entry.descripcion)}</p>` : ''}
                 ${entry.especialidades?.length ? `
                 <div class="flex flex-wrap gap-1.5 mt-3">
-                  ${entry.especialidades.slice(0, 3).map((esp: string) => `<span class="text-xs bg-steel-100 text-steel-600 px-2 py-0.5 rounded-full">${espLabels[esp] || esp}</span>`).join('')}
+                  ${entry.especialidades.slice(0, 3).map((esp: string) => `<span class="text-xs bg-steel-100 text-steel-600 px-2 py-0.5 rounded-full">${etq(esp)}</span>`).join('')}
                 </div>` : ''}
               </a>
             `).join('')}
