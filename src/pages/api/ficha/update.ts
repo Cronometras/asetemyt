@@ -1,90 +1,86 @@
-// POST /api/ficha/update — Update a claimed listing (only by owner)
+// POST /api/ficha/update — Update a claimed listing as its owner.
 import type { APIRoute } from 'astro';
 import { validateListingUpdates } from '../../../lib/listing-validation';
 import { getAuthUser } from '../../../lib/auth-server';
 import { firestoreUpdate, toFirestoreValue, findListingBySlug } from '../../../lib/firestore-rest';
+import { updateOwnedListing } from '../../../lib/d1-documents';
+import { contentLangs, listingTextList } from '../../../lib/content-i18n';
+
+const editableFields = ['descripcion', 'especialidades', 'servicios', 'contacto', 'logo', 'ubicacion'];
+const translatedFields = ['descripcion', 'servicios', 'funcionalidades', 'pais'];
+
+function translationPatch(incoming: Record<string, string | string[]> = {}) {
+  return Object.fromEntries(translatedFields.filter(key => incoming[key] !== undefined).map(key => {
+    const value = incoming[key];
+    return [key, Array.isArray(value) ? value.map(item => item.trim() || null) : value.trim() || null];
+  }));
+}
+
+function reorderTranslations(previous: string[], next: string[], translations: Array<string | null>) {
+  const positions = new Map<string, number[]>();
+  previous.forEach((value, index) => {
+    const key = value.trim();
+    const indices = positions.get(key) || [];
+    indices.push(index);
+    positions.set(key, indices);
+  });
+  return next.map(value => {
+    const index = positions.get(value.trim())?.shift();
+    return index === undefined ? null : (translations[index] || null);
+  });
+}
 
 export const POST: APIRoute = async ({ request, locals }) => {
   const env = (locals as any).runtime?.env || {};
-  const apiKey = env.FIREBASE_API_KEY || '';
+  const { user } = await getAuthUser(request, env.FIREBASE_API_KEY || '');
+  if (!user) return Response.json({ error: 'No autorizado' }, { status: 401 });
 
-  const { user, error: authError } = await getAuthUser(request, apiKey);
-  if (!user) return new Response(JSON.stringify({ error: 'No autorizado' }), { status: 401 });
-
-  const { slug, updates } = await request.json();
-  if (!slug || !updates) return new Response(JSON.stringify({ error: 'Datos incompletos' }), { status: 400 });
-
+  const { slug, updates } = (await request.json().catch(() => null)) || {};
+  if (typeof slug !== 'string' || !slug || !updates) {
+    return Response.json({ error: 'Datos incompletos' }, { status: 400 });
+  }
   const validationError = validateListingUpdates(updates);
   if (validationError) return Response.json({ error: validationError }, { status: 400 });
-  // Find the document by slug in either collection
+
   const found = await findListingBySlug(env, slug);
-  if (!found) return new Response(JSON.stringify({ error: 'Ficha no encontrada' }), { status: 404 });
-
-  if (found.listing.ownerUid !== user.user_id) {
-    return new Response(JSON.stringify({ error: 'No eres el propietario de esta ficha' }), { status: 403 });
+  if (!found) return Response.json({ error: 'Ficha no encontrada' }, { status: 404 });
+  const { listing, collection } = found;
+  if (listing.ownerUid !== user.user_id) {
+    return Response.json({ error: 'No eres el propietario de esta ficha' }, { status: 403 });
   }
 
-  // Traducciones de contenido ({ es?: {...}, en?: {...} }): el idioma propio de
-  // la ficha vive en los campos principales (descripcion, servicios, ...) y el
-  // idioma contrario en traducciones.<lang>. Merge por campos sobre lo ya
-  // guardado: campo vacío = quitar esa traducción (la ficha muestra el
-  // original); claves ajenas al formulario (funcionalidades, ...) se preservan.
-  let traduccionesPlain: Record<string, any> | null = null;
-  if (updates.traducciones !== undefined) {
-    const srcLang = found.listing.lang === 'en' ? 'en' : 'es';
-    const otherLang = srcLang === 'en' ? 'es' : 'en';
-    const incoming = (updates.traducciones || {})[otherLang];
-    const existingAll: Record<string, any> = found.listing.traducciones || {};
-    const mergedLang: Record<string, any> = { ...(existingAll[otherLang] || {}) };
-    if (incoming && typeof incoming === 'object') {
-      const desc = typeof incoming.descripcion === 'string' ? incoming.descripcion.trim() : '';
-      if (desc) mergedLang.descripcion = desc;
-      else delete mergedLang.descripcion;
-      const serv = Array.isArray(incoming.servicios)
-        ? incoming.servicios.filter((x: any) => typeof x === 'string' && x.trim()).map((x: string) => x.trim())
-        : [];
-      if (serv.length) mergedLang.servicios = serv;
-      else delete mergedLang.servicios;
-      const pais = typeof incoming.pais === 'string' ? incoming.pais.trim() : '';
-      if (pais) mergedLang.pais = pais;
-      else delete mergedLang.pais;
+  const isSoftware = collection === 'directorio_software_asetemyt';
+  const listField = isSoftware ? 'funcionalidades' : 'servicios';
+  const allowedFields = isSoftware ? [...editableFields, listField] : editableFields;
+  const fields = Object.fromEntries(allowedFields.filter(key => updates[key] !== undefined).map(key => [key, updates[key]]));
+  const { tgt } = contentLangs(listing);
+  const patch = translationPatch(updates.traducciones?.[tgt]);
+  const previousTranslations = listing.traducciones?.[tgt]?.[listField];
+  if (Array.isArray(fields[listField]) && patch[listField] === undefined &&
+      Array.isArray(previousTranslations)) {
+    patch[listField] = reorderTranslations(listingTextList(listing[listField]), fields[listField], previousTranslations);
+  }
+  const translated = Object.entries(patch);
+  if (!Object.keys(fields).length && !translated.length) {
+    return Response.json({ error: 'No hay campos para actualizar' }, { status: 400 });
+  }
+
+  if (env.DB) {
+    for (const [key, value] of translated) fields[`traducciones.${tgt}.${key}`] = value;
+    const updated = await updateOwnedListing(env.DB, collection, listing.id, user.user_id, fields);
+    if (!updated) return Response.json({ error: 'La ficha ya no está disponible para editar' }, { status: 409 });
+  } else {
+    if (translated.length) {
+      fields.traducciones = {
+        ...listing.traducciones,
+        [tgt]: { ...listing.traducciones?.[tgt], ...Object.fromEntries(translated) },
+      };
     }
-    traduccionesPlain = { ...existingAll };
-    if (Object.keys(mergedLang).length) traduccionesPlain[otherLang] = mergedLang;
-    else delete traduccionesPlain[otherLang];
-  }
-
-  // Allowed editable fields
-  const allowedFields = ['descripcion', 'especialidades', 'servicios', 'contacto', 'logo', 'ubicacion'];
-  const firestoreFields: Record<string, any> = {};
-
-  for (const key of allowedFields) {
-    if (updates[key] !== undefined) {
-      firestoreFields[key] = toFirestoreValue(updates[key]);
+    const encoded = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, toFirestoreValue(value)]));
+    if (!await firestoreUpdate(env, collection, listing.id, encoded)) {
+      return Response.json({ error: 'Error actualizando ficha' }, { status: 500 });
     }
   }
-  if (traduccionesPlain !== null) {
-    firestoreFields.traducciones = toFirestoreValue(traduccionesPlain);
-  }
 
-  if (Object.keys(firestoreFields).length === 0) {
-    return new Response(JSON.stringify({ error: 'No hay campos para actualizar' }), { status: 400 });
-  }
-
-  // Update in the correct collection
-  const ok = await firestoreUpdate(env, found.collection, found.listing.id, firestoreFields);
-
-  if (!ok) return new Response(JSON.stringify({ error: 'Error actualizando ficha' }), { status: 500 });
-
-  // El trigger de app_documents NO proyecta `traducciones` a la tabla espejo
-  // pública (mismo caso que contacto — Pitfall #46): sincronización explícita.
-  if (traduccionesPlain !== null && env.DB) {
-    const table = found.collection === 'directorio_software_asetemyt' ? 'software' : 'consultores';
-    await env.DB
-      .prepare(`UPDATE ${table} SET traducciones = ? WHERE id = ?`)
-      .bind(JSON.stringify(traduccionesPlain), found.listing.id)
-      .run();
-  }
-
-  return new Response(JSON.stringify({ success: true }), { status: 200 });
+  return Response.json({ success: true, traducciones: { [tgt]: patch } });
 };

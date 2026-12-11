@@ -51,27 +51,27 @@ import Layout from '../../layouts/Layout.astro';
           </div>
         </div>
 
-        <div id="alert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+        <div id="alert" role="status" class="mb-4 empty:mb-0"></div>
 
-        <form id="editForm" class="space-y-6">
+        <form id="editForm" method="post" class="hidden space-y-6">
           <!-- Descripción -->
           <div>
-            <label for="descripcion" class="block text-sm font-semibold text-steel-700 mb-1">Descripción</label>
-            <textarea id="descripcion" name="descripcion" rows="4"
+            <label for="descripcion" class="block text-sm font-semibold text-steel-700 mb-1">Descripción en <span data-original-language>español</span></label>
+            <textarea id="descripcion" name="descripcion" rows="4" maxlength="10000"
               class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
               placeholder="Describe tu empresa o servicios..."></textarea>
           </div>
 
           <!-- Ubicación -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div data-consultant-location class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="ciudad" class="block text-sm font-semibold text-steel-700 mb-1">Ciudad</label>
               <input type="text" id="ciudad" name="ciudad"
                 class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors" />
             </div>
             <div>
-              <label for="pais" class="block text-sm font-semibold text-steel-700 mb-1">País</label>
-              <input type="text" id="pais" name="pais"
+              <label for="pais" class="block text-sm font-semibold text-steel-700 mb-1">País en <span data-original-language>español</span></label>
+              <input type="text" id="pais" name="pais" maxlength="2048"
                 class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors" />
             </div>
             <div>
@@ -125,40 +125,38 @@ import Layout from '../../layouts/Layout.astro';
 
           <!-- Servicios (one per line) -->
           <div>
-            <label for="servicios" class="block text-sm font-semibold text-steel-700 mb-1">Servicios (uno por línea)</label>
+            <label for="servicios" class="block text-sm font-semibold text-steel-700 mb-1"><span data-list-label>Servicios</span> en <span data-original-language>español</span> (un elemento por línea)</label>
             <textarea id="servicios" name="servicios" rows="3"
-              class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
-              placeholder="Consultoría Lean&#10;Formación in-company&#10;Auditorías de procesos"></textarea>
+              class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"></textarea>
           </div>
 
           <!-- Traducción al idioma contrario (opcional) -->
-          <div class="border border-steel-200 rounded-xl p-5 bg-steel-50">
-            <h2 class="text-sm font-bold text-primary-800 mb-1">Traducción al <span data-tr-lang-name>inglés</span> (opcional)</h2>
+          <fieldset class="min-w-0 border border-steel-200 rounded-xl p-5 bg-steel-50">
+            <legend class="px-2 text-sm font-bold text-primary-800">Traducción al <span data-tr-lang-name>inglés</span> (opcional)</legend>
             <p class="text-xs text-steel-500 mb-4">
               Lo que escribas aquí se mostrará cuando el visitante cambie el idioma del sitio.
               Si dejas un campo en blanco, ese contenido se muestra en el idioma original de la ficha.
-              El nombre de la empresa no se traduce nunca.
             </p>
             <div class="space-y-4">
               <div>
                 <label for="tr-descripcion" class="block text-sm font-semibold text-steel-700 mb-1">Descripción en <span data-tr-lang-name>inglés</span></label>
-                <textarea id="tr-descripcion" rows="4"
+                <textarea id="tr-descripcion" name="tr-descripcion" rows="4" maxlength="10000"
                   class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
                   placeholder="Describe tu empresa o servicios en el otro idioma..."></textarea>
               </div>
               <div>
-                <label for="tr-servicios" class="block text-sm font-semibold text-steel-700 mb-1">Servicios en <span data-tr-lang-name>inglés</span> (uno por línea, en el mismo orden que arriba)</label>
-                <textarea id="tr-servicios" rows="3"
+                <label for="tr-servicios" class="block text-sm font-semibold text-steel-700 mb-1"><span data-list-label>Servicios</span> en <span data-tr-lang-name>inglés</span></label>
+                <p id="translated-list-help" class="text-xs text-steel-500 mb-2">Usa el orden de la lista original. Deja una línea vacía para conservar el texto original de ese elemento.</p>
+                <textarea id="tr-servicios" name="tr-servicios" rows="3" aria-describedby="translated-list-help"
                   class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"></textarea>
               </div>
-              <div>
+              <div data-consultant-location>
                 <label for="tr-pais" class="block text-sm font-semibold text-steel-700 mb-1">País en <span data-tr-lang-name>inglés</span></label>
-                <input type="text" id="tr-pais"
-                  class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors"
-                  placeholder="Spain, France..." />
+                <input type="text" id="tr-pais" name="tr-pais" maxlength="2048"
+                  class="w-full px-4 py-3 rounded-lg border border-steel-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-200 outline-none transition-colors" />
               </div>
             </div>
-          </div>
+          </fieldset>
 
           <button type="submit" id="submitBtn"
             class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 rounded-lg transition-colors">
@@ -172,6 +170,7 @@ import Layout from '../../layouts/Layout.astro';
 
 <script>
   import { onAuthStateChanged, auth, authFetch } from '../../lib/auth';
+  import { contentLangs } from '../../lib/content-i18n';
 
   const slug = window.location.pathname.split('/').filter(Boolean).pop();
   const loading = document.getElementById('loading')!;
@@ -181,49 +180,52 @@ import Layout from '../../layouts/Layout.astro';
   const fichaName = document.getElementById('fichaName')!;
   const editForm = document.getElementById('editForm') as HTMLFormElement;
   const alertEl = document.getElementById('alert')!;
-  const submitBtn = document.getElementById('submitBtn')!;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
 
   function showAlert(msg: string, type: 'error' | 'success' = 'error') {
     alertEl.textContent = msg;
     alertEl.className = `mb-4 p-3 rounded-lg text-sm ${type === 'error' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`;
-    alertEl.classList.remove('hidden');
   }
 
-  // Idioma propio de la ficha y de la traducción (idioma contrario).
-  let fichaLang: 'es' | 'en' = 'es';
-  let trLang: 'es' | 'en' = 'en';
+  let originalValues: FormData;
+  let trLang = contentLangs(null).tgt;
+  let listField = 'servicios';
+  const languageName = { es: 'español', en: 'inglés' };
+  const listText = (value: unknown, separator: string) => Array.isArray(value) ? value.join(separator) : '';
 
   function fillForm(data: any) {
-    const set = (id: string, value: string) => {
-      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
-      if (el && value) el.value = value;
+    const { src, tgt } = contentLangs(data);
+    trLang = tgt;
+    listField = data.isSoftware ? 'funcionalidades' : 'servicios';
+    const tr = data.traducciones?.[tgt] || {};
+    const set = (id: string, value: string | undefined, lang?: string) => {
+      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement;
+      el.value = value || '';
+      if (lang) el.lang = lang;
     };
 
-    set('descripcion', data.descripcion || '');
-    set('ciudad', data.ubicacion?.ciudad || '');
-    set('pais', data.ubicacion?.pais || '');
-    set('direccion', data.ubicacion?.direccion || '');
-    set('email', data.contacto?.email || '');
-    set('telefono', data.contacto?.telefono || '');
-    set('web', data.contacto?.web || '');
-    set('linkedin', data.contacto?.linkedin || '');
-    set('logo', data.logo || '');
-    set('especialidades', (data.especialidades || []).join(', '));
-    set('servicios', (data.servicios || []).join('\n'));
+    set('descripcion', data.descripcion, src);
+    set('pais', data.ubicacion?.pais, src);
+    set('servicios', listText(data[listField], '\n'), src);
+    set('tr-descripcion', tr.descripcion, tgt);
+    set('tr-pais', tr.pais, tgt);
+    set('tr-servicios', listText(tr[listField], '\n'), tgt);
+    set('especialidades', listText(data.especialidades, ', '));
+    set('logo', data.logo);
+    for (const key of ['ciudad', 'direccion']) set(key, data.ubicacion?.[key]);
+    for (const key of ['email', 'telefono', 'web', 'linkedin']) set(key, data.contacto?.[key]);
 
-    // Traducción al idioma contrario (opcional)
-    fichaLang = data.lang === 'en' ? 'en' : 'es';
-    trLang = fichaLang === 'en' ? 'es' : 'en';
-    const trLangName = trLang === 'en' ? 'inglés' : 'español';
-    document.querySelectorAll('[data-tr-lang-name]').forEach((el) => { el.textContent = trLangName; });
-    const tr = (data.traducciones || {})[trLang] || {};
-    set('tr-descripcion', tr.descripcion || '');
-    set('tr-servicios', (tr.servicios || []).join('\n'));
-    set('tr-pais', tr.pais || '');
+    document.querySelectorAll('[data-original-language]').forEach(el => { el.textContent = languageName[src]; });
+    document.querySelectorAll('[data-tr-lang-name]').forEach(el => { el.textContent = languageName[tgt]; });
+    document.querySelectorAll('[data-list-label]').forEach(el => { el.textContent = data.isSoftware ? 'Funcionalidades' : 'Servicios'; });
+    document.querySelectorAll('[data-consultant-location]').forEach(el => el.classList.toggle('hidden', data.isSoftware));
+    originalValues = new FormData(editForm);
   }
 
   onAuthStateChanged(auth, async (user) => {
     loading.classList.add('hidden');
+    editForm.classList.add('hidden');
+    editPanel.classList.add('hidden');
     if (!user) {
       notAuth.classList.remove('hidden');
       return;
@@ -247,6 +249,7 @@ import Layout from '../../layouts/Layout.astro';
       const data = await resp.json();
       fillForm(data);
       fichaName.textContent = `Editando: ${data.nombre || slug}`;
+      editForm.classList.remove('hidden');
       editPanel.classList.remove('hidden');
     } catch (err) {
       editPanel.classList.remove('hidden');
@@ -256,50 +259,36 @@ import Layout from '../../layouts/Layout.astro';
 
   editForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!originalValues || submitBtn.disabled) return;
+    const values = new FormData(editForm);
+    const changed = (key: string) => values.get(key) !== originalValues.get(key);
+    const value = (key: string) => String(values.get(key) || '').trim();
+    const lines = (text: string) => text.split('\n').map(line => line.trim());
+    const updates: Record<string, unknown> = {};
+    for (const key of ['descripcion', 'logo']) {
+      if (changed(key)) updates[key] = value(key);
+    }
+    for (const [group, keys] of Object.entries({
+      ubicacion: ['ciudad', 'pais', 'direccion'],
+      contacto: ['email', 'telefono', 'web', 'linkedin'],
+    })) {
+      if (keys.some(changed)) updates[group] = Object.fromEntries(keys.map(key => [key, value(key)]));
+    }
+    if (changed('especialidades')) updates.especialidades = value('especialidades').split(',').map(item => item.trim()).filter(Boolean);
+    if (changed('servicios')) updates[listField] = lines(value('servicios')).filter(Boolean);
+
+    const translated: Record<string, string | string[]> = {};
+    if (changed('tr-descripcion')) translated.descripcion = value('tr-descripcion');
+    if (changed('tr-pais')) translated.pais = value('tr-pais');
+    if (changed('tr-servicios')) translated[listField] = lines(String(values.get('tr-servicios') || '').trimEnd());
+    if (Object.keys(translated).length) updates.traducciones = { [trLang]: translated };
+
+    if (!Object.keys(updates).length) {
+      showAlert('No hay cambios para guardar', 'success');
+      return;
+    }
     submitBtn.textContent = 'Guardando...';
-    submitBtn.setAttribute('disabled', 'true');
-
-    const updates: any = {};
-
-    const descripcion = (document.getElementById('descripcion') as HTMLTextAreaElement).value;
-    if (descripcion) updates.descripcion = descripcion;
-
-    const ciudad = (document.getElementById('ciudad') as HTMLInputElement).value;
-    const pais = (document.getElementById('pais') as HTMLInputElement).value;
-    const direccion = (document.getElementById('direccion') as HTMLInputElement).value;
-    if (ciudad || pais || direccion) {
-      updates.ubicacion = { ciudad, pais, direccion };
-    }
-
-    const email = (document.getElementById('email') as HTMLInputElement).value;
-    const telefono = (document.getElementById('telefono') as HTMLInputElement).value;
-    const web = (document.getElementById('web') as HTMLInputElement).value;
-    const linkedin = (document.getElementById('linkedin') as HTMLInputElement).value;
-    if (email || telefono || web || linkedin) {
-      updates.contacto = { email, telefono, web, linkedin };
-    }
-
-    const logo = (document.getElementById('logo') as HTMLInputElement).value;
-    if (logo) updates.logo = logo;
-
-    const especialidades = (document.getElementById('especialidades') as HTMLInputElement).value;
-    if (especialidades) updates.especialidades = especialidades.split(',').map((s) => s.trim()).filter(Boolean);
-
-    const servicios = (document.getElementById('servicios') as HTMLTextAreaElement).value;
-    if (servicios) updates.servicios = servicios.split('\n').map((s) => s.trim()).filter(Boolean);
-
-    // Traducción al idioma contrario: se envía siempre (campo vacío = quitar
-    // esa traducción; la ficha vuelve a mostrarse en su idioma original).
-    const trDescripcion = (document.getElementById('tr-descripcion') as HTMLTextAreaElement).value.trim();
-    const trServicios = (document.getElementById('tr-servicios') as HTMLTextAreaElement).value;
-    const trPais = (document.getElementById('tr-pais') as HTMLInputElement).value.trim();
-    updates.traducciones = {
-      [trLang]: {
-        descripcion: trDescripcion,
-        servicios: trServicios.split('\n').map((s) => s.trim()).filter(Boolean),
-        pais: trPais,
-      },
-    };
+    submitBtn.disabled = true;
 
     try {
       const resp = await authFetch('/api/ficha/update', {
@@ -310,6 +299,14 @@ import Layout from '../../layouts/Layout.astro';
 
       const data = await resp.json();
       if (resp.ok) {
+        const savedList = data.traducciones?.[trLang]?.[listField];
+        if (Array.isArray(savedList)) {
+          const input = document.getElementById('tr-servicios') as HTMLTextAreaElement;
+          const savedValue = savedList.join('\n');
+          if (input.value === values.get('tr-servicios')) input.value = savedValue;
+          values.set('tr-servicios', savedValue);
+        }
+        originalValues = values;
         showAlert('Ficha actualizada correctamente', 'success');
       } else if (resp.status === 403) {
         notOwner.classList.remove('hidden');
@@ -322,6 +319,6 @@ import Layout from '../../layouts/Layout.astro';
     }
 
     submitBtn.textContent = 'Guardar Cambios';
-    submitBtn.removeAttribute('disabled');
+    submitBtn.disabled = false;
   });
 </script>

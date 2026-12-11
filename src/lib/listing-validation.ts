@@ -1,7 +1,7 @@
 export function validateListingUpdates(value: any): string | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Datos no válidos.';
   for (const key of ['descripcion', 'logo']) if (value[key] !== undefined && (typeof value[key] !== 'string' || value[key].length > (key === 'logo' ? 2048 : 10000))) return 'Texto demasiado largo o no válido.';
-  for (const key of ['especialidades', 'servicios']) if (value[key] !== undefined && (!Array.isArray(value[key]) || value[key].length > 50 || value[key].some((x: any) => typeof x !== 'string' || x.length > 500))) return 'Lista no válida.';
+  for (const key of ['especialidades', 'servicios', 'funcionalidades']) if (value[key] !== undefined && !validList(value[key])) return 'Utiliza hasta 50 elementos de 500 caracteres cada uno.';
   for (const key of ['ubicacion', 'contacto']) {
     if (value[key] === undefined) continue;
     if (!value[key] || typeof value[key] !== 'object' || Array.isArray(value[key]) || Object.values(value[key]).some((x: any) => typeof x !== 'string' || x.length > 2048)) return 'Contacto o ubicación no válidos.';
@@ -18,7 +18,7 @@ export function validateListingUpdates(value: any): string | null {
       const tt = t as Record<string, any>;
       if (tt.descripcion !== undefined && (typeof tt.descripcion !== 'string' || tt.descripcion.length > 10000)) return 'Texto demasiado largo o no válido.';
       if (tt.pais !== undefined && (typeof tt.pais !== 'string' || tt.pais.length > 2048)) return 'País no válido.';
-      for (const key of ['servicios', 'funcionalidades']) if (tt[key] !== undefined && (!Array.isArray(tt[key]) || tt[key].length > 50 || tt[key].some((x: any) => typeof x !== 'string' || x.length > 500))) return 'Lista no válida.';
+      for (const key of ['servicios', 'funcionalidades']) if (tt[key] !== undefined && !validList(tt[key])) return 'Utiliza hasta 50 elementos de 500 caracteres cada uno.';
     }
   }
   for (const url of [value.logo, value.contacto?.web, value.contacto?.linkedin]) {
@@ -28,4 +28,9 @@ export function validateListingUpdates(value: any): string | null {
   }
   if (value.contacto?.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.contacto.email)) return 'Correo no válido.';
   return null;
+}
+
+function validList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length <= 50 &&
+    value.every(item => typeof item === 'string' && item.length <= 500);
 }

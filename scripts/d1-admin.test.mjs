@@ -32,6 +32,8 @@ const reviewSubmit = await server.ssrLoadModule('/src/pages/api/reviews/submit.t
 const claimActions = await server.ssrLoadModule('/src/pages/api/admin/claim-action.ts');
 const moderation = await server.ssrLoadModule('/src/pages/api/admin/moderation.ts');
 const { validateListingUpdates } = await server.ssrLoadModule('/src/lib/listing-validation.ts');
+const { GET: getFicha } = await server.ssrLoadModule('/src/pages/api/ficha/get.ts');
+const { POST: updateFicha } = await server.ssrLoadModule('/src/pages/api/ficha/update.ts');
 
 const realFetch = globalThis.fetch;
 let user = { email: 'micaot@gmail.com', emailVerified: true, localId: 'owner' };
@@ -47,6 +49,7 @@ function database() {
   sqlite.exec(`INSERT INTO consultores (id,slug,nombre,tipo,contacto,verificado) VALUES ('existing','existing','Existing','consultor','{"email":"public@example.com"}',1);`);
   sqlite.exec(readFileSync('migrations/0003_app_documents.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0004_software_parametros.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0006_traducciones.sql', 'utf8'));
   function statement(sql, values = []) {
     const prepared = sqlite.prepare(sql);
     // D1 supports numbered and anonymous parameters. node:sqlite exposes the
@@ -74,6 +77,49 @@ function context(env, method = 'GET', body, path = '/api/admin/fichas') {
   }) };
 }
 const fields = data => store.toFirestoreValue(data).mapValue.fields;
+
+test('bilingual owner edits preserve omitted fields and publish translations for both source languages', async () => {
+  const { DB, sqlite } = database();
+  const env = { DB };
+  try {
+    for (const [table, src, tgt] of [['consultores', 'es', 'en'], ['software', 'en', 'es']]) {
+      const collection = table === 'software' ? 'directorio_software_asetemyt' : 'directorio_consultores_asetemyt';
+      const starter = { [tgt]: { descripcion: 'Old', pais: 'Country', servicios: ['First', 'Second'], equipo_cargos: ['Engineer'] } };
+      await store.firestoreCreate(env, collection, table, {
+        slug: table, nombre: table, tipo: 'empresa', ownerUid: 'owner', lang: src, descripcion: 'Original',
+        servicios: JSON.stringify(['a', 'b']), funcionalidades: ['a', 'b'], traducciones: starter,
+      });
+
+      const response = await updateFicha(context(env, 'POST', { slug: table, updates: {
+        traducciones: { [tgt]: { descripcion: ' Revised ' } },
+      } }, '/api/ficha/update'));
+      assert.equal(response.status, 200);
+      const read = () => getFicha(context(env, 'GET', null, `/api/ficha/get?slug=${table}`)).then(r => r.json());
+      const revised = { [tgt]: { ...starter[tgt], descripcion: 'Revised' } };
+      assert.deepEqual((await read()).traducciones, revised);
+      assert.deepEqual((await read()).servicios, ['a', 'b']);
+      assert.deepEqual(JSON.parse(sqlite.prepare(`SELECT traducciones FROM ${table} WHERE id = ?`).get(table).traducciones), revised);
+
+      const field = table === 'software' ? 'funcionalidades' : 'servicios';
+      const cleared = await updateFicha(context(env, 'POST', { slug: table, updates: {
+        descripcion: '', traducciones: { [tgt]: { descripcion: '', [field]: ['', ' Second translated '] } },
+      } }, '/api/ficha/update'));
+      assert.equal(cleared.status, 200);
+      const data = await read();
+      assert.equal(data.descripcion, '');
+      assert.equal(data.traducciones[tgt].descripcion, null);
+      assert.deepEqual(data.traducciones[tgt][field], [null, 'Second translated']);
+      assert.deepEqual(data.traducciones[tgt].equipo_cargos, ['Engineer']);
+
+      const reordered = await updateFicha(context(env, 'POST', { slug: table, updates: {
+        [field]: ['b', 'a', 'new'],
+      } }, '/api/ficha/update'));
+      assert.equal(reordered.status, 200);
+      assert.deepEqual((await read()).traducciones[tgt][field], ['Second translated', null, null]);
+      assert.equal((await read()).isSoftware, table === 'software');
+    }
+  } finally { sqlite.close(); }
+});
 
 test('existing pipeline includes report provenance and legacy contact names without changing CRM state', async () => {
   const { DB, sqlite } = database();

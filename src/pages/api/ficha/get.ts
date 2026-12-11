@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getAuthUser } from '../../../lib/auth-server';
 import { findListingBySlug } from '../../../lib/firestore-rest';
+import { contentLangs, listingTextList } from '../../../lib/content-i18n';
 
 export const GET: APIRoute = async ({ request, locals, url }) => {
   const env = (locals as any).runtime?.env || {};
@@ -22,12 +23,14 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
   }
 
   // Return editable fields
-  return new Response(JSON.stringify({
+  return Response.json({
     nombre: found.listing.nombre || '',
-    lang: found.listing.lang === 'en' ? 'en' : 'es',
+    lang: contentLangs(found.listing).src,
+    isSoftware: found.collection === 'directorio_software_asetemyt',
     descripcion: found.listing.descripcion || '',
-    especialidades: found.listing.especialidades || [],
-    servicios: found.listing.servicios || [],
+    especialidades: listingTextList(found.listing.especialidades),
+    servicios: listingTextList(found.listing.servicios),
+    funcionalidades: listingTextList(found.listing.funcionalidades),
     ubicacion: found.listing.ubicacion || {},
     contacto: {
       email: found.listing.contacto?.email || '',
@@ -38,5 +41,5 @@ export const GET: APIRoute = async ({ request, locals, url }) => {
     logo: found.listing.logo || '',
     traducciones: found.listing.traducciones || {},
     verificado: found.listing.verificado || false,
-  }), { status: 200 });
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
 };

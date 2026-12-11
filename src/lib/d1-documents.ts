@@ -1,7 +1,7 @@
 // Runtime document store. Public directory tables are projections maintained
 // atomically by SQL triggers (migration 0003), never by a second remote write.
 type Database = ReturnType<typeof import('./d1').getDB>;
-import { PUBLIC_LISTING_COLLECTIONS, bumpPublicCacheGeneration } from './public-cache';
+import { PUBLIC_LISTING_COLLECTIONS, bumpPublicCacheGeneration, publicCacheGenerationUpdate } from './public-cache';
 
 function jsonPath(field: string): string {
   const parts = field.split('.');
@@ -77,6 +77,30 @@ export async function updateDocument(db: Database, collection: string, id: strin
   await updateStatement(db, collection, id, fields).run();
   if (PUBLIC_LISTING_COLLECTIONS.has(collection)) await bumpPublicCacheGeneration(db);
   return true;
+}
+
+export async function updateOwnedListing(
+  db: Database,
+  collection: string,
+  id: string,
+  ownerUid: string,
+  fields: Record<string, unknown>,
+) {
+  const table = collection === 'directorio_software_asetemyt' ? 'software' : 'consultores';
+  const entries = Object.entries(fields);
+  const placeholders = entries.map(() => '?, json(?)').join(', ');
+  const args = entries.flatMap(([key, value]) => [jsonPath(key), JSON.stringify(value)]);
+  const [write] = await db.batch([
+    db.prepare(`UPDATE app_documents SET data = json_set(data, ${placeholders})
+      WHERE collection = ? AND id = ? AND json_extract(data, '$.ownerUid') = ?`)
+      .bind(...args, collection, id, ownerUid),
+    db.prepare(`UPDATE ${table} SET traducciones = json_extract(source.data, '$.traducciones')
+      FROM app_documents AS source WHERE source.collection = ? AND source.id = ?
+      AND ${table}.id = source.id AND json_extract(source.data, '$.ownerUid') = ?`)
+      .bind(collection, id, ownerUid),
+    publicCacheGenerationUpdate(db),
+  ]);
+  return Number(write.meta.changes) > 0;
 }
 
 export async function deleteDocument(db: Database, collection: string, id: string) {

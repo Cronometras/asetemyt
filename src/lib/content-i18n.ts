@@ -16,6 +16,16 @@
 
 export type Lang = 'es' | 'en';
 
+/** Older directory records sometimes store their lists as JSON strings. */
+export function listingTextList(value: unknown): string[] {
+  if (typeof value === 'string') {
+    const text = value;
+    try { value = JSON.parse(text); }
+    catch { return text.trim() ? [text] : []; }
+  }
+  return Array.isArray(value) ? value.map(item => typeof item === 'string' ? item : '') : [];
+}
+
 /** Réplica client-side de getLang() de lib/firebase.ts (sin importar Firebase). */
 function getClientLang(): Lang {
   if (typeof window !== 'undefined') {

@@ -9,7 +9,7 @@ test('Cloudflare D1 binding executes migrations, parameterized patches and proje
   const server = await createServer({ configFile: false, server: { middlewareMode: true }, appType: 'custom' });
   try {
     const DB = await worker.getD1Database('DB');
-    for (const name of ['0001_consultores.sql', '0002_software.sql', '0003_app_documents.sql']) {
+    for (const name of ['0001_consultores.sql', '0002_software.sql', '0003_app_documents.sql', '0006_traducciones.sql']) {
       const sql = readFileSync('migrations/' + name, 'utf8').replace(/--[^\n]*/g, '');
       const statements = sql.match(/\s*CREATE TRIGGER[\s\S]*?\nEND;|[^;]+;/g) || [];
       for (const statement of statements) await DB.prepare(statement).run();
@@ -24,6 +24,18 @@ test('Cloudflare D1 binding executes migrations, parameterized patches and proje
     const found = await store.findListingBySlug({ DB }, 'test');
     assert.equal(found.listing.ownerUid, 'private');
     assert.equal(found.listing.contactoDesbloqueado, false);
+    const { updateOwnedListing } = await server.ssrLoadModule('/src/lib/d1-documents.ts');
+    const { getPublicCacheGeneration } = await server.ssrLoadModule('/src/lib/public-cache.ts');
+    const previousGeneration = Number(await getPublicCacheGeneration(DB));
+    assert.equal(await updateOwnedListing(DB, collection, 'test', 'private', {
+      'traducciones.en.descripcion': 'English',
+    }), true);
+    assert.equal(Number(await getPublicCacheGeneration(DB)), previousGeneration + 1);
+    assert.equal(await updateOwnedListing(DB, collection, 'test', 'other', {
+      'traducciones.en.descripcion': 'Rejected',
+    }), false);
+    assert.deepEqual(JSON.parse((await DB.prepare('SELECT traducciones FROM consultores WHERE id = ?').bind('test').first()).traducciones),
+      { en: { descripcion: 'English' } });
     const { paymentTransaction } = await server.ssrLoadModule('/src/lib/payment-store.ts');
     await paymentTransaction({ DB }, async tx => {
       await tx.put('audit_payments', 'counter', { value: 0 });
