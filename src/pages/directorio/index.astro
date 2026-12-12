@@ -11,7 +11,7 @@
 // JavaScript.
 export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
-import { getDB, listConsultores } from '../../lib/d1';
+import { getDB, listConsultores, listSoftware } from '../../lib/d1';
 import { canonicalPath } from '../../lib/seo';
 import { compareDirectoryEntries, validDirectoryOrder } from '../../lib/directory-order';
 import { trField, contentLangs } from '../../lib/content-i18n';
@@ -83,6 +83,20 @@ const filtered = all.filter(entry => {
 });
 filtered.sort((a, b) => compareDirectoryEntries(a, b, orden));
 
+// --- Software matches for free-text search ---------------------------------
+// The main "Buscar" box must also find the /software section: users search
+// product names like "MaintBoard" here and expect a hit even though software
+// fichas live in their own table. Only for text search without the
+// consultores-only tipo filter.
+let softwareMatches: any[] = [];
+if (q && !tipo) {
+  const sw = await listSoftware(getDB(Astro.locals));
+  const needle = stripAccents(q);
+  softwareMatches = sw
+    .filter((e: any) => e.slug)
+    .filter((e: any) => stripAccents(`${e.nombre || ''} ${(e.especialidades || []).join(' ')} ${(e.categorias || []).join(' ')} ${(e.parametros?.metodos || []).join(' ')}`).includes(needle));
+}
+
 // --- Pagination -------------------------------------------------------------
 const totalResults = filtered.length;
 const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
@@ -120,7 +134,7 @@ const orderOptions: Array<[string, string]> = [
   ['name-asc', 'Nombre: A–Z'],
   ['name-desc', 'Nombre: Z–A'],
 ];
-const resultLabel = totalResults === 1 ? '1 resultado' : `${totalResults} resultados`;
+const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resultados`) + (softwareMatches.length ? ` · ${softwareMatches.length} en software` : '');
 ---
 
 <Layout title="Directorio de Profesionales del Cronometraje Industrial" description="Consultores y empresas especializados en cronometraje industrial, MTM, MOST, OEE y Lean Manufacturing.">
@@ -200,7 +214,7 @@ const resultLabel = totalResults === 1 ? '1 resultado' : `${totalResults} result
       </div>
     </form>
 
-    {pageEntries.length === 0 ? (
+    {pageEntries.length === 0 && softwareMatches.length === 0 ? (
       <div class="text-center py-20 bg-white rounded-xl shadow">
         <svg class="w-16 h-16 mx-auto text-steel-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h5m-5 0v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -259,6 +273,32 @@ const resultLabel = totalResults === 1 ? '1 resultado' : `${totalResults} result
         ))}
         {page < totalPages && <a href={pageHref(page + 1)} rel="next" class="px-4 py-2 border border-steel-300 rounded-lg text-steel-600 hover:bg-steel-50">Siguiente</a>}
       </nav>
+    )}
+
+    {softwareMatches.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold text-primary-800 mb-1">Software</h2>
+        <p class="text-steel-500 mb-6">Coincidencias en el directorio de software.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {softwareMatches.slice(0, 12).map(entry => (
+            <a href={canonicalPath(`/directorio/${encodeURIComponent(entry.slug)}`)} class="directory-card relative bg-white rounded-xl shadow-md hover:shadow-xl transition-all hover:-translate-y-1 p-6 group">
+              <div class="flex items-start gap-4 mb-4">
+                {entry.logo
+                  ? <img src={entry.logo} alt={entry.nombre} loading="lazy" width="56" height="56" class="w-14 h-14 rounded-lg object-cover shadow-sm" />
+                  : <div class="w-14 h-14 rounded-lg bg-accent-100 flex items-center justify-center text-accent-700 font-bold text-xl">💻</div>}
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-lg font-bold text-primary-800 group-hover:text-accent-600 transition-colors truncate">{entry.nombre}</h3>
+                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 bg-accent-100 text-accent-700">Software</span>
+                </div>
+              </div>
+              {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3">{entry.descripcion}</p>}
+            </a>
+          ))}
+        </div>
+        {softwareMatches.length > 12 && (
+          <a href={`/software?q=${encodeURIComponent(q)}`} class="inline-block mt-6 text-accent-600 hover:text-accent-700 font-semibold">Ver los {softwareMatches.length} resultados de software →</a>
+        )}
+      </section>
     )}
   </section>
 
