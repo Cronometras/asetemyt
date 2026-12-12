@@ -86,10 +86,10 @@ filtered.sort((a, b) => compareDirectoryEntries(a, b, orden));
 // --- Software matches for free-text search ---------------------------------
 // The main "Buscar" box must also find the /software section: users search
 // product names like "MaintBoard" here and expect a hit even though software
-// fichas live in their own table. Only for text search without the
-// consultores-only tipo filter.
+// fichas live in their own table. Per Micaot 2026-12-12 ("debe buscar en
+// todos"), the text search ALWAYS spans both sections regardless of filters.
 let softwareMatches: any[] = [];
-if (q && !tipo) {
+if (q) {
   const sw = await listSoftware(getDB(Astro.locals));
   const needle = stripAccents(q);
   softwareMatches = sw
