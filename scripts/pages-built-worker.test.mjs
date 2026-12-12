@@ -14,10 +14,19 @@ test('built Pages worker preserves public routes, access controls and signed raw
  }}}));
  try{
   const DB=await worker.getD1Database('DB');
-  for(const name of ['0001_consultores.sql','0002_software.sql','0003_app_documents.sql','0006_traducciones.sql']){
+  for(const name of ['0001_consultores.sql','0002_software.sql','0003_app_documents.sql','0004_software_parametros.sql','0006_traducciones.sql']){
    const sql=(await readFile('migrations/'+name,'utf8')).replace(/--[^\n]*/g,'');
    for(const statement of sql.match(/\s*CREATE TRIGGER[\s\S]*?\nEND;|[^;]+;/g)||[])await DB.prepare(statement).run();
   }
+  await DB.prepare('INSERT INTO software (id,slug,nombre,tipo,lang,parametros,traducciones) VALUES (?,?,?,?,?,?,?)')
+   .bind('platform-fixture','platform-fixture','Platform fixture','software','es',
+    JSON.stringify({plataforma:'Aplicación web',despliegue:'nube'}),
+    JSON.stringify({en:{plataforma:'Web application'}})).run();
+  const listing=await worker.dispatchFetch('https://asetemyt.com/directorio/platform-fixture/');
+  assert.equal(listing.status,200);
+  const listingHtml=await listing.text();
+  assert.match(listingHtml,/<dd[^>]+data-tr="[^"]*Aplicación web[^"]*Web application[^"]*"[^>]*>Aplicación web<\/dd>/);
+  assert.match(listingHtml,/<dd[^>]+data-field="vCloud"[^>]*>nube<\/dd>/);
   const observations=[];
   for(const path of ['/','/directorio/','/login/','/editar/fixture/','/api/admin/status','/_image?href=https://example.com/test.png']){
    const r=await worker.dispatchFetch('https://asetemyt.com'+path);const body=await r.text();observations.push({path,status:r.status,bytes:body.length});

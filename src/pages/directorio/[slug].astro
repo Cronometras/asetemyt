@@ -65,9 +65,9 @@ function rawOr(value: string): string {
   return (value && String(value)) || DASH;
 }
 
-type TechRow = { label: string; labelKey: string; value: string; valueKey: string | null };
+type TechRow = { label: string; labelKey: string; value: string; valueKey: string | null; translation?: Record<string, string> | null };
 const techRows: TechRow[] = isSoftware ? [
-  { label: 'Plataforma', labelKey: 'platform', value: rawOr(P.plataforma), valueKey: null },
+  { label: 'Plataforma', labelKey: 'platform', value: rawOr(P.plataforma), valueKey: null, translation: trField(entry, 'plataforma', P.plataforma) },
   { label: 'Despliegue', labelKey: 'deployment', value: rawOr(P.despliegue), valueKey: keyOr(P.despliegue, deployKeys) },
   { label: 'Datos', labelKey: 'dataStorage', value: rawOr(P.datos), valueKey: keyOr(P.datos, deployKeys) },
   { label: 'Sin conexión', labelKey: 'offline', value: rawOr(P.offline), valueKey: keyOr(P.offline, boolKeys) },
@@ -196,7 +196,7 @@ if (entry.tipo === 'empresa') {
               {techRows.map((row) => (
                 <div class="flex items-baseline justify-between gap-3 border-b border-steel-100 pb-2">
                   <dt class="text-sm font-medium text-steel-500 shrink-0" data-field={row.labelKey}>{row.label}</dt>
-                  <dd class="text-sm text-steel-700 text-right" data-field={row.valueKey || undefined}>{row.value}</dd>
+                  <dd class="text-sm text-steel-700 text-right" data-field={row.valueKey || undefined} data-tr={row.translation ? JSON.stringify(row.translation) : undefined}>{row.value}</dd>
                 </div>
               ))}
             </dl>
