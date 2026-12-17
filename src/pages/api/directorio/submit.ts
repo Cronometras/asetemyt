@@ -9,7 +9,7 @@ export const POST: APIRoute = async ({request,locals})=>{
  if(!env.DB) return Response.json({error:'Servicio temporalmente no disponible.'},{status:503});
  try{
   const body=await request.json().catch(()=>null);
-  if(!validTextForm(body,{nombre:200,tipo:30,descripcion:10000,lang:2},['nombre','tipo','descripcion']) || !['empresa','consultor','freelance'].includes(body.tipo) || validateListingUpdates(body)) return Response.json({error:'Revisa los datos y utiliza URLs completas con https://.'},{status:400});
+  if(!validTextForm(body,{nombre:200,tipo:30,descripcion:10000,lang:2},['nombre','tipo','descripcion']) || !['empresa','consultor','freelance','formacion'].includes(body.tipo) || validateListingUpdates(body)) return Response.json({error:'Revisa los datos y utiliza URLs completas con https://.'},{status:400});
   const ip=request.headers.get('cf-connecting-ip')||'unknown';
   const recent=await queryDocuments(env.DB,'pending_consultores_asetemyt','ip','EQUAL',ip);
   if(recent.filter((entry:any)=>entry.createdAt>new Date(Date.now()-86400000).toISOString()).length>=3) return Response.json({error:'Has enviado varias fichas hoy. Inténtalo mañana.'},{status:429});

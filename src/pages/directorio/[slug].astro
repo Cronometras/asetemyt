@@ -32,6 +32,7 @@ const training = entry.verificado ? await firestoreGet((Astro.locals as any).run
 const tipoColors: Record<string, string> = {
   empresa: 'bg-blue-100 text-blue-700',
   consultor: 'bg-green-100 text-green-700',
+  formacion: 'bg-amber-100 text-amber-700',
   software: 'bg-purple-100 text-purple-700',
 };
 
@@ -150,8 +151,11 @@ if (entry.tipo === 'empresa') {
               <PartnerBadge tools={entry.herramientas || []} />
             </div>
             <span class={`inline-block text-sm font-semibold px-3 py-1 rounded-full ${isSoftware ? tipoColors.software : (tipoColors[entry.tipo] || 'bg-steel-100 text-steel-600')}`}>
-              <span data-field={isSoftware ? 'softwareBadge' : (entry.tipo || 'sinTipo')}>{isSoftware ? 'Software' : (entry.tipo === 'empresa' ? 'Empresa' : 'Consultor')}</span>
+              <span data-field={isSoftware ? 'softwareBadge' : (entry.tipo || 'sinTipo')}>{isSoftware ? 'Software' : (entry.tipo === 'empresa' ? 'Empresa' : entry.tipo === 'formacion' ? 'Formación' : 'Consultor')}</span>
             </span>
+            {!isSoftware && (entry.etiquetas || []).includes('formacion') && entry.tipo !== 'formacion' && (
+              <span class="inline-block text-sm font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-700" data-field="formacion">Formación</span>
+            )}
           </div>
         </div>
       </div>

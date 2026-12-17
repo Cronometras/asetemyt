@@ -71,6 +71,7 @@ if (type === 'country') {
 const tipoColors: Record<string, string> = {
   empresa: 'bg-blue-100 text-blue-700',
   consultor: 'bg-green-100 text-green-700',
+  formacion: 'bg-amber-100 text-amber-700',
 };
 
 // JSON-LD (build-time) — schema.org BreadcrumbList
@@ -128,9 +129,12 @@ const breadcrumbSchema = {
               )}
               <div class="flex-1 min-w-0">
                 <h3 class="text-lg font-bold text-primary-800 group-hover:text-accent-600 transition-colors truncate">{entry.nombre}</h3>
-                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${tipoColors[entry.tipo] || 'bg-steel-100 text-steel-600'}`} data-field={entry.tipo === 'empresa' ? 'empresa' : 'consultor'}>
-                  {entry.tipo === 'empresa' ? 'Empresa' : 'Consultor'}
+                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${tipoColors[entry.tipo] || 'bg-steel-100 text-steel-600'}`} data-field={entry.tipo === 'empresa' ? 'empresa' : entry.tipo === 'formacion' ? 'formacion' : 'consultor'}>
+                  {entry.tipo === 'empresa' ? 'Empresa' : entry.tipo === 'formacion' ? 'Formación' : 'Consultor'}
                 </span>
+                {(entry.etiquetas || []).includes('formacion') && entry.tipo !== 'formacion' && (
+                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ml-1 bg-amber-100 text-amber-700" data-field="formacion">Formación</span>
+                )}
               </div>
             </div>
             {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>}

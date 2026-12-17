@@ -5,6 +5,8 @@
 | `0001_consultores.sql` | Tabla pública de consultores |
 | `0002_software.sql` | Tabla pública de software |
 | `0003_app_documents.sql` | Documentos de administración y triggers para sincronizar las tablas públicas |
+| `0006_traducciones.sql` | Traducciones de contenido de fichas (i18n ES/EN) |
+| `0007_etiquetas.sql` | Etiquetas de servicio cross-cutting (`etiquetas`, p. ej. `formacion`) |
 
 Desde la migración 0003, D1 es el almacén de lectura y escritura en runtime
 cuando existe el binding `DB`. Las tablas públicas son proyecciones de

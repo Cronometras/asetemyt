@@ -409,7 +409,7 @@ export async function submitPendingConsultor(
   input: {
     nombre: string;
     slug: string;
-    tipo: 'empresa' | 'consultor' | 'freelance';
+    tipo: 'empresa' | 'consultor' | 'freelance' | 'formacion' | 'centro-tecnologico';
     descripcion?: string;
     especialidades?: string[];
     servicios?: string[];

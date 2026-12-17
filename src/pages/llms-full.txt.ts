@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ locals }) => {
   const totalEntries = entries.length;
   const consultores = entries.filter((e: any) => e.tipo === 'consultor' || e.tipo === 'freelance').length;
   const empresas = entries.filter((e: any) => e.tipo === 'empresa').length;
+  const formacion = entries.filter((e: any) => e.tipo === 'formacion').length;
 
   const countries = new Set<string>();
   entries.forEach((e: any) => {
@@ -42,7 +43,7 @@ export const GET: APIRoute = async ({ locals }) => {
     '- Privacidad: privacy@asetemyt.com',
     '- Idioma: Español (es-ES)',
     '- Versión resumida: https://asetemyt.com/llms.txt',
-    `- Estadísticas: ${totalEntries} fichas totales (${consultores} consultores/freelancers + ${empresas} empresas) en ${countries.size} países.`,
+    `- Estadísticas: ${totalEntries} fichas totales (${consultores} consultores/freelancers + ${empresas} empresas${formacion ? ` + ${formacion} de formación` : ''}) en ${countries.size} países.`,
     '- Titular: ProdCont (Miguel Cano Otero). Domicilio: C/ San Pedro 70, 46470 Albal (Valencia), España. NIF 53097360-C.',
     '- Marca paraguas: ProdCont (https://prodcont.com).',
     '',

@@ -29,7 +29,7 @@ const PAGE_SIZE = 24;
 const params = Astro.url.searchParams;
 const read = (name: string) => (params.get(name) || '').trim().toLowerCase().slice(0, 80);
 const q = read('q');
-const tipo = ['empresa', 'consultor'].includes(read('tipo')) ? read('tipo') : '';
+const tipo = ['empresa', 'consultor', 'formacion'].includes(read('tipo')) ? read('tipo') : '';
 const especialidad = read('especialidad');
 const ubicacionParam = read('ubicacion');
 const provinciaParam = read('provincia');
@@ -62,15 +62,24 @@ const normCountry = (pais?: string) => {
 // Only embed the fields displayed in public cards, never contact/account data.
 const all = (await listConsultores(getDB(Astro.locals)))
   .filter(entry => entry.slug)
-  .map(({ slug, nombre, tipo, lang, descripcion, especialidades, traducciones, ubicacion, logo, verificado, destacado, createdAt }) => ({
-    slug, nombre, tipo, lang, descripcion, especialidades, traducciones,
+  .map(({ slug, nombre, tipo, lang, descripcion, especialidades, etiquetas, traducciones, ubicacion, logo, verificado, destacado, createdAt }) => ({
+    slug, nombre, tipo, lang, descripcion, especialidades, etiquetas, traducciones,
     ubicacion: { pais: normCountry(ubicacion?.pais), provincia: (ubicacion?.provincia || '').trim(), ciudad: (ubicacion?.ciudad || '').trim() },
     logo, verificado, destacado, createdAt,
   }));
 
 // --- Filtering (semantics preserved from the old client-side UI) ------------
 const filtered = all.filter(entry => {
-  if (tipo && entry.tipo !== tipo) return false;
+  // tipo=formacion es la categoría «Formación» (Training): cubre las fichas cuyo
+  // tipo primario ES formación y las que llevan la etiqueta additive 'formacion'
+  // además de su tipo principal (consultoría + formación). El resto de valores
+  // de tipo conservan la semántica exacta anterior.
+  if (tipo) {
+    const matchesTipo = tipo === 'formacion'
+      ? (entry.tipo === 'formacion' || (entry.etiquetas || []).includes('formacion'))
+      : entry.tipo === tipo;
+    if (!matchesTipo) return false;
+  }
   if (especialidad && !(entry.especialidades || []).join(',').toLowerCase().includes(especialidad)) return false;
   if (ubicacionParam && stripAccents(entry.ubicacion.pais) !== stripAccents(ubicacionParam)) return false;
   if (provinciaParam && stripAccents(entry.ubicacion.provincia) !== stripAccents(provinciaParam)) return false;
@@ -162,6 +171,7 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
             <option value="" data-field="all">Todos</option>
             <option value="empresa" selected={tipo === 'empresa'} data-field="empresa">Empresas</option>
             <option value="consultor" selected={tipo === 'consultor'} data-field="consultor">Consultores</option>
+            <option value="formacion" selected={tipo === 'formacion'} data-field="formacion">Formación</option>
           </select>
         </div>
         <div>
@@ -238,9 +248,12 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
               }
               <div class="flex-1 min-w-0">
                 <h2 class="text-lg font-bold text-primary-800 group-hover:text-accent-600 transition-colors truncate">{entry.nombre}</h2>
-                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${entry.tipo === 'empresa' ? 'bg-blue-100 text-blue-700' : entry.tipo === 'consultor' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}`} data-field={entry.tipo === 'empresa' ? 'empresa' : 'consultor'}>
-                  {entry.tipo === 'empresa' ? 'Empresa' : 'Consultor'}
+                <span class={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ${entry.tipo === 'empresa' ? 'bg-blue-100 text-blue-700' : entry.tipo === 'consultor' ? 'bg-green-100 text-green-700' : entry.tipo === 'formacion' ? 'bg-amber-100 text-amber-700' : 'bg-purple-100 text-purple-700'}`} data-field={entry.tipo === 'empresa' ? 'empresa' : entry.tipo === 'formacion' ? 'formacion' : 'consultor'}>
+                  {entry.tipo === 'empresa' ? 'Empresa' : entry.tipo === 'formacion' ? 'Formación' : 'Consultor'}
                 </span>
+                {(entry.etiquetas || []).includes('formacion') && entry.tipo !== 'formacion' && (
+                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 ml-1 bg-amber-100 text-amber-700" data-field="formacion">Formación</span>
+                )}
               </div>
             </div>
             {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>}

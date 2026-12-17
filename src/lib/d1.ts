@@ -33,7 +33,7 @@ export async function listConsultores(db: D1Binding): Promise<any[]> {
 async function listConsultoresUncached(db: D1Binding): Promise<any[]> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, ' +
-    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones ' +
+    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, etiquetas ' +
     'FROM consultores ORDER BY verificado DESC, destacado DESC, nombre ASC'
   );
   const res = await stmt.all();
@@ -52,7 +52,7 @@ export async function listConsultoresByEspecialidad(db: D1Binding, especialidad:
 async function listConsultoresByEspecialidadUncached(db: D1Binding, especialidad: string): Promise<any[]> {
   const stmt = db.prepare(
     "SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, " +
-    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones " +
+    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, etiquetas " +
     "FROM consultores " +
     "WHERE LOWER(especialidades) LIKE ? " +
     "ORDER BY verificado DESC, destacado DESC, nombre ASC"
@@ -113,7 +113,7 @@ async function listConsultoresByCityUncached(db: D1Binding, ciudad: string): Pro
   // Match either exact city, accent-stripped city, or the same city with different case
   const stmt = db.prepare(
     "SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, " +
-    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones " +
+    "ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, etiquetas " +
     "FROM consultores " +
     "WHERE LOWER(IFNULL(json_extract(ubicacion, '$.ciudad'), '')) = ? " +
     "   OR LOWER(IFNULL(json_extract(ubicacion, '$.ciudad'), '')) = ? " +
@@ -173,7 +173,7 @@ export function citySlug(city: string): string {
 export async function getConsultorBySlug(db: D1Binding, slug: string): Promise<any | null> {
   const stmt = db.prepare(
     'SELECT id, slug, nombre, tipo, lang, descripcion, especialidades, servicios, ' +
-    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones ' +
+    'ubicacion, contacto, logo, verificado, destacado, created_at, updated_at, traducciones, etiquetas ' +
     'FROM consultores WHERE slug = ? LIMIT 1'
   );
   const row = await stmt.bind(slug).first();
@@ -245,6 +245,9 @@ function rowToConsultor(r: any): any {
     descripcion: r.descripcion,
     especialidades: safeParse(r.especialidades, []),
     servicios: safeParse(r.servicios, []),
+    // Etiquetas de servicio cross-cutting (migración 0007). Slugs de la taxonomía
+    // de etiquetas; hoy solo 'formacion' («Formación» / «Training»).
+    etiquetas: safeParse(r.etiquetas, []),
     ubicacion: safeParse(r.ubicacion, {}),
     contacto: safeParse(r.contacto, {}),
     // Traducciones de contenido al idioma contrario de la ficha:
