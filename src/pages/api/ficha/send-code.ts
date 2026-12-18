@@ -54,7 +54,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', to: [email],
         subject: 'Código de verificación ASETEMYT',
-        text: `Tu código de verificación es ${code}. Caduca en 10 minutos. Si no has solicitado este correo, puedes ignorarlo.` }),
+        text: `Tu código de verificación es ${code}. Caduca en 10 minutos. Si no has solicitado este correo, puedes ignorarlo.`,
+        html: `<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;line-height:1.5"><p>Tu código de verificación es:</p><p style="font-size:22px;font-weight:bold;letter-spacing:2px">${code}</p><p>Caduca en 10 minutos. Si no has solicitado este correo, puedes ignorarlo.</p></body></html>` }),
     });
     if (!response.ok) throw new PaymentError(503, 'No se pudo enviar el correo. Espera un minuto y solicita otro código.');
     return Response.json({ success: true, message: 'Código enviado' });

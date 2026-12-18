@@ -1,7 +1,10 @@
+import { mdToPlainText, plainTextToHtml } from './linkify';
+
 type ListingEmail = {
   to: string;
   subject: string;
   text: string;
+  html?: string;
 };
 
 export async function sendListingEmail(apiKey: string | undefined, key: string, email: ListingEmail) {
@@ -10,7 +13,11 @@ export async function sendListingEmail(apiKey: string | undefined, key: string, 
     return;
   }
 
-  const body = JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', ...email, to: [email.to] });
+  // Regla Micaot 2026-12-18: enlaces SIEMPRE clicables. Si el llamador no pasa
+  // HTML, se genera desde el texto (URLs y correos quedan como <a href>).
+  const html = email.html || plainTextToHtml(email.text);
+  // La parte de texto conserva la URL completa y sin sintaxis Markdown cruda.
+  const body = JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', to: [email.to], subject: email.subject, text: mdToPlainText(email.text), html });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetch('https://api.resend.com/emails', {

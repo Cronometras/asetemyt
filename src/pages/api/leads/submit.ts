@@ -69,11 +69,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (env.RESEND_API_KEY) {
       const text = (value: string = '') => escapeHtml(value.trim());
       const adminHtml = `<div style="font-family:Arial,sans-serif;max-width:480px;padding:16px"><h2>📬 Nueva solicitud de presupuesto</h2><p><strong>Ficha:</strong> ${text(found.listing.nombre || slug)}</p><p><strong>Solicitante:</strong> ${text(contactName)} — ${text(contactEmail)}${contactPhone ? ' — ' + text(contactPhone) : ''}</p>${company ? `<p><strong>Empresa:</strong> ${text(company)}</p>` : ''}${serviceNeeded ? `<p><strong>Servicio:</strong> ${text(serviceNeeded)}</p>` : ''}${message ? `<p>${text(message)}</p>` : ''}<p><a href="https://asetemyt.com/admin/leads">Ver en el panel →</a></p></div>`;
+      // Alternativa text/plain con la URL completa (regla Micaot 2026-12-18).
+      const adminText = `Nueva solicitud de presupuesto\n\nFicha: ${found.listing.nombre || slug}\nSolicitante: ${contactName} — ${contactEmail}${contactPhone ? ' — ' + contactPhone : ''}\n${company ? `Empresa: ${company}\n` : ''}${serviceNeeded ? `Servicio: ${serviceNeeded}\n` : ''}${message ? `\n${message}\n` : ''}\nVer en el panel: https://asetemyt.com/admin/leads`;
       try {
         const response = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', to: ['info@asetemyt.com'], subject: `📬 Lead: ${stripHtml(contactName)} - ${stripHtml(found.listing.nombre || slug)}`, html: adminHtml }),
+          body: JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', to: ['info@asetemyt.com'], subject: `📬 Lead: ${stripHtml(contactName)} - ${stripHtml(found.listing.nombre || slug)}`, html: adminHtml, text: adminText }),
           signal: AbortSignal.timeout(5000),
         });
         if (!response.ok) console.warn('Lead notification failed:', response.status);
@@ -87,7 +89,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
             headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({ from: 'ASETEMYT <noreply@asetemyt.com>', to: [ownerEmail.trim()],
               subject: 'Nueva solicitud de presupuesto para tu ficha en ASETEMYT',
-              html: adminHtml.replace('https://asetemyt.com/admin/leads', `https://asetemyt.com/mi-cuenta/ficha/?slug=${encodeURIComponent(slug)}`) }),
+              html: adminHtml.replace('https://asetemyt.com/admin/leads', `https://asetemyt.com/mi-cuenta/ficha/?slug=${encodeURIComponent(slug)}`),
+              text: adminText.replace('https://asetemyt.com/admin/leads', `https://asetemyt.com/mi-cuenta/ficha/?slug=${encodeURIComponent(slug)}`) }),
             signal: AbortSignal.timeout(5000),
           });
           if (!ownerResponse.ok) console.warn('Owner notification failed:', ownerResponse.status);

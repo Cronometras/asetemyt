@@ -19,6 +19,7 @@ import { isDirectoryExcluded } from '../../../../lib/directory-exclusions';
 import type { APIRoute } from 'astro';
 import { getAuthUser } from '../../../../lib/auth-server';
 import { isAdmin } from '../../../../lib/admin';
+import { linkifyHtml, mdToPlainText } from '../../../../lib/linkify';
 import {
   findListingBySlug,
   firestoreGet,
@@ -87,14 +88,15 @@ if (await isDirectoryExcluded(env, {...found.listing,fichaEmail})) return Respon
   <h1 style="margin:0;font-size:20px">ASETEMYT</h1>
   <p style="margin:4px 0 0;font-size:12px;opacity:0.8">Directorio de Cronometraje Industrial</p>
 </div>
-<div style="white-space:pre-wrap;font-size:15px">${escapeHtml(body)}</div>
+<div style="white-space:pre-wrap;font-size:15px">${linkifyHtml(escapeHtml(body))}</div>
 <div style="margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:12px;color:#9ca3af;text-align:center">
   <p>ASETEMYT · <a href="https://asetemyt.com" style="color:#2563eb;text-decoration:none">asetemyt.com</a></p>
   <p style="margin-top:8px"><a href="https://asetemyt.com/directorio/${slug}" style="color:#6b7280;text-decoration:none">Ver ficha →</a></p>
 </div>
 </body></html>`;
 
-    const textBody = body + `\n\n--\nASETEMYT · https://asetemyt.com\nVer ficha: https://asetemyt.com/directorio/${slug}\n`;
+    // Parte de texto: URL completa y sin sintaxis Markdown cruda (regla Micaot).
+    const textBody = mdToPlainText(body) + `\n\n--\nASETEMYT · https://asetemyt.com\nVer ficha: https://asetemyt.com/directorio/${slug}\n`;
 
     // 4. Send via Resend
     const resendKey = env.RESEND_API_KEY;

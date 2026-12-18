@@ -169,6 +169,31 @@ export const POST: APIRoute = async ({ request, locals }) => {
       return new Response(JSON.stringify({ error: 'RESEND_API_KEY no configurado.' }), { status: 500 });
     }
 
+    // Alternativa text/plain con las URLs completas (regla Micaot 2026-12-18:
+    // enlaces SIEMPRE clicables en HTML y URL completa en el texto).
+    const textLines = [
+      `ASETEMYT — Reporte mensual ${monthName}`,
+      '',
+      recentSoftware.length > 0
+        ? 'Nuevos programas en el directorio:'
+        : 'Este mes no se han añadido nuevos programas al directorio.',
+    ];
+    for (const s of recentSoftware) {
+      textLines.push('');
+      textLines.push(s.nombre || 'Sin nombre');
+      if (s.descripcion) textLines.push(s.descripcion.substring(0, 200) + (s.descripcion.length > 200 ? '...' : ''));
+      textLines.push(`Ver ficha: https://asetemyt.com/directorio/${s.slug || ''}`);
+      if (s.contacto?.web) {
+        const web = s.contacto.web.startsWith('http') ? s.contacto.web : 'https://' + s.contacto.web;
+        textLines.push(`Web: ${web}`);
+      }
+    }
+    textLines.push('');
+    textLines.push('Ver todos los programas: https://asetemyt.com/software');
+    textLines.push('Gestionar suscripción: https://asetemyt.com/newsletter');
+    textLines.push('ASETEMYT · https://asetemyt.com');
+    const textContent = textLines.join('\n');
+
     let sent = 0;
     let errors = 0;
 
@@ -189,6 +214,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
               to: [sub.email],
               subject: `📊 ASETEMYT — Reporte mensual ${monthName}`,
               html: htmlContent,
+              text: textContent,
             }),
           });
           if (!resp.ok) {
