@@ -20,3 +20,4 @@ scripts/.sa-*.json
 scripts/translate-fichas.py
 scripts/gen-etiquetas.py
 .wrangler/
+graphify-out/
