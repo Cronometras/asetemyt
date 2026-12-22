@@ -84,6 +84,7 @@ export const GET: APIRoute = async ({ locals }) => {
   }));
   const blogPages = articles.filter(article => article.status === 'published').map(article => ({
     url: `/blog/${encodeURIComponent(article.slug)}`, priority: '0.7', changefreq: 'monthly',
+    lastmod: (article.updatedAt || article.publishedAt)?.slice(0, 10),
   }));
   const allPages = [...staticPages, ...directoryPages, ...landingPages, ...glossaryPages, ...blogPages];
 

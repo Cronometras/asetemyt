@@ -5,7 +5,7 @@
   },
   "saturacion-operarios-indice-actividad-carga-trabajo": {
     "title": "Saturación de operarios: cómo medir la carga de trabajo",
-    "description": "Cómo calcular la saturación de operarios y el índice de actividad para evaluar la carga de trabajo y distribuir tareas en planta."
+    "description": "Distingue saturación teórica, ocupación observada e índice de actividad o ritmo para evaluar la carga de trabajo y distribuir tareas en planta."
   },
   "diagrama-hombre-maquina-herramienta-clave-tiempos-muertos": {
     "title": "Diagrama hombre-máquina: cómo detectar tiempos muertos",
