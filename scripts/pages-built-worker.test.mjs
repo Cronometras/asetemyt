@@ -14,7 +14,7 @@ test('built Pages worker preserves public routes, access controls and signed raw
  }}}));
  try{
   const DB=await worker.getD1Database('DB');
-  for(const name of ['0001_consultores.sql','0002_software.sql','0003_app_documents.sql','0004_software_parametros.sql','0006_traducciones.sql']){
+  for(const name of ['0001_consultores.sql','0002_software.sql','0003_app_documents.sql','0004_software_parametros.sql','0006_traducciones.sql','0007_etiquetas.sql']){
    const sql=(await readFile('migrations/'+name,'utf8')).replace(/--[^\n]*/g,'');
    for(const statement of sql.match(/\s*CREATE TRIGGER[\s\S]*?\nEND;|[^;]+;/g)||[])await DB.prepare(statement).run();
   }

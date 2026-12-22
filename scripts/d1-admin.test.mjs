@@ -50,6 +50,7 @@ function database() {
   sqlite.exec(readFileSync('migrations/0003_app_documents.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0004_software_parametros.sql', 'utf8'));
   sqlite.exec(readFileSync('migrations/0006_traducciones.sql', 'utf8'));
+  sqlite.exec(readFileSync('migrations/0007_etiquetas.sql', 'utf8'));
   function statement(sql, values = []) {
     const prepared = sqlite.prepare(sql);
     // D1 supports numbered and anonymous parameters. node:sqlite exposes the
