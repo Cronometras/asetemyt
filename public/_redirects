@@ -11,3 +11,15 @@
 
 # HTTP -> HTTPS (301) — solo para el host primario (asetemyt.com)
 http://asetemyt.com/*  https://asetemyt.com/:splat  301
+
+# Resultae: slug antiguo -> ficha nueva (2026-12-22). /directorio/resultae estaba
+# indexado en Google y ahora caia al listado.
+# OJO: estas reglas solo se aplican a rutas que NO matchea la app Astro (capa
+# ASSETS). Las URLs /directorio/* y /reclamar/* son rutas SSR y su 301 vive en
+# src/middleware.ts (mapa LEGACY_SLUGS) — anadirlas aqui NO haria nada.
+# Variantes exactas con y sin barra; NUNCA splat: el origen es prefijo del
+# destino y el splat capturaria la ficha nueva en bucle (anti-loop).
+/en/directorio/resultae   /directorio/resultae-organizacion-y-procesos-s-l/  301
+/en/directorio/resultae/  /directorio/resultae-organizacion-y-procesos-s-l/  301
+/en/reclamar/resultae     /reclamar/resultae-organizacion-y-procesos-s-l/  301
+/en/reclamar/resultae/    /reclamar/resultae-organizacion-y-procesos-s-l/  301

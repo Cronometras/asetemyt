@@ -24,6 +24,17 @@ import { getPublicCacheGeneration } from './lib/public-cache';
 
 const SESSION_COOKIE = /(?:^|;\s*)asetemyt_token=/;
 
+// Renombres de slug (2026-12-22, Resultae): 301 permanente del slug antiguo al
+// nuevo, con y sin barra final, conservando la query. OJO: el _redirects de
+// Cloudflare Pages solo se aplica a rutas que NO matchea la app (capa ASSETS
+// del handler); /directorio/* y /reclamar/* son rutas SSR y nunca lo ven, así
+// que el redirect vive aquí (mismo sitio que la canonicalización de barra
+// final de abajo). Las variantes /en/* (sin ruta SSR) sí van en _redirects.
+const LEGACY_SLUGS: Record<string, string> = {
+  'resultae': 'resultae-organizacion-y-procesos-s-l',
+};
+const LEGACY_FICHA_RE = /^\/(directorio|reclamar)\/([^/]+)\/?$/;
+
 const PUBLIC_PREFIXES = [
   '/directorio/',
   '/software/',
@@ -75,6 +86,18 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
   try { imagePath = decodeURIComponent(imagePath).replace(/\/+/g, '/'); } catch { /* router handles malformed paths */ }
   if (imagePath === '/_image' || imagePath.startsWith('/_image/')) {
     return new Response('Not Found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+
+  // Slug renombrado: 301 permanente al slug nuevo (antes de la canonicalización
+  // de barra final, para que cubra las dos variantes de la URL antigua).
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const m = LEGACY_FICHA_RE.exec(url.pathname);
+    if (m) {
+      let oldSlug = m[2];
+      try { oldSlug = decodeURIComponent(oldSlug); } catch { /* slug crudo */ }
+      const newSlug = LEGACY_SLUGS[oldSlug];
+      if (newSlug) return redirect(`/${m[1]}/${newSlug}/` + url.search, 301);
+    }
   }
 
   // Scope this to public directory pages; never redirect APIs or form submissions.
