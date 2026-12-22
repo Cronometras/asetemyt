@@ -162,7 +162,7 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
       <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div>
           <label for="q" class="block text-sm font-medium text-steel-600 mb-1" data-field="search">Buscar</label>
-          <input type="text" id="q" name="q" value={q} placeholder="Nombre, especialidad..." maxlength="80"
+          <input type="text" id="q" name="q" value={q} placeholder="Nombre, especialidad..." maxlength="80" enterkeyhint="search"
             class="w-full border border-steel-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-accent-500 focus:border-accent-500 outline-none transition-all" />
         </div>
         <div>
@@ -324,6 +324,21 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
 
     const form = document.getElementById('filters-form') as HTMLFormElement | null;
     form?.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => form.submit()));
+
+    // Enter en el cuadro de búsqueda debe filtrar también en móvil (2026-12-22):
+    // los teclados blandos no siempre disparan el envío implícito del formulario
+    // (acción «siguiente» cuando el form tiene varios campos, o Enter IME con
+    // keyCode 229 / key Unidentified), así que lo lanzamos explícitamente.
+    // enterkeyhint="search" hace además que la tecla de acción del teclado
+    // envíe de forma nativa. Se ignora si hay una composición IME en curso.
+    const qInput = document.getElementById('q') as HTMLInputElement | null;
+    qInput?.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (form) (form.requestSubmit ? form.requestSubmit() : form.submit());
+      }
+    });
 
     function translate() {
       const lang: Lang = getLang();
