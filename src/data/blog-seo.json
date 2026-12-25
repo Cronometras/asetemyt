@@ -114,5 +114,9 @@
   "cuando-necesita-tu-empresa-un-estudio-de-tiempos-senales-para-decidirlo": {
     "title": "Cuándo necesita tu empresa un estudio de tiempos: señales",
     "description": "Señales de que tu empresa necesita un estudio de tiempos, qué estudio corresponde a cada caso y cómo decidir alcance, coste y proveedor."
+  },
+  "estudios-de-tiempos-en-automocion-coste-ritmo-y-plazos": {
+    "title": "Estudios de Tiempos en Automoción: Coste, Ritmo y Plazos",
+    "description": "Cómo se miden y gestionan los tiempos en una línea de montaje de automoción: takt time, tiempos estándar, cuellos de botella y qué servicios del sector puedes contratar."
   }
 }
