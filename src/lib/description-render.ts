@@ -147,6 +147,34 @@ export function renderDescriptionHtml(
 }
 
 /**
+ * Descripción con formato → texto plano para contextos que NO renderizan el
+ * marcado (tarjetas de listado, meta description, JSON-LD, llms.txt): quita
+ * negritas **…**, convierte las líneas de lista en elementos separados por
+ * comas y colapsa los saltos de párrafo en espacios. No altera el contenido.
+ */
+export function plainDescription(text: string): string {
+  if (!text) return '';
+  return String(text)
+    .replace(BOLD_RE, '$1')
+    .replace(/\n[ \t]*[-•][ \t]+/g, ', ')
+    .replace(/\n+/g, ' ')
+    .replace(/:\s*,/g, ': ')
+    .replace(/\s+,/g, ',')
+    .replace(/,\s*(?=[.,;:!?])/g, '')
+    .replace(/,\s*$/, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+/** `plainDescription` aplicado a todos los valores de un mapa {es: …, en: …}. */
+export function plainMap(map: Record<string, string> | null): Record<string, string> | null {
+  if (!map) return map;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(map)) out[k] = plainDescription(v);
+  return out;
+}
+
+/**
  * Mapa {es: html, en: html} de la descripción de una ficha (origen +
  * traducción), listo para el atributo data-tr-html del conmutador de idioma.
  */

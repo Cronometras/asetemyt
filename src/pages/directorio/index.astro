@@ -15,6 +15,7 @@ import { getDB, listConsultores, listSoftware } from '../../lib/d1';
 import { canonicalPath } from '../../lib/seo';
 import { compareDirectoryEntries, validDirectoryOrder } from '../../lib/directory-order';
 import { trField, contentLangs } from '../../lib/content-i18n';
+import { plainDescription, plainMap } from '../../lib/description-render';
 import etiquetasRaw from '../../data/etiquetas-i18n.json';
 
 // Etiquetas ES/EN de especialidades (chips). Fallback: el slug.
@@ -256,7 +257,7 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
                 )}
               </div>
             </div>
-            {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>}
+            {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3" data-tr={JSON.stringify(plainMap(trField(entry, 'descripcion', entry.descripcion)) || {})}>{plainDescription(entry.descripcion)}</p>}
             <div class="flex flex-wrap gap-1.5 mb-3">
               {(entry.especialidades || []).slice(0, 3).map((esp: string) => (
                 <span class="text-xs bg-steel-100 text-steel-600 px-2 py-0.5 rounded font-medium" data-tr={JSON.stringify(etq(esp))}>{etq(esp)[contentLangs(entry).src] || etq(esp).es}</span>
@@ -304,7 +305,7 @@ const resultLabel = (totalResults === 1 ? '1 resultado' : `${totalResults} resul
                   <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 bg-accent-100 text-accent-700">Software</span>
                 </div>
               </div>
-              {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3">{entry.descripcion}</p>}
+              {entry.descripcion && <p class="text-steel-500 text-sm line-clamp-2 mb-3">{plainDescription(entry.descripcion)}</p>}
             </a>
           ))}
         </div>

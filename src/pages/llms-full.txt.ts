@@ -2,6 +2,7 @@
 export const prerender = false;
 import type { APIRoute } from 'astro';
 import { getDB, listConsultores, listSoftware } from '../lib/d1';
+import { plainDescription } from '../lib/description-render';
 
 export const GET: APIRoute = async ({ locals }) => {
   let entries: any[] = [];
@@ -110,7 +111,7 @@ export const GET: APIRoute = async ({ locals }) => {
       const pais = e.ubicacion?.pais || '';
       const esp = (e.especialidades || []).slice(0, 4).join(', ');
       const ubic = [ciudad, pais].filter(Boolean).join(', ');
-      const desc = (e.descripcion || '').slice(0, 100);
+      const desc = plainDescription(e.descripcion || '').slice(0, 100);
       lines.push(`- [${nombre}](https://asetemyt.com/directorio/${encodeURIComponent(e.slug)}/): ${text(tipo)}${ubic ? ' en ' + text(ubic) : ''}${esp ? ' — especialidades: ' + text(esp) : ''}.${desc ? ' ' + text(desc) + '…' : ''}`);
     }
   }

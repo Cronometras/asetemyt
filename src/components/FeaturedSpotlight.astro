@@ -1,6 +1,7 @@
 ---
 // FeaturedSpotlight.astro — "Software del Mes" / "Consultor Destacado" spotlight
 // Shows a rotating featured entry with enhanced visual treatment
+import { plainDescription } from '../lib/description-render';
 export interface Props {
   entries: any[];
   lang?: 'es' | 'en';
@@ -52,7 +53,7 @@ if (featured.length === 0) return;
             </div>
             <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2 group-hover:text-accent-300 transition-colors">{entry.nombre}</h3>
             {entry.descripcion && (
-              <p class="text-steel-300 text-sm line-clamp-2 mb-3">{entry.descripcion}</p>
+              <p class="text-steel-300 text-sm line-clamp-2 mb-3">{plainDescription(entry.descripcion)}</p>
             )}
             <div class="flex flex-wrap gap-1.5">
               {(entry.especialidades || []).slice(0, 4).map((esp: string) => (

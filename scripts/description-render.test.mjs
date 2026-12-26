@@ -8,7 +8,7 @@ import { test, after } from 'node:test';
 import { createServer } from 'vite';
 
 const server = await createServer({ configFile: false, server: { middlewareMode: true }, appType: 'custom' });
-const { renderDescriptionHtml, descriptionHtmlMap } = await server.ssrLoadModule('/src/lib/description-render.ts');
+const { renderDescriptionHtml, descriptionHtmlMap, plainDescription, plainMap } = await server.ssrLoadModule('/src/lib/description-render.ts');
 
 after(() => server.close());
 
@@ -178,4 +178,37 @@ test('entrada vacía o ausente → cadena vacía', () => {
   assert.equal(render('', true), '');
   assert.equal(renderDescriptionHtml(undefined, { verified: true }), '');
   assert.deepEqual(descriptionHtmlMap({ lang: 'es' }), {});
+});
+
+// ---------- plainDescription: texto plano para tarjetas, meta y llms.txt ----------
+
+test('plainDescription quita negritas y colapsa párrafos', () => {
+  assert.equal(
+    plainDescription('Experto en **cronometraje industrial**.\n\nFundador de **ProdCont**.'),
+    'Experto en cronometraje industrial. Fundador de ProdCont.'
+  );
+});
+
+test('plainDescription convierte líneas de lista en elementos con comas', () => {
+  assert.equal(
+    plainDescription('Especialidades:\n- Lean Manufacturing\n- 5S\n- SMED\n- Kaizen.\nTexto siguiente.'),
+    'Especialidades: Lean Manufacturing, 5S, SMED, Kaizen. Texto siguiente.'
+  );
+  assert.equal(
+    plainDescription('Incluyen:\n• producción ajustada\n• kanban'),
+    'Incluyen: producción ajustada, kanban'
+  );
+});
+
+test('plainDescription conserva URLs y texto sin formato intactos', () => {
+  const s = 'Marcas Formación Kaizen (https://www.formacionkaizen.es/) y Ecoservei Academy (https://ecoserveiacademy.com/).';
+  assert.equal(plainDescription(s), s);
+  assert.equal(plainDescription(''), '');
+  assert.equal(plainDescription(undefined), '');
+});
+
+test('plainMap aplica el texto plano a todos los idiomas del mapa', () => {
+  const m = plainMap({ es: '**Uno**\n- a', en: '**One**\n- b' });
+  assert.deepEqual(m, { es: 'Uno, a', en: 'One, b' });
+  assert.equal(plainMap(null), null);
 });

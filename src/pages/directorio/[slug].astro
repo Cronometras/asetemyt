@@ -10,7 +10,7 @@
   import ContactSection from '../../components/ContactSection.astro';
   import { getDB, getConsultorBySlug, getSoftwareBySlug } from '../../lib/d1';
   import { trField, contentLangs } from '../../lib/content-i18n';
-  import { renderDescriptionHtml, descriptionHtmlMap } from '../../lib/description-render';
+  import { renderDescriptionHtml, descriptionHtmlMap, plainDescription } from '../../lib/description-render';
   import etiquetasRaw from '../../data/etiquetas-i18n.json';
 
   // Etiquetas ES/EN de especialidades y categorías (chips). Fallback: el slug.
@@ -107,7 +107,7 @@ const entitySchema: Record<string, unknown> = {
   "@type": isSoftware ? 'SoftwareApplication' : (entry.tipo === 'empresa' ? 'Organization' : 'Person'),
   "name": entry.nombre,
   "url": `https://asetemyt.com/directorio/${entry.slug}/`,
-  "description": entry.descripcion || '',
+  "description": plainDescription(entry.descripcion || ''),
 };
 if (entry.tipo === 'empresa') {
   entitySchema['@id'] = `https://asetemyt.com/directorio/${entry.slug}/#organization`;
@@ -116,7 +116,7 @@ if (entry.tipo === 'empresa') {
 }
 ---
 
-<Layout title={entry.nombre} description={entry.descripcion} ogType="profile">
+<Layout title={entry.nombre} description={plainDescription(entry.descripcion)} ogType="profile">
   <!-- BreadcrumbList structured data -->
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).split('<').join(String.fromCharCode(92) + 'u003c')} />
   <!-- Entity (Organization | Person) structured data -->

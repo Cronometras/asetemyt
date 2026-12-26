@@ -3,6 +3,7 @@ export const prerender = false;
 import Layout from '../../../layouts/Layout.astro';
 import { getDB, listConsultoresByCity, getCitiesWithCounts, citySlug } from '../../../lib/d1';
 import { trField, contentLangs } from '../../../lib/content-i18n';
+import { plainDescription, plainMap } from '../../../lib/description-render';
 import etiquetasRaw from '../../../data/etiquetas-i18n.json';
 
 // Etiquetas ES/EN de especialidades (chips). Fallback: el slug.
@@ -156,7 +157,7 @@ const byTipo = {
               </div>
             </div>
             {c.descripcion && (
-              <p class="text-sm text-steel-600 line-clamp-3 mb-3" data-tr={JSON.stringify(trField(c, 'descripcion', c.descripcion) || {})}>{c.descripcion}</p>
+              <p class="text-sm text-steel-600 line-clamp-3 mb-3" data-tr={JSON.stringify(plainMap(trField(c, 'descripcion', c.descripcion)) || {})}>{plainDescription(c.descripcion)}</p>
             )}
             {c.especialidades && c.especialidades.length > 0 && (
               <div class="flex flex-wrap gap-1">
