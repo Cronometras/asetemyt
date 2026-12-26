@@ -94,20 +94,25 @@ test('una línea suelta con guion sin espacio NO es lista', () => {
 
 test('VERIFICADA: URL suelta entre paréntesis → <a> sin el paréntesis final', () => {
   const out = render('La marca Formación Kaizen (https://www.formacionkaizen.es/) forma parte.', true);
-  assert.ok(out.includes('<a href="https://www.formacionkaizen.es/">https://www.formacionkaizen.es/</a>'));
+  assert.match(out, /<a href="https:\/\/www\.formacionkaizen\.es\/"[^>]*>https:\/\/www\.formacionkaizen\.es\/<\/a>/);
   assert.ok(!out.includes('formacionkaizen.es/)</a>'), 'el paréntesis queda fuera del enlace');
 });
 
 test('VERIFICADA: dominio sin esquema → https:// conservando el texto', () => {
   const out = render('Desarrollador de Cronometras.com (PWA) y WorkSamp.com (app).', true);
-  assert.ok(out.includes('<a href="https://Cronometras.com">Cronometras.com</a>'));
-  assert.ok(out.includes('<a href="https://WorkSamp.com">WorkSamp.com</a>'));
+  assert.match(out, /<a href="https:\/\/Cronometras\.com"[^>]*>Cronometras\.com<\/a>/);
+  assert.match(out, /<a href="https:\/\/WorkSamp\.com"[^>]*>WorkSamp\.com<\/a>/);
 });
 
 test('VERIFICADA: enlace Markdown [etiqueta](URL) → <a> con la etiqueta', () => {
   const out = render('Mira [nuestra web](https://ecoserveiacademy.com/cursos) para más.', true);
-  assert.ok(out.includes('<a href="https://ecoserveiacademy.com/cursos">nuestra web</a>'));
+  assert.match(out, /<a href="https:\/\/ecoserveiacademy\.com\/cursos"[^>]*>nuestra web<\/a>/);
   assert.ok(!out.includes(']('), 'sin sintaxis Markdown cruda');
+});
+
+test('los enlaces llevan clase de estilo (visibles pese a Tailwind Preflight)', () => {
+  const out = render('Visita https://asetemyt.com/ ahora', true);
+  assert.match(out, /<a href="https:\/\/asetemyt\.com\/" class="text-accent-600/);
 });
 
 test('NO VERIFICADA: URLs sueltas en texto plano, SIN <a>, sin borrar la URL', () => {
@@ -149,8 +154,8 @@ test('descriptionHtmlMap renderiza ES y EN con la misma regla de verificación',
   assert.ok(!map.es.includes('<a') && !map.en.includes('<a'), 'no verificada: sin enlaces en ningún idioma');
 
   const verifiedMap = descriptionHtmlMap({ ...entry, verificado: true });
-  assert.ok(verifiedMap.es.includes('<a href="https://formacionkaizen.es/">'));
-  assert.ok(verifiedMap.en.includes('<a href="https://formacionkaizen.es/">'), 'EN también enlaza si está verificada');
+  assert.match(verifiedMap.es, /<a href="https:\/\/formacionkaizen\.es\/"/);
+  assert.match(verifiedMap.en, /<a href="https:\/\/formacionkaizen\.es\/"/, 'EN también enlaza si está verificada');
 });
 
 test('descriptionHtmlMap: ficha EN con traducción ES cubre ambos idiomas', () => {
@@ -160,8 +165,8 @@ test('descriptionHtmlMap: ficha EN con traducción ES cubre ambos idiomas', () =
     descripcion: 'English desc with WorkSamp.com inside.',
     traducciones: { es: { descripcion: 'Descripción en español con WorkSamp.com dentro.' } },
   });
-  assert.ok(map.en.includes('<a href="https://WorkSamp.com">WorkSamp.com</a>'));
-  assert.ok(map.es.includes('<a href="https://WorkSamp.com">WorkSamp.com</a>'));
+  assert.match(map.en, /<a href="https:\/\/WorkSamp\.com"[^>]*>WorkSamp\.com<\/a>/);
+  assert.match(map.es, /<a href="https:\/\/WorkSamp\.com"[^>]*>WorkSamp\.com<\/a>/);
 });
 
 test('descriptionHtmlMap: sin traducción solo está el idioma de origen', () => {

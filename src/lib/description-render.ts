@@ -38,6 +38,10 @@ const BOLD_RE = /\*\*([^*]+)\*\*/g;
 const LIST_ITEM_RE = /^[\s]*[-•][\s]+/;
 const TRAIL_PUNCT = '.,;:!?)}';
 
+// Clase fija de estilo de enlace (Tailwind Preflight hereda color/sin subrayado
+// a los <a>, así que sin esto un enlace es clicable pero visualmente invisible).
+const LINK_CLASS = 'text-accent-600 hover:text-accent-800 hover:underline transition-colors';
+
 function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
@@ -88,11 +92,11 @@ function renderInline(escaped: string, verified: boolean): string {
         // Enlace Markdown [etiqueta](destino).
         const href = hrefFor(target);
         const l = (label || '').trim() || target;
-        return href ? `<a href="${href}">${l}</a>` : `${l}: ${target}`;
+        return href ? `<a href="${href}" class="${LINK_CLASS}">${l}</a>` : `${l}: ${target}`;
       }
       const [u, trail] = stripTrail(url || www || pathy || domain);
       const href = hrefFor(u);
-      return href ? `<a href="${href}">${u}</a>${trail}` : match;
+      return href ? `<a href="${href}" class="${LINK_CLASS}">${u}</a>${trail}` : match;
     }
   );
 }
