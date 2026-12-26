@@ -10,6 +10,9 @@
 //
 // Contrato: cada elemento HOJA (sin hijos) que tenga texto traducible lleva
 //   data-tr='{"es":"...","en":"..."}'   (JSON con los textos disponibles)
+// y los bloques con HTML renderizado (descripciones de ficha, ver
+// description-render.ts) llevan
+//   data-tr-html='{"es":"<p>…</p>","en":"<p>…</p>"}'  (HTML sanitizado por idioma).
 // El idioma de origen de la ficha siempre está presente; el idioma contrario
 // solo si existe traducción (campo `traducciones` de la ficha en D1).
 // Si falta el idioma activo, se conserva el texto de origen (fallback).
@@ -41,6 +44,22 @@ function getClientLang(): Lang {
 export function applyContentI18n(): void {
   const swap = () => {
     const lang: Lang = getClientLang();
+    // data-tr-html: HTML ya renderizado y sanitizado por description-render.ts
+    // (p/strong/ul/li/a seguros) por idioma. innerHTML es seguro porque el
+    // HTML lo genera el sanitizador del servidor, nunca el texto del usuario.
+    document.querySelectorAll<HTMLElement>('[data-tr-html]').forEach((el) => {
+      let map: Record<string, string>;
+      try {
+        map = JSON.parse(el.dataset.trHtml || '{}');
+      } catch {
+        return;
+      }
+      const html = map[lang] ?? map.es ?? map.en;
+      if (typeof html === 'string' && html && el.dataset.trHtmlLang !== lang) {
+        el.innerHTML = html;
+        el.dataset.trHtmlLang = lang;
+      }
+    });
     document.querySelectorAll<HTMLElement>('[data-tr]').forEach((el) => {
       let map: Record<string, string>;
       try {

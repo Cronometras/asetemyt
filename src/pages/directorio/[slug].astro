@@ -10,6 +10,7 @@
   import ContactSection from '../../components/ContactSection.astro';
   import { getDB, getConsultorBySlug, getSoftwareBySlug } from '../../lib/d1';
   import { trField, contentLangs } from '../../lib/content-i18n';
+  import { renderDescriptionHtml, descriptionHtmlMap } from '../../lib/description-render';
   import etiquetasRaw from '../../data/etiquetas-i18n.json';
 
   // Etiquetas ES/EN de especialidades y categorías (chips). Fallback: el slug.
@@ -27,6 +28,11 @@
   }
 
   const { src: srcLang } = contentLangs(entry);
+
+  // Descripción renderizada (ES y EN): párrafos/negritas/listas + sanitizada.
+  // Enlaces (URLs sueltas y Markdown) SOLO si la ficha está verificada.
+  const descHtmlMap = descriptionHtmlMap(entry);
+  const descHtml = renderDescriptionHtml(entry.descripcion, { verified: !!entry.verificado });
 
 const training = entry.verificado ? await firestoreGet((Astro.locals as any).runtime?.env || {}, 'formaciones_asetemyt', slug) : null;
 const tipoColors: Record<string, string> = {
@@ -165,7 +171,7 @@ if (entry.tipo === 'empresa') {
         {entry.descripcion && (
           <div class="mb-8">
             <h2 class="text-lg font-bold text-primary-800 mb-3" data-field="about">Acerca de</h2>
-            <p class="text-steel-600 leading-relaxed" data-tr={JSON.stringify(trField(entry, 'descripcion', entry.descripcion) || {})}>{entry.descripcion}</p>
+            <div class="text-steel-600 leading-relaxed space-y-3" data-tr-html={JSON.stringify(descHtmlMap)} set:html={descHtml} />
           </div>
         )}
 
